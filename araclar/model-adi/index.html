@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lyda.info/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
-<meta name="theme-color" content="#FF5A4E">
+<meta name="theme-color" content="#09090C">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -23,8 +23,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/tuval.css">
 <link rel="stylesheet" href="/araclar/stil.css">
+<script src="/ortak/fener.js" defer></script>
 
 <style>
 #dosya{
@@ -40,14 +42,14 @@ label[for="dosya"]{margin-top:2.2rem}
   background:none;
   border:1px solid var(--cizgi);
   border-radius:var(--kose-hap);
-  color:var(--metin-soluk);
+  color:var(--soluk);
   font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
-  font-size:.74rem;
+  font-size:.75rem;
   padding:.22rem .7rem;
   transition:color .18s ease,border-color .18s ease;
 }
-.ornek:hover{color:var(--metin);border-color:rgba(255,245,232,.4)}
-.ornek:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
+.ornek:hover{color:var(--metin);border-color:var(--ikincil)}
+.ornek:focus-visible{outline-offset:2px;border-radius:var(--kose-hap)}
 
 .ozet{
   margin-top:1.5rem;
@@ -59,9 +61,9 @@ label[for="dosya"]{margin-top:2.2rem}
 }
 
 .ozet.bos{
-  border-color:rgba(255,245,232,.12);
-  background:rgba(36,41,68,.75);
-  color:var(--metin-ikincil);
+  border-color:var(--cizgi-2);
+  background:var(--panel);
+  color:var(--ikincil);
   font-size:.9rem;
 }
 
@@ -87,15 +89,15 @@ label[for="dosya"]{margin-top:2.2rem}
 
 .parca-tur{
   grid-column:1;
-  font-size:.7rem;
-  color:var(--metin-soluk);
+  font-size:.75rem;
+  color:var(--soluk);
 }
 
 .parca-baslik{font-size:.95rem;font-weight:700;grid-column:2;grid-row:1}
-.parca-aciklama{grid-column:2;color:var(--metin-ikincil);font-size:.88rem;margin-top:.15rem}
+.parca-aciklama{grid-column:2;color:var(--ikincil);font-size:.88rem;margin-top:.15rem}
 
-.parca.bilinmeyen .parca-metin{color:var(--metin-ikincil)}
-.parca.bilinmeyen .parca-baslik{color:var(--metin-ikincil);font-weight:400}
+.parca.bilinmeyen .parca-metin{color:var(--ikincil)}
+.parca.bilinmeyen .parca-baslik{color:var(--ikincil);font-weight:400}
 
 @media (max-width:560px){
   .parca{grid-template-columns:1fr;gap:.1rem}
@@ -106,6 +108,14 @@ label[for="dosya"]{margin-top:2.2rem}
 </head>
 
 <body>
+
+<div class="lamba" id="lamba"></div>
+<header class="gez">
+  <a class="logo" href="/"><i></i>lyda</a>
+  <nav><a href="/#ogren">Öğren</a><a href="/#videolar">Videolar</a><a href="/#prompter">Prompter</a><a href="/#topluluk">Topluluk</a></nav>
+  <a class="abone" href="https://youtube.com/@lydaai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>Abone ol</a>
+</header>
+
 <main class="sayfa">
 
   <a class="geri" href="/">← lyda.info</a>
@@ -126,17 +136,14 @@ label[for="dosya"]{margin-top:2.2rem}
   <p class="giris" style="margin-top:0">Ekran kartın yetiyorsa <strong>fp16</strong> veya <strong>bf16</strong> safetensors al — referans kalite budur. Yetmiyorsa modeli küçültmek yerine quantize edilmiş halini indir: <code>Q8_0</code> gözle ayırt edilemez, <code>Q4_K_M</code> boyut ve kalite arasında makul bir orta yol. <code>Q2</code> ve <code>nf4</code> ancak başka seçenek kalmayınca.</p>
   <p class="giris"><code>.ckpt</code> uzantılı dosyalardan kaçın. Python'un pickle yapısını kullanırlar ve açıldıklarında kod çalıştırabilirler. Aynı modelin <code>.safetensors</code> hali varsa her zaman onu tercih et.</p>
 
-  <footer>
-    <div class="komsu">
-      <a href="/sozluk/">Sözlük</a>
-      <a href="/araclar/cozunurluk/">Çözünürlük seçici</a>
-      <a href="/araclar/hatalar/">Hata sözlüğü</a>
-      <a href="/rehber/">ComfyUI Rehberi</a>
-    </div>
-    Tanımadığı bir parça çıkarsa <a href="mailto:lyda@lyda.info">yaz</a>, eklerim. · <a href="/">lyda.info</a>
-  </footer>
+  <p class="not-satiri">Tanımadığı bir parça çıkarsa <a href="mailto:lyda@lyda.info">yaz</a>, eklerim. · <a href="/">lyda.info</a></p>
 
 </main>
+
+<footer class="altbilgi">
+  <p class="dev">lyda<i></i></p>
+  <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a><a href="/rehber/">Rehber</a></nav></div>
+</footer>
 
 <script>
 (function () {

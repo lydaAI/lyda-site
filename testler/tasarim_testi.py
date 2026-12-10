@@ -10,7 +10,9 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Yasak renk/yazı taraması burada listelenen yollar üstünde yapılır.
 # Sonraki görevler listeyi genişletir. Klasör ya da dosya yolu olabilir.
-YASAK_TARAMA = ["ortak", "ana", "index.html"]
+YASAK_TARAMA = ["ortak", "ana", "index.html", "rehber/index.html", "sozluk/index.html",
+                "araclar/stil.css", "araclar/cozunurluk/index.html",
+                "araclar/model-adi/index.html", "araclar/hatalar/index.html"]
 YASAK = ["linear-gradient", "#000000", "#000;", "#FFF;", "#FFFFFF",
          "#7BC96F", "Nunito", "Fraunces"]
 ES5_YASAK = ["=>", "async ", "await ", "let ", "const "]
@@ -259,6 +261,55 @@ def test_omurga():
     assert "transform:scaley(0)" in css and "transform-origin:top" in css, "dolu kablo scaleY değil"
     m = blok(oku("ana/ana.css"), "@media (min-width:1081px)")
     assert ".js .numara::after" in m, "durum metni .js ve geniş ekranla sınırlı değil"
+
+
+IC_SAYFALAR = ["rehber", "sozluk", "araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar"]
+STIL_KULLANAN = ["araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar", "rehber"]
+# Araç sayfalarındaki form/çıktı kimlikleri (Task 7 öncesi dosyalardan çıkarıldı)
+IC_KIMLIKLER = {
+    "sozluk": ["arama", "bos", "durum", "temizle"],
+    "araclar/cozunurluk": ["boy", "detay", "en", "kontrol-sonuc", "kopyala", "model", "model-not",
+                           "olcu", "oran-etiket", "oranlar", "tablo-govde", "uyari-alani"],
+    "araclar/model-adi": ["dosya", "ornekler", "ozet", "parcalar"],
+    "araclar/hatalar": ["arama", "bos", "durum", "etiketler", "temizle"],
+}
+
+
+def test_ic_sayfalar():
+    for yol in IC_SAYFALAR:
+        h = oku(yol + "/index.html")
+        assert h.startswith("<!DOCTYPE html>"), yol + ": DOCTYPE ilk bayt değil"
+        assert "/ortak/tuval.css" in h and "/ortak/fener.js" in h, yol + ": ortak dosyalar bağlı değil"
+        if yol in STIL_KULLANAN and yol != "rehber":
+            assert h.index("/ortak/tuval.css") < h.index("/araclar/stil.css"), yol + ": tuval.css stil.css'ten önce olmalı"
+        assert '<div class="lamba" id="lamba"></div>' in h, yol + ": lamba yok"
+        assert '<header class="gez">' in h and '<footer class="altbilgi">' in h, yol + ": gezinti/altbilgi yok"
+        for y in ["Nunito", "cdnjs", "fa-solid", "fa-brands", "font-awesome"]:
+            assert y not in h, "%s: yasak: %s" % (yol, y)
+        assert "Bricolage" in h and "Manrope" in h, yol + ": yeni font bağlantısı yok"
+        assert h.count("<h1") == 1, yol + ": h1 tek olmalı"
+    assert oku("sozluk/index.html").count('class="terim') == 45, "sözlük terim sayısı 45 değil"
+    for yol, idler in IC_KIMLIKLER.items():
+        h = oku(yol + "/index.html")
+        for i in idler:
+            assert 'id="%s"' % i in h, "%s: kimlik kayboldu: %s" % (yol, i)
+    s = oku("araclar/stil.css")
+    for eski in ["--zemin-panel", "--metin-ikincil", "--metin-soluk", "--uzerinde-kirmizi", "--odak"]:
+        assert eski not in s and eski not in oku("sozluk/index.html"), "eski jeton adı: " + eski
+    assert ":root" not in s, "araclar/stil.css içinde :root kalmış"
+
+
+def test_rehber_yol():
+    r = oku("rehber/index.html")
+    assert r.count('class="durak') == 7, "rehberde 7 durak olmalı"
+    assert r.count("hUWbsawwKic") >= 1 and r.count("BmQpvZtgzoY") >= 2, "rehber durak videoları eksik"
+    assert "rozet" in r and "▶ BÖLÜM 1" in r and "YAKINDA" in r, "rehber rozetleri yok"
+
+
+def test_altbilgi_ortak():
+    t = oku("ortak/tuval.css")
+    assert ".alt-satir" in t, ".alt-satir ortak CSS'te olmalı"
+    assert ".alt-satir" not in oku("ana/ana.css"), ".alt-satir ana.css'te kalmış"
 
 
 def main():

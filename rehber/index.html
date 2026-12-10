@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lyda.info/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
-<meta name="theme-color" content="#FF5A4E">
+<meta name="theme-color" content="#09090C">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -23,14 +23,19 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/tuval.css">
 <link rel="stylesheet" href="/araclar/stil.css">
+<script src="/ortak/fener.js" defer></script>
 
 <style>
-.sayfa{max-width:760px}
+.sayfa{max-width:calc(1180px + 3rem)}
+.konu,.kapanis,.hazir-kutu,.durum{max-width:760px}
 
-.durum{color:var(--metin-ikincil);font-size:.85rem;margin-top:1rem;max-width:52ch}
+.durum{color:var(--ikincil);font-size:.9rem;margin-top:1rem;max-width:52ch}
+
+.yol-alani{margin-top:2.6rem}
+.yol-alani .yol{margin-top:.4rem}
 
 /* ---------- Hazır olanlar ---------- */
 .hazir-kutu{
@@ -43,37 +48,48 @@
 .hazir-kart{
   display:flex;
   align-items:center;
-  gap:.7rem;
+  gap:.8rem;
   padding:.8rem .95rem;
-  border:1px solid rgba(255,90,78,.4);
+  border:1px solid var(--cizgi-2);
   border-radius:var(--kose-orta);
-  background:rgba(255,90,78,.06);
-  text-decoration:none;
+  background:var(--panel);
   color:var(--metin);
-  font-size:.92rem;
-  transition:border-color .18s ease,background .18s ease;
+  font-size:.95rem;
+  transition:border-color .18s ease,transform .25s var(--egri);
 }
 
-.hazir-kart:hover,.hazir-kart:focus-visible{border-color:var(--kirmizi);background:rgba(255,90,78,.12)}
-.hazir-kart:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
-.hazir-kart i{color:var(--kirmizi);font-size:1rem;width:1.2em;text-align:center;flex-shrink:0}
+.hazir-kart:hover{border-color:var(--kirmizi);transform:translateY(-2px)}
+.hazir-kart:focus-visible{outline-offset:2px;border-radius:var(--kose-orta)}
+
+/* simge yerine mono işaret: kırmızı dolgu, koyu yazı (panel üstünde kırmızı yazı yok) */
+.isaret{
+  flex-shrink:0;
+  min-width:2.2rem;
+  text-align:center;
+  font:600 .8125rem "JetBrains Mono",ui-monospace,monospace;
+  font-variant-ligatures:none;
+  background:var(--kirmizi);
+  color:var(--uzerinde);
+  border-radius:var(--kose-hap);
+  padding:.2rem .5rem;
+}
 
 /* ---------- Konu başlıkları ---------- */
 .konu{margin-top:3.2rem}
 
 .konu-ust{
   padding-bottom:.6rem;
-  border-bottom:1px solid rgba(255,90,78,.3);
+  border-bottom:1px solid var(--cizgi-2);
   margin-bottom:1.5rem;
 }
 
 .konu-ad{
+  font:600 .8125rem "JetBrains Mono",ui-monospace,monospace;
+  font-variant-ligatures:none;
   color:var(--kirmizi);
-  font-size:.82rem;
-  font-weight:700;
 }
 
-.konu-alt{color:var(--metin-ikincil);font-size:.82rem;margin-left:.55rem}
+.konu-alt{color:var(--ikincil);font-size:.875rem;margin-left:.55rem}
 
 /* ---------- Bölüm ---------- */
 .bolum{
@@ -85,16 +101,15 @@
 
 .bolum-ikon{
   grid-row:span 3;
-  color:rgba(255,90,78,.5);
-  font-size:1.25rem;
-  padding-top:.2rem;
+  font:600 .8125rem "JetBrains Mono",ui-monospace,monospace;
+  color:var(--soluk);
+  padding-top:.35rem;
   text-align:center;
 }
 
 .bolum h2{
-  font-size:1.08rem;
-  font-weight:700;
-  line-height:1.3;
+  font:800 1.2rem/1.25 "Bricolage Grotesque",system-ui,sans-serif;
+  letter-spacing:-.02em;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
@@ -102,32 +117,28 @@
   color:var(--metin);
 }
 
-.rozet{
-  font-size:.7rem;
-  color:var(--metin-ikincil);
-  border:1px solid var(--cizgi);
-  border-radius:var(--kose-hap);
-  padding:.08rem .55rem;
-  white-space:nowrap;
-}
+.bolum h2 .rozet{margin-top:0}
+.bolum h2 a.rozet{background:var(--kirmizi);color:var(--uzerinde);border-color:var(--kirmizi)}
+.bolum h2 a.rozet:hover{background:var(--metin);border-color:var(--metin)}
 
-.ozet{color:var(--metin-ikincil);font-size:.92rem;margin-top:.35rem;max-width:48ch}
+.ozet{color:var(--ikincil);font-size:.95rem;margin-top:.35rem;max-width:48ch}
 
 .kapsam{list-style:none;margin-top:.85rem;display:flex;flex-direction:column;gap:.3rem}
 
 .kapsam li{
   position:relative;
   padding-left:1rem;
-  font-size:.86rem;
-  color:var(--metin-ikincil);
+  font-size:.9rem;
+  color:var(--ikincil);
 }
 
 .kapsam li::before{
   content:"";
   position:absolute;
   left:0;top:.72em;
-  width:4px;height:1px;
-  background:rgba(255,90,78,.5);
+  width:5px;height:2px;
+  border-radius:2px;
+  background:var(--kirmizi);
 }
 
 @media (max-width:560px){
@@ -136,13 +147,21 @@
 }
 
 .kapanis{margin-top:1rem;padding-top:2rem;border-top:1px solid var(--cizgi)}
-.kapanis p{color:var(--metin-ikincil);font-size:.93rem;max-width:50ch}
-.kapanis a{color:var(--metin);transition:color .18s ease}
+.kapanis p{color:var(--ikincil);font-size:.95rem;max-width:50ch}
+.kapanis a{color:var(--metin);text-decoration:underline;text-decoration-color:var(--kirmizi);text-underline-offset:3px;transition:color .18s ease}
 .kapanis a:hover{color:var(--kirmizi)}
 </style>
 </head>
 
 <body>
+
+<div class="lamba" id="lamba"></div>
+<header class="gez">
+  <a class="logo" href="/"><i></i>lyda</a>
+  <nav><a href="/#ogren">Öğren</a><a href="/#videolar">Videolar</a><a href="/#prompter">Prompter</a><a href="/#topluluk">Topluluk</a></nav>
+  <a class="abone" href="https://youtube.com/@lydaai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>Abone ol</a>
+</header>
+
 <main class="sayfa">
 
   <a class="geri" href="/">← lyda.info</a>
@@ -151,26 +170,41 @@
   <p class="giris">ComfyUI'ı açtığında karşına çıkan düğüm yığını öğrenilemez görünüyor. Görünmesin. Konu konu, her birinde neyin neden öyle olduğuyla birlikte.</p>
   <p class="durum">Bölümler videolarla birlikte yayınlanıyor. Aşağıdaki başlıklar serinin kapsamı.</p>
 
+  <!-- ============ YEDİ DURAK ============ -->
+  <div class="yol-alani">
+    <h2 class="konu-ad">Yedi durak</h2>
+  <div class="yol">
+    <a class="durak hazir" href="https://www.youtube.com/watch?v=hUWbsawwKic" target="_blank" rel="noopener"><div class="nokta"></div><div class="kart"><small>DURAK 1</small><h3>Kurulum</h3><p>ComfyUI'ı kur, ilk görselini üret.</p><span class="rozet">▶ BÖLÜM 1</span></div></a>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 2</small><h3>Arayüz ve node mantığı</h3><p>Düğüm, kablo, kuyruk.</p><span class="rozet">YAKINDA</span></div></div>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 3</small><h3>Model seçimi ve kurulumu</h3><p>Checkpoint, VAE, CLIP nereye.</p><span class="rozet">YAKINDA</span></div></div>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 4</small><h3>LoRA kullanmak</h3><p>Stil ve karakter eklemek.</p><span class="rozet">YAKINDA</span></div></div>
+    <a class="durak hazir" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener"><div class="nokta"></div><div class="kart"><small>DURAK 5</small><h3>Sıfırdan workflow</h3><p>Boş tuvalden çalışan akışa.</p><span class="rozet">▶ BÖLÜM 2</span></div></a>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 6</small><h3>Kaydetmek ve paylaşmak</h3><p>Workflow'unu sakla, başkasına ver.</p><span class="rozet">YAKINDA</span></div></div>
+    <a class="durak hazir" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener"><div class="nokta"></div><div class="kart"><small>DURAK 7</small><h3>KSampler ayarları</h3><p>Adım, CFG, sampler, scheduler.</p><span class="rozet">▶ BÖLÜM 2</span></div></a>
+  </div>
+  </div>
+
   <!-- ============ HAZIR ARAÇLAR ============ -->
   <div class="hazir-kutu">
     <a class="hazir-kart" href="/sozluk/">
-      <i class="fa-solid fa-book" aria-hidden="true"></i>Sözlük
+      <span class="isaret" aria-hidden="true">Aa</span>Sözlük
     </a>
     <a class="hazir-kart" href="/araclar/cozunurluk/">
-      <i class="fa-solid fa-crop-simple" aria-hidden="true"></i>Çözünürlük seçici
+      <span class="isaret" aria-hidden="true">8×</span>Çözünürlük seçici
     </a>
     <a class="hazir-kart" href="/araclar/model-adi/">
-      <i class="fa-solid fa-tag" aria-hidden="true"></i>Model adı çözücü
+      <span class="isaret" aria-hidden="true">.st</span>Model adı çözücü
     </a>
     <a class="hazir-kart" href="/araclar/hatalar/">
-      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Hata sözlüğü
+      <span class="isaret" aria-hidden="true">!?</span>Hata sözlüğü
     </a>
   </div>
 
   <!-- ================================================
        KONU BAŞLIKLARI
-       Bölüm yayına girince: rozeti kaldır, başlığı
-       <a href="..."> ile sar, .bolum-ikon rengini aç.
+       Bölüm yayına girince: "YAKINDA" rozetini
+       "▶ BÖLÜM n" bağlantısına çevir, üstteki yol haritasındaki
+       durağı da hazır yap (a.durak.hazir).
        ================================================ -->
 
   <section class="konu">
@@ -179,8 +213,8 @@
     </div>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-download" aria-hidden="true"></i>
-      <h2>Kurulum<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">01</span>
+      <h2>Kurulum<a class="rozet" href="https://www.youtube.com/watch?v=hUWbsawwKic" target="_blank" rel="noopener">▶ BÖLÜM 1</a></h2>
       <p class="ozet">ComfyUI'ı bilgisayarına kurmak ve ilk açılışta ne yapman gerektiği.</p>
       <ul class="kapsam">
         <li>Portable sürümü indirip çalıştırmak</li>
@@ -191,8 +225,8 @@
     </article>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-diagram-project" aria-hidden="true"></i>
-      <h2>Arayüz ve node mantığı<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">02</span>
+      <h2>Arayüz ve node mantığı<span class="rozet">YAKINDA</span></h2>
       <p class="ozet">Düğümler neden böyle bağlanıyor. Burayı anlarsan gerisi ezber olmaktan çıkıyor.</p>
       <ul class="kapsam">
         <li>Tuvalde gezinmek, düğüm eklemek ve silmek</li>
@@ -209,8 +243,8 @@
     </div>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-cube" aria-hidden="true"></i>
-      <h2>Model seçimi ve kurulumu<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">03</span>
+      <h2>Model seçimi ve kurulumu<span class="rozet">YAKINDA</span></h2>
       <p class="ozet">Hangi dosya nereye konur, hangi parçalar bir arada gerekir.</p>
       <ul class="kapsam">
         <li>Checkpoint, difüzyon modeli, VAE ve text encoder farkı</li>
@@ -221,8 +255,8 @@
     </article>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-layer-group" aria-hidden="true"></i>
-      <h2>LoRA kullanmak<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">04</span>
+      <h2>LoRA kullanmak<span class="rozet">YAKINDA</span></h2>
       <p class="ozet">Modelin davranışını değiştiren küçük ek katmanlar.</p>
       <ul class="kapsam">
         <li>Akışa nereden bağlanır</li>
@@ -239,8 +273,8 @@
     </div>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-pen-ruler" aria-hidden="true"></i>
-      <h2>Sıfırdan workflow<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">05</span>
+      <h2>Sıfırdan workflow<a class="rozet" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener">▶ BÖLÜM 2</a></h2>
       <p class="ozet">Her düğümü kendin bağlayarak çalışan bir akış kurmak. Rehberin dönüm noktası burası.</p>
       <ul class="kapsam">
         <li>Model, text encoder ve VAE'yi ayrı ayrı bağlamak</li>
@@ -251,8 +285,8 @@
     </article>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-floppy-disk" aria-hidden="true"></i>
-      <h2>Kaydetmek ve paylaşmak<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">06</span>
+      <h2>Kaydetmek ve paylaşmak<span class="rozet">YAKINDA</span></h2>
       <p class="ozet">Biriktirdiğin akışları düzenli tutmak ve başkalarının akışlarını çalıştırmak.</p>
       <ul class="kapsam">
         <li>Kaydetmek, dışa aktarmak, JSON'ın yapısı</li>
@@ -269,8 +303,8 @@
     </div>
 
     <article class="bolum">
-      <i class="bolum-ikon fa-solid fa-sliders" aria-hidden="true"></i>
-      <h2>KSampler ayarları<span class="rozet">yakında</span></h2>
+      <span class="bolum-ikon" aria-hidden="true">07</span>
+      <h2>KSampler ayarları<a class="rozet" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener">▶ BÖLÜM 2</a></h2>
       <p class="ozet">Üretimi belirleyen altı ayar. Hangisini ne zaman değiştireceğin.</p>
       <ul class="kapsam">
         <li>Steps — artırmanın ne zaman anlamsız olduğu</li>
@@ -286,10 +320,12 @@
     <p>Yeni bölüm çıktığında haberin olsun diye <a href="https://youtube.com/@lydaai" target="_blank" rel="noopener">YouTube kanalına</a> bakabilirsin. Eklenmesini istediğin bir konu varsa <a href="mailto:lyda@lyda.info">yaz</a>.</p>
   </div>
 
-  <footer>
-    <a href="/">lyda.info</a>
-  </footer>
 
 </main>
+
+<footer class="altbilgi">
+  <p class="dev">lyda<i></i></p>
+  <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a><a href="/rehber/">Rehber</a></nav></div>
+</footer>
 </body>
 </html>

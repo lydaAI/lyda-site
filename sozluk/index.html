@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lyda.info/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
-<meta name="theme-color" content="#FF5A4E">
+<meta name="theme-color" content="#09090C">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -23,57 +23,28 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/tuval.css">
+<script src="/ortak/fener.js" defer></script>
 
 <style>
-:root{
-  /* ---- Lyda AI tasarım sistemi, Gece teması ---- */
-  /* Kaynak: claude.ai artifact 7e1acb56-2c31-4163-9920-cd10782cc412 */
-  --zemin:#171A2B;
-  --zemin-panel:#242944;
-  --cizgi:#3B4266;
-  --metin:#FFF5E8;
-  --metin-ikincil:#D9CBB6;
-  --metin-soluk:#A3998B;
-  --kirmizi:#FF5A4E;
-  --uzerinde-kirmizi:#2A1608;
-  --bal:#FFC857;
-  --odak:#FFC857;
-  --kose-kucuk:12px;
-  --kose-orta:20px;
-  --kose-buyuk:32px;
-  --kose-hap:999px;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0}
 a,button{cursor:pointer}
-:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
 
-body{
-  background:var(--zemin);
-  color:var(--metin);
-  font-family:"Nunito",system-ui,sans-serif;
-  font-size:17px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  padding:clamp(2rem,6vw,4rem) 1.5rem 5rem;
-}
-
-.sayfa{max-width:720px;margin:0 auto}
+.sayfa{max-width:calc(720px + 3rem);margin:0 auto;padding:clamp(6rem,14vw,7.5rem) 1.5rem 0}
 
 /* ---------- Üst ---------- */
 .geri{
   display:inline-block;
-  color:var(--metin-ikincil);
-  text-decoration:none;
-  font-size:.85rem;
+  color:var(--ikincil);
+  font-size:.9rem;
   margin-bottom:1.6rem;
   transition:color .18s ease;
 }
 .geri:hover,.geri:focus-visible{color:var(--kirmizi)}
 
 h1{
-  font-family:"Nunito",system-ui,sans-serif;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
   font-weight:800;
   font-size:clamp(2rem,7vw,2.5rem);
   line-height:1;
@@ -81,7 +52,7 @@ h1{
 }
 
 .giris{
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   margin-top:.9rem;
   max-width:52ch;
   font-size:.95rem;
@@ -90,7 +61,7 @@ h1{
 /* ---------- Arama ve süzme ---------- */
 .araclar{
   position:sticky;
-  top:0;
+  top:76px;
   z-index:5;
   background:var(--zemin);
   padding:1.6rem 0 1rem;
@@ -101,7 +72,7 @@ h1{
 
 #arama{
   width:100%;
-  background:var(--zemin-panel);
+  background:var(--panel);
   border:1px solid var(--cizgi);
   border-radius:var(--kose-orta);
   color:var(--metin);
@@ -111,15 +82,15 @@ h1{
   transition:border-color .18s ease;
 }
 
-#arama::placeholder{color:var(--metin-ikincil)}
-#arama:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
+#arama::placeholder{color:var(--ikincil)}
+#arama:focus-visible{outline-offset:2px;border-radius:var(--kose-orta)}
 
 #temizle{
   position:absolute;
   right:.5rem;top:50%;
   transform:translateY(-50%);
   background:none;border:0;
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   font-size:1.1rem;
   line-height:1;
   padding:.35rem .5rem;
@@ -138,17 +109,18 @@ h1{
   background:none;
   border:1px solid var(--cizgi);
   border-radius:var(--kose-hap);
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   font:inherit;
   font-size:.8rem;
   padding:.3rem .8rem;
   transition:color .18s ease,border-color .18s ease;
 }
 
-.etiket:hover{color:var(--metin);border-color:rgba(255,245,232,.4)}
+.etiket:focus-visible{outline-offset:2px;border-radius:var(--kose-hap)}
+.etiket:hover{color:var(--metin);border-color:var(--ikincil)}
 
 .etiket[aria-pressed="true"]{
-  color:var(--uzerinde-kirmizi);
+  color:var(--uzerinde);
   background:var(--kirmizi);
   border-color:var(--kirmizi);
 }
@@ -158,7 +130,7 @@ h1{
 
 .bolum-baslik{
   color:var(--kirmizi);
-  font-size:.78rem;
+  font-size:.75rem;
   font-weight:700;
   letter-spacing:.06em;
   padding-bottom:.6rem;
@@ -186,13 +158,13 @@ h1{
 }
 
 .ingilizce{
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   font-size:.82rem;
   font-weight:400;
 }
 
 .terim p{
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   font-size:.93rem;
   margin-top:.35rem;
 }
@@ -202,7 +174,7 @@ h1{
 .terim code{
   font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.86em;
-  background:var(--zemin-panel);
+  background:var(--panel);
   border-radius:var(--kose-kucuk);
   padding:.1em .35em;
   color:var(--metin);
@@ -211,7 +183,7 @@ h1{
 /* ---------- Sonuç yok ---------- */
 #bos{
   display:none;
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   padding:2.5rem 0;
   font-size:.95rem;
 }
@@ -219,30 +191,28 @@ h1{
 #bos a{color:var(--metin);text-decoration-color:var(--kirmizi);text-underline-offset:3px}
 #bos a:hover{color:var(--kirmizi)}
 
-#durum{color:var(--metin-ikincil);font-size:.85rem;margin-top:1.2rem}
+#durum{color:var(--ikincil);font-size:.85rem;margin-top:1.2rem}
 #durum:empty{display:none}
 
 .bolum.gizli,.terim.gizli{display:none}
 
-footer{
-  margin-top:4rem;
-  padding-top:1.6rem;
-  border-top:1px solid var(--cizgi);
-  color:var(--metin-ikincil);
-  font-size:.82rem;
-}
-
-footer a{color:var(--metin-ikincil);transition:color .18s ease}
-footer a:hover{color:var(--kirmizi)}
-
-.komsu{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:1rem}
-.komsu a{font-size:.85rem;text-decoration:none}
+.not-satiri{color:var(--soluk);font-size:.875rem;margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--cizgi)}
+.not-satiri a{color:var(--ikincil);text-decoration:underline;text-decoration-color:var(--cizgi-2);text-underline-offset:3px}
+.not-satiri a:hover{color:var(--metin)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 
 <body>
+
+<div class="lamba" id="lamba"></div>
+<header class="gez">
+  <a class="logo" href="/"><i></i>lyda</a>
+  <nav><a href="/#ogren">Öğren</a><a href="/#videolar">Videolar</a><a href="/#prompter">Prompter</a><a href="/#topluluk">Topluluk</a></nav>
+  <a class="abone" href="https://youtube.com/@lydaai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>Abone ol</a>
+</header>
+
 <main class="sayfa">
 
   <a class="geri" href="/">← lyda.info</a>
@@ -526,17 +496,14 @@ footer a:hover{color:var(--kirmizi)}
     </article>
   </section>
 
-  <footer>
-    <div class="komsu">
-      <a href="/araclar/cozunurluk/">Çözünürlük seçici</a>
-      <a href="/araclar/model-adi/">Model adı çözücü</a>
-      <a href="/araclar/hatalar/">Hata sözlüğü</a>
-      <a href="/rehber/">ComfyUI Rehberi</a>
-    </div>
-    Eksik gördüğün bir terim varsa <a href="mailto:lyda@lyda.info">yaz</a>, eklerim. · <a href="/">lyda.info</a>
-  </footer>
+  <p class="not-satiri">Eksik gördüğün bir terim varsa <a href="mailto:lyda@lyda.info">yaz</a>, eklerim. · <a href="/">lyda.info</a></p>
 
 </main>
+
+<footer class="altbilgi">
+  <p class="dev">lyda<i></i></p>
+  <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a><a href="/rehber/">Rehber</a></nav></div>
+</footer>
 
 <script>
 (function () {

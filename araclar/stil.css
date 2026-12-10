@@ -1,79 +1,50 @@
 /* =================================================
    Lyda AI — araç sayfaları ortak stili
+   Jetonlar, font, zemin, odak halkası, gezinti ve altbilgi
+   /ortak/tuval.css'ten gelir; bu dosya ondan SONRA yüklenir.
    ================================================= */
 
-:root{
-  /* ---- Lyda AI tasarım sistemi, Gece teması ---- */
-  /* Kaynak: claude.ai artifact 7e1acb56-2c31-4163-9920-cd10782cc412 */
-  --zemin:#171A2B;
-  --zemin-panel:#242944;
-  --cizgi:#3B4266;
-  --metin:#FFF5E8;
-  --metin-ikincil:#D9CBB6;
-  --metin-soluk:#A3998B;
-  --kirmizi:#FF5A4E;
-  --uzerinde-kirmizi:#2A1608;
-  --bal:#FFC857;
-  --odak:#FFC857;
-  --kose-kucuk:12px;
-  --kose-orta:20px;
-  --kose-buyuk:32px;
-  --kose-hap:999px;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0}
 a,button{cursor:pointer}
-:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
 
 @view-transition{navigation:auto}
 ::view-transition-old(root),
 ::view-transition-new(root){animation-duration:.42s}
 
-body{
-  background:var(--zemin);
-  color:var(--metin);
-  font-family:"Nunito",system-ui,sans-serif;
-  font-size:17px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  cursor:default;
-  padding:clamp(2rem,6vw,4rem) 1.5rem 5rem;
-}
-
-.sayfa{max-width:720px;margin:0 auto}
+/* sabit gezintinin altında kalmasın diye üst boşluk */
+.sayfa{max-width:calc(720px + 3rem);margin:0 auto;padding:clamp(6rem,14vw,7.5rem) 1.5rem 0}
 
 /* ---------- Üst ---------- */
 .geri{
   display:inline-block;
-  color:var(--metin-ikincil);
-  text-decoration:none;
-  font-size:.85rem;
+  color:var(--ikincil);
+  font-size:.9rem;
   margin-bottom:1.6rem;
   transition:color .18s ease;
 }
 .geri:hover,.geri:focus-visible{color:var(--kirmizi)}
 
 h1{
-  font-family:"Nunito",system-ui,sans-serif;
+  font-family:"Bricolage Grotesque",system-ui,sans-serif;
   font-weight:800;
   font-size:clamp(2rem,7vw,2.5rem);
-  line-height:1.02;
-  letter-spacing:-.02em;
+  line-height:1.05;
+  letter-spacing:-.03em;
 }
 
 .giris{
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   margin-top:.9rem;
   max-width:52ch;
   font-size:.95rem;
 }
 
 /* ---------- Form öğeleri ---------- */
-label{display:block;font-size:.8rem;color:var(--metin-ikincil);margin-bottom:.45rem}
+label{display:block;font-size:.875rem;color:var(--ikincil);margin-bottom:.45rem}
 
 select,input[type="text"],input[type="number"],input[type="search"]{
   width:100%;
-  background:var(--zemin-panel);
+  background:var(--panel);
   border:1px solid var(--cizgi);
   border-radius:var(--kose-orta);
   color:var(--metin);
@@ -83,39 +54,40 @@ select,input[type="text"],input[type="number"],input[type="search"]{
   transition:border-color .18s ease;
 }
 
-select:focus-visible,input:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
-input::placeholder{color:var(--metin-soluk)}
+select:hover,input:hover{border-color:var(--cizgi-2)}
+select:focus-visible,input:focus-visible{outline-offset:2px;border-radius:var(--kose-orta)}
+input::placeholder{color:var(--soluk)}
 
 /* Seçenek düğmeleri */
 .secenekler{display:flex;flex-wrap:wrap;gap:.4rem}
 
 .secenek{
   background:none;
-  border:1px solid var(--cizgi);
+  border:1px solid var(--cizgi-2);
   border-radius:var(--kose-hap);
-  color:var(--metin-ikincil);
+  color:var(--ikincil);
   font:inherit;
-  font-size:.82rem;
+  font-size:.875rem;
   padding:.3rem .8rem;
   transition:color .18s ease,border-color .18s ease,background .18s ease;
 }
 
-.secenek:hover{color:var(--metin);border-color:rgba(255,245,232,.4)}
+.secenek:hover{color:var(--metin);border-color:var(--ikincil)}
 
 .secenek[aria-pressed="true"]{
   background:var(--kirmizi);
   border-color:var(--kirmizi);
-  color:var(--uzerinde-kirmizi);
+  color:var(--uzerinde);
   font-weight:700;
 }
 
-.secenek:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
+.secenek:focus-visible{outline-offset:2px;border-radius:var(--kose-hap)}
 
 /* ---------- Panel ---------- */
 .panel{
   border:1px solid var(--cizgi);
   border-radius:var(--kose-orta);
-  background:rgba(36,41,68,.75);
+  background:var(--panel);
   padding:1.2rem 1.3rem;
 }
 
@@ -123,11 +95,11 @@ input::placeholder{color:var(--metin-soluk)}
 
 /* ---------- Bölüm başlığı ---------- */
 .bolum-baslik{
+  font:600 .8125rem "JetBrains Mono",ui-monospace,monospace;
+  font-variant-ligatures:none;
   color:var(--kirmizi);
-  font-size:.8rem;
-  font-weight:700;
   padding-bottom:.55rem;
-  border-bottom:1px solid rgba(255,90,78,.3);
+  border-bottom:1px solid var(--cizgi-2);
   margin:2.6rem 0 1.1rem;
 }
 
@@ -137,10 +109,10 @@ input::placeholder{color:var(--metin-soluk)}
 .tablo th{
   text-align:left;
   font-weight:700;
-  font-size:.76rem;
-  color:var(--metin-ikincil);
+  font-size:.8125rem;
+  color:var(--ikincil);
   padding:0 .7rem .5rem 0;
-  border-bottom:1px solid var(--cizgi);
+  border-bottom:1px solid var(--cizgi-2);
 }
 
 .tablo td{
@@ -151,7 +123,7 @@ input::placeholder{color:var(--metin-soluk)}
 
 .tablo tr:last-child td{border-bottom:0}
 .tablo .vurgu{color:var(--metin);font-weight:700}
-.tablo .sonuk{color:var(--metin-ikincil)}
+.tablo .sonuk{color:var(--ikincil)}
 
 /* ---------- Kod ---------- */
 code,.tek-aralik{
@@ -160,26 +132,13 @@ code,.tek-aralik{
 }
 
 code{
-  background:var(--zemin-panel);
+  background:var(--panel);
   border-radius:var(--kose-kucuk);
   padding:.1em .38em;
   color:var(--metin);
 }
 
-/* ---------- Alt ---------- */
-footer{
-  margin-top:3.5rem;
-  padding-top:1.6rem;
-  border-top:1px solid var(--cizgi);
-  color:var(--metin-soluk);
-  font-size:.82rem;
-}
-
-footer a{color:var(--metin-soluk);transition:color .18s ease}
-footer a:hover{color:var(--kirmizi)}
-
-.komsu{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:1rem}
-.komsu a{color:var(--metin-ikincil);text-decoration:none;font-size:.85rem;transition:color .18s ease}
-.komsu a:hover{color:var(--kirmizi)}
-
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- Sayfa sonu notu ---------- */
+.not-satiri{color:var(--soluk);font-size:.875rem}
+.not-satiri a{color:var(--ikincil);text-decoration:underline;text-decoration-color:var(--cizgi-2);text-underline-offset:3px}
+.not-satiri a:hover{color:var(--metin)}

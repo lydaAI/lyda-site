@@ -4,6 +4,7 @@
   --metin:#F3F1EE; --ikincil:#B4AEA6; --soluk:#8C867E;
   --kirmizi:#FF5A4E; --uzerinde:#1A0B08; --bal:#FFC857;
   --egri:cubic-bezier(.23,1,.32,1);
+  --kose-kucuk:12px; --kose-orta:20px; --kose-buyuk:32px; --kose-hap:999px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,6 +39,24 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 .altbilgi{position:relative;padding:80px 4vw 40px;overflow:hidden;border-top:1px solid var(--cizgi);margin-top:60px}
 .dev{font:800 clamp(120px,24vw,360px)/.8 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em;color:rgba(243,241,238,.035);-webkit-text-stroke:1.5px #4A4A58;display:flex;align-items:flex-end;gap:.04em;margin:0;user-select:none}
 .dev i{width:.16em;height:.16em;border-radius:50%;background:var(--kirmizi);display:inline-block;margin-bottom:.05em}
+.alt-satir{display:flex;justify-content:space-between;color:var(--soluk);font-size:14px;margin-top:30px;flex-wrap:wrap;gap:12px}
+.alt-satir nav{display:flex;gap:18px;flex-wrap:wrap}
+.alt-satir nav a:hover{color:var(--metin)}
+
+/* ---------- yedi durak yolu (ana sayfa Öğren + rehber) ---------- */
+.yol{position:relative;display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:16px;overflow-x:auto;padding:10px 2px 22px;scroll-snap-type:x mandatory}
+.yol::before{content:"";position:absolute;left:20px;right:20px;top:39px;height:4px;border-radius:4px;background:var(--cizgi-2)}
+.durak{position:relative;scroll-snap-align:start;display:block}
+a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
+.durak .nokta{width:22px;height:22px;border-radius:50%;background:var(--zemin);border:4px solid var(--cizgi-2);margin:18px 0 18px 10px;position:relative;z-index:1}
+.durak.hazir .nokta{background:var(--kirmizi);border-color:var(--kirmizi);box-shadow:0 0 0 6px rgba(255,90,78,.2)}
+.durak .kart{background:var(--panel);border:1px solid var(--cizgi);border-radius:16px;padding:16px;min-height:150px;transition:transform .25s var(--egri),border-color .25s}
+.durak .kart:hover{transform:translateY(-4px);border-color:var(--cizgi-2)}
+.durak small{font:600 12px "JetBrains Mono",monospace;color:var(--soluk)}
+.durak h3{margin:6px 0 6px;font:800 19px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.durak p{margin:0;font-size:14px;color:var(--ikincil);line-height:1.45}
+.rozet{display:inline-block;white-space:nowrap;margin-top:10px;font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:999px;border:1px solid var(--cizgi-2);color:var(--soluk)}
+.durak.hazir .rozet{background:var(--kirmizi);color:var(--uzerinde);border-color:var(--kirmizi)}
 
 /* ---------- kaydırınca belirme ---------- */
 /* yalnız JS çalışıyorsa gizle (fener.js .js işaretini koyar) */
@@ -54,4 +73,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .belir,.js .belir{opacity:1;transform:none}
+  .yol{scroll-snap-type:none}
 }

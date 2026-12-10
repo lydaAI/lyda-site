@@ -98,20 +98,6 @@ section.blok{position:relative;padding:120px 4vw;max-width:1280px;margin:0 auto}
 .bolum-ust h2{font-size:clamp(40px,5vw,72px);margin:10px 0 0;font-weight:800}
 .bolum-ust p{color:var(--ikincil);max-width:38ch;margin:0}
 
-/* öğren: yol */
-.yol{position:relative;display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:16px;overflow-x:auto;padding:10px 2px 22px;scroll-snap-type:x mandatory}
-.yol::before{content:"";position:absolute;left:20px;right:20px;top:39px;height:4px;border-radius:4px;background:var(--cizgi-2)}
-.durak{position:relative;scroll-snap-align:start;display:block}
-a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
-.durak .nokta{width:22px;height:22px;border-radius:50%;background:var(--zemin);border:4px solid var(--cizgi-2);margin:18px 0 18px 10px;position:relative;z-index:1}
-.durak.hazir .nokta{background:var(--kirmizi);border-color:var(--kirmizi);box-shadow:0 0 0 6px rgba(255,90,78,.2)}
-.durak .kart{background:var(--panel);border:1px solid var(--cizgi);border-radius:16px;padding:16px;min-height:150px;transition:transform .25s var(--egri),border-color .25s}
-.durak .kart:hover{transform:translateY(-4px);border-color:var(--cizgi-2)}
-.durak small{font:600 12px "JetBrains Mono",monospace;color:var(--soluk)}
-.durak h3{margin:6px 0 6px;font:800 19px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
-.durak p{margin:0;font-size:14px;color:var(--ikincil);line-height:1.45}
-.rozet{display:inline-block;white-space:nowrap;margin-top:10px;font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:999px;border:1px solid var(--cizgi-2);color:var(--soluk)}
-.durak.hazir .rozet{background:var(--kirmizi);color:var(--uzerinde);border-color:var(--kirmizi)}
 
 .araclar{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
 .arac{position:relative;background:var(--panel);border:1px solid var(--cizgi);border-radius:20px;padding:22px;overflow:hidden;transition:border-color .25s,transform .25s var(--egri)}
@@ -178,11 +164,6 @@ a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
 .kanal h3 a::after{content:"";position:absolute;inset:0}
 .kanal .kucuk{z-index:2}
 
-/* altbilgi alt satırı */
-.alt-satir{display:flex;justify-content:space-between;color:var(--soluk);font-size:14px;margin-top:30px;flex-wrap:wrap;gap:12px}
-.alt-satir nav{display:flex;gap:18px;flex-wrap:wrap}
-.alt-satir nav a:hover{color:var(--metin)}
-
 @media (max-width:1080px){
   .kahraman{grid-template-columns:1fr;padding-top:110px;min-height:0}
   .araclar{grid-template-columns:1fr 1fr}
@@ -218,5 +199,4 @@ a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
   .kahraman h1 .vurgu path{stroke-dashoffset:0}
   .kablo-akis.aktif,.imlec{animation:none}
   .js .cerceve img{opacity:1;filter:none;transform:none}
-  .yol{scroll-snap-type:none}
 }
