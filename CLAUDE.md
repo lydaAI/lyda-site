@@ -37,14 +37,25 @@ Ara aşama, staging, build adımı yok. Yayın 30–60 saniye içinde geçer.
 ## Dosya ve URL haritası
 
 ```
-index.html                   → lyda.info            ana sayfa
+index.html                   → lyda.info            ana sayfa (Canlı Tuval)
+rehber/index.html            → /rehber/             rehber yol haritası (7 durak)
 sozluk/index.html            → /sozluk/             45 terimlik ComfyUI sözlüğü
-rehber/index.html            → /rehber/             rehber yol haritası
-araclar/stil.css             →                      araç + rehber sayfalarının paylaşılan stili
 araclar/cozunurluk/          → /araclar/cozunurluk/ çözünürlük seçici
 araclar/model-adi/           → /araclar/model-adi/  model dosya adı çözücü
 araclar/hatalar/             → /araclar/hatalar/    hata sözlüğü
-gorseller/01.jpg … 09.jpg    →                      arka plandaki akan görsel duvarı
+araclar/stil.css             →                      araç + rehber sayfalarının paylaşılan stili
+ortak/tuval.css              →                      bütün sayfaların ortağı: jetonlar, nokta ızgarası,
+                                                    lamba (fener), gezinti, altbilgi, .yol/.durak/.rozet, .belir
+ortak/fener.js               →                      imleç ışığı (--mx/--my) + kaydırınca belirme + .js işareti
+ana/ana.css                  →                      yalnız ana sayfaya özel stiller
+ana/veriler.js               →                      VIDEOLAR ve ORNEKLER dizileri (gerçek veri burada)
+ana/tuval.js                 →                      giriş düğümlerinin yerleşimi, bezier kablolar, sürükleme
+ana/videolar.js              →                      video ızgarasını VIDEOLAR'dan kurar
+ana/dongu.js                 →                      ComfyUI kuyruğu taklidi çalışma döngüsü
+ana/omurga.js                →                      kaydırmaya bağlı omurga kablosu, bekliyor → ✓ çalıştı
+testler/tasarim_testi.py     →                      statik tasarım denetimleri (jeton, yasaklı renk, ES5, yedekler)
+docs/superpowers/            →                      yeniden tasarımın spec'i ve planı
+gorseller/01.jpg … 09.jpg    →                      Prompter demosundaki örnek görseller (artık arka plan değil)
 paylasim.png                 →                      1200×624 sosyal kart
 favicon*.{ico,png}           →                      site ikonları
 CNAME                        →                      özel alan adı (dokunma)
@@ -53,75 +64,99 @@ dogrula.py                   →                      commit öncesi doğrulama 
 
 ## Marka
 
-Site, claude.ai'deki **"Lyda AI" tasarım sistemini** kullanır (artifact
-`7e1acb56-2c31-4163-9920-cd10782cc412`, `project/tokens.json` ve
-`project/README.md`). Karar: Emir, 2026-12-10. Değer değişecekse önce oradan
-teyit et. Site **Gece** temasında kalır (Emir, 2026-12-10); tasarım sistemi
-notundaki "site Gündüz'de" bu site için geçerli değil.
+Tasarım kaynağı artık claude.ai'deki "Lyda AI" tasarım sistemi değil,
+**onaylı yeniden tasarım spec'i**: `docs/superpowers/specs/2026-12-10-site-yeniden-tasarim-design.md`
+(Emir, 2026-12-10). Değer değişecekse önce oradan teyit et. Eski sistemin
+"Gece/Gündüz" ayrımı bu site için bitti; site tek temada, koyu **tuval** zeminde.
 
-**Renkler** (`:root` üç yerde: `index.html`, `sozluk/index.html`,
-`araclar/stil.css`; rehber ve araç sayfaları `stil.css`'ten alır):
+**Renkler** (`:root` tek yerde: `ortak/tuval.css`; diğer dosyalar `var()` ile alır,
+yeni onaltılık renk uydurma). Oranlar `--zemin / --panel / --panel-2` üzerinde ölçüldü:
 
 | Değişken | Değer | Kullanım |
 |---|---|---|
-| `--zemin` | `#171A2B` | zemin |
-| `--zemin-panel` | `#242944` | kart, girdi, kod zemini |
-| `--cizgi` | `#3B4266` | çerçeve, ayırıcı (anlam taşımaz) |
-| `--metin` | `#FFF5E8` | ana metin (15,98:1) |
-| `--metin-ikincil` | `#D9CBB6` | açıklama, ikincil metin (10,80:1) |
-| `--metin-soluk` | `#A3998B` | en soluk metin (6,14:1; panelde 5,07:1) |
-| `--kirmizi` | `#FF5A4E` | tek ana vurgu: kablo, simgeler, seçili durum (5,60:1; panelde 4,62:1, küçük kırmızı metni panel içine koyma) |
-| `--uzerinde-kirmizi` | `#2A1608` | kırmızı dolgu üstündeki metin; kırmızı üstüne krem/beyaz yazma |
-| `--bal` | `#FFC857` | seyrek ikinci vurgu: "yeni", "ipucu", başarı ✓ |
-| `--odak` | `#FFC857` | odak halkası, 3px düz |
+| `--zemin` | `#09090C` | sayfa zemini |
+| `--panel` | `#121217` | kart, düğüm gövdesi |
+| `--panel-2` | `#17171E` | hover, ikincil yüzey |
+| `--cizgi` | `#25252F` | kenar, ayırıcı (anlam taşımaz) |
+| `--cizgi-2` | `#33333F` | belirgin kenar |
+| `--metin` | `#F3F1EE` | ana metin (17,64 / 16,56 / 15,82:1) |
+| `--ikincil` | `#B4AEA6` | açıklama (9,04 / 8,49 / 8,11:1) |
+| `--soluk` | `#8C867E` | en soluk metin (5,52 / 5,18 / 4,95:1) |
+| `--kirmizi` | `#FF5A4E` | tek ana vurgu: kablo, düğme, hazır durumu (6,46 / 6,07 / 5,79:1) |
+| `--uzerinde` | `#1A0B08` | kırmızı dolgu üstündeki metin (6,23:1); kırmızı üstüne krem/beyaz yazma |
+| `--bal` | `#FFC857` | seyrek ikinci vurgu: görsel çıktı kablosu, fener, "yeni", odak halkası (12,93 / 12,14 / 11,59:1) |
 
 Köşeler: `--kose-kucuk` 12px, `--kose-orta` 20px, `--kose-buyuk` 32px,
-`--kose-hap` 999px. Keskin köşe yok.
+`--kose-hap` 999px. Keskin köşe yok. Kartlar düz panel + 1px kenar; gölge yalnız
+düğümlerde. Easing: `--egri` = `cubic-bezier(.23,1,.32,1)`.
 
 **Kırmızı tek ana vurgu; bal seyrek ikinci vurgu.** Anlam hiçbir zaman yalnız
 renkle verilmez (✓/✕ + kelime). **Yeşil yok** (kırmızı–yeşil renk körlüğü).
 Saf `#000`, `#FFF`, `#FF0000` ve **doğrusal gradyan** kullanma; atmosfer
-gerekiyorsa `radial-gradient`.
+gerekiyorsa `radial-gradient`. Eşikler: normal metin 4,5:1, ≥24px (ya da ≥18,66px
+kalın) metin 3:1. **Küçük kırmızı metni panel içine koyma** (panelde 6,07:1 ama
+hover/yarı saydam yüzeylerde sınıra yaklaşır); panel içi küçük bağlantı `--metin`
+ve kırmızı alt çizgi olsun (`.mini-abone` böyle). Odak halkası 3px düz `--bal`;
+kırpan (`overflow`) bir kapsayıcının kenarına bitişik odaklanabilir öğe koyma,
+halka (3px + 3px ofset) kesilir.
 
 **Yazı tipleri** (Google Fonts):
-- Nunito — başlık 800 (h1 en çok 40px, h2 28px), gövde 400/700, 17px
-- JetBrains Mono — kod, dosya adı, hata mesajı; `font-variant-ligatures:none`
+- Bricolage Grotesque 800 — başlık, logo, büyük sayılar
+- Manrope 400/500/700/800 — gövde, 17px (en küçük metin 12px, gövde ≥ 14px)
+- JetBrains Mono — kod, dosya adı, etiket, hata mesajı; `font-variant-ligatures:none`
 
-**Simgeler**: Font Awesome 6.5.2, cdnjs'ten. Hugging Face logosu FA'da yok,
-`svg.hf` olarak satır içi SVG gömülü.
+**Simgeler**: Font Awesome 6.5.2 (cdnjs) araç/rehber sayfalarında. Hugging Face
+logosu FA'da yok, `svg.hf` olarak satır içi SVG gömülü.
 
 **Ses tonu**: samimi ama abartısız, ikinci tekil şahıs ("öğren", "kur").
-Pazarlama dili, ünlem yağmuru, emoji yok.
+Pazarlama dili, ünlem yağmuru, emoji yok. **Uydurma içerik yok**: sahte video,
+süre ya da sayı canlıya çıkmaz; örnekler "örnek" etiketli.
 
 ## Tasarım dili
 
-Sayfanın omurgası **kırmızı bir "kablo"** ve üstündeki içi dolu node
-düğümleri — ComfyUI'ın node grafiğine gönderme. Biçimi tasarım sistemindeki
-gibi (Emir, 2026-12-10): 8px, yumuşak eğri, uçları yuvarlak, içi dolu düğüm.
-Ana sayfada satır içi SVG (`svg.kablo`, `vector-effect:non-scaling-stroke`,
-`preserveAspectRatio="none"`): liste uzayıp kısalınca boyu esner, kalınlığı
-8px kalır. Bir sayfada en fazla bir kablo. Yeni bir bölüm eklerken bu
-metaforu sürdür, paralel ikinci bir görsel sistem kurma. (Bir kez yatay kart
-şeridi denendi, tam da bu yüzden reddedildi.)
+Konsept **Canlı Tuval**: site bir ComfyUI tuvali gibi davranır. Her sayfanın
+zemininde sabit 24px nokta ızgarası var. Ana sayfanın girişi bir **düğüm
+tuvali**: Son Video, Lyda Prompter, Görsel ve Topluluk düğümleri bezier
+kablolarla bağlı. Düğümler başlığından sürüklenir (yalnız ince imleçli cihazlarda
+ve ≥ 1080px'te), kablolar onlarla esner. Tuvalde bir ComfyUI kuyruğu taklidi
+döner: video düğümü çalışır → kırmızı kablo → Prompter Türkçe fikri İngilizce
+prompt'a yazar → bal kablo → Görsel bulanıktan nete gelir → 3 sn bekler → sıradaki
+örnek.
 
-Ana sayfanın iki alanı var ve **birbirine karışmamalı**: üstte YouTube/kanal
-bağlantı paneli, altta hazır araçlar. Aralarında `.ayrac` var — `--cizgi`
-renginde 1px çizgi ve ortada içi dolu kırmızı düğüm.
+**Kablo renk anlamı**: kırmızı = veri/bilgi akışı; bal = görsel çıktı. Soluk
+kesikli kablo topluluk bağlantısı. **Bir sayfada tek kablo sistemi**: ana sayfada
+giriş tuvali ve omurga, rehberde tek yatay yol. Yeni bölümde bu metaforu sürdür,
+paralel ikinci bir görsel sistem kurma.
 
-**Ana sayfada yalnız hazır içerik.** Kilitli ("yakında") bölümler yalnız
-`/rehber/`'de durur. Bir rehber bölümü yayına girince ana sayfaya
-`<a class="dugum hazir">` kartı olarak eklenir; kilitli bölüm eklenmez.
+**Fener**: imleç renkli leke bırakmaz; yalnız imlecin çevresindeki ızgara
+noktalarını bal rengine yakar (`.lamba`, `--mx/--my`). Dokunmatikte yok, imleç
+pencereden çıkınca söner.
 
-Arka plan: 5 kolon halinde akan görsel duvarı (`.fon`), üstünde ortası
-koyulaştırılmış radyal perde (`.perde`) — metin görselin üstünde okunabilsin
-diye. Ayarlanabilir tek düğme `--fon-perde` (şu an `.84`). **Düşürürsen**
-görseller belirginleşir, metin okunaksızlaşır.
+**Omurga**: ana sayfada bölümlerin solundan geçen dikey kablo, kaydırdıkça
+dolar. Her bölümün `.numara` etiketi sinyal ulaşınca `bekliyor` → `✓ çalıştı`
+olur. < 1080px'te gizli. Hareket azaltmada tam dolu ve hepsi "çalıştı".
 
-Bilinen CSS incelikleri — bozmadan önce nedenini bil:
+Ana sayfa akışı: gezinti (yüzen hap) → giriş tuvali → 01 Öğren (7 durak + 4 araç
+kartı) → 02 Videolar (gerçek videolar) → 03 Üret (Prompter vitrini, "yakında") →
+04 Topluluk → altbilgi. "Öğren" yolu 7 durağın hepsini gerçek durumuyla gösterir
+(yayında = kırmızı "hazır", diğerleri "yakında"). Rehberdeki yol aynı `.yol` /
+`.durak` / `.rozet` parçalarını kullanır (`ortak/tuval.css`).
+
+Bilinen CSS/JS incelikleri, bozmadan önce nedenini bil:
+- **`.js` sınıfı kapısı**: `fener.js` `<html>`'e `.js` koyar; gizleyen/belirten
+  kurallar (`.js .belir`, canlı tuval düzeni) yalnız `.js` varken geçerli. JS
+  kapalıysa sayfa okunur ve bağlantılar çalışır (`<noscript>`, statik yedek).
+- `.belir` öğeleri `translateY` altındayken `getBoundingClientRect()` yanlış
+  konum verir; düzen hesabı `offsetTop` zinciriyle yapılır.
+- Arka plan sekmesinde animasyon/`requestAnimationFrame` donar; tarayıcıyla
+  kontrol ederken sekme önde olmalı. Döngü sekme gizliyken durur, dönünce temiz
+  turdan başlar.
+- `html{scroll-behavior:smooth}` var; kaydırma ölçen kontrollerde
+  `scrollTo({top, behavior:'instant'})` kullan, yoksa yarı yolda ölçersin.
+- Yalnız `transform`, `opacity`, `filter` canlandır (omurga dolgusu `transform`
+  ile). `width/height/top/left` canlandırma.
 - Akordeonlarda yumuşak yükseklik için `grid-template-rows: 0fr → 1fr`.
 - `scroll-snap` kapsayıcı dolgusunu yiyor; `scroll-padding-inline` ile çözüldü.
-- Mobil medya sorgusu `.uc{top:1.32rem}`'den **sonra** gelmeli, yoksa kaynak
-  sırasında kaybediyor ve kablo noktaları yanlarda kalıyor.
 - `@view-transition { navigation: auto }` sayfalar arası geçiş için — yalnız
   Chrome/Edge'de çalışır, diğerlerinde sessizce düşer.
 - Türkçe arama her yerde `toLocaleLowerCase("tr")` + `.replace(/ı/g,"i")` ile
@@ -130,19 +165,22 @@ Bilinen CSS incelikleri — bozmadan önce nedenini bil:
 - Hata sözlüğü birebir eşleşme bulamazsa sorguyu kelimelere bölüp en çok
   kelimesi tutan kayıtları gösteriyor (tam hata mesajı yapıştırılınca).
 - `prefers-reduced-motion` altında bütün animasyonlar sıfırlanıyor; yeni
-  animasyon eklersen oraya da ekle.
+  animasyon eklersen `ortak/tuval.css`'teki bloğa da bak.
+- Altbilgideki dev "lyda" yazısı süs (`aria-hidden`), kontrast ölçümüne girmez.
 
 ## Kod düzeni
 
 Build adımı, bağımlılık, framework **yok** — düz HTML/CSS/JS. Öyle kalsın;
 bir araç zinciri eklemek bu projenin boyutuna göre net bir kayıp.
 
-- `index.html` ve `sozluk/index.html`: stil satır içi `<style>` bloğunda.
-- `rehber/` ve `araclar/*/`: paylaşılan `/araclar/stil.css` + sayfaya özel
-  satır içi ek. Ortak jetonları (`.sayfa`, `.geri`, `h1`, `.panel`, `.tablo`,
-  `.secenek`, `footer`, `.komsu`) orada ara, kopyalama.
-- JS yok denecek kadar az ve ES5 ağırlıklı (`var`, fonksiyon bildirimi). Mevcut
-  dosyalarda bu üslubu sürdür.
+- Her sayfa `ortak/tuval.css` + `ortak/fener.js`'i bağlar; jetonlar, gezinti,
+  altbilgi, `.yol/.durak/.rozet` orada. Kopyalama, orada ara.
+- `index.html`: ortak dosyalar + `ana/` altındaki dosyalar (`ana.css`, JS'ler).
+- `rehber/` ve `araclar/*/`: `/araclar/stil.css` + sayfaya özel satır içi ek.
+  Ortak jetonları (`.sayfa`, `.geri`, `h1`, `.panel`, `.tablo`, `.secenek`,
+  `.komsu`) orada ara. `sozluk/index.html` stili satır içi, ama jetonlar `var()`.
+- JS yok denecek kadar az ve ES5 (`var`, fonksiyon bildirimi; ok fonksiyonu,
+  `async/await`, `let/const` yok). Mevcut dosyalarda bu üslubu sürdür.
 - Dış bağlantılar her zaman `target="_blank" rel="noopener"`.
 - Sayfa `<!DOCTYPE html>` ile başlamalı, önünde tek boşluk bile olmasın
   (quirks mode'a düşüyor — bir kez oldu).
@@ -169,19 +207,25 @@ Bu bölüm Emir'le çalışırken öğrenilenler. Teknik kurallar kadar bağlay�
 
 ## Değişiklik öncesi doğrulama
 
-Her commit öncesi:
+Her commit öncesi (Windows'ta `python`; `python3` Store kısayoluna gidiyor):
 
 ```bash
-python3 dogrula.py          # etiket dengesi + iç bağlantılar + DOCTYPE
+PYTHONIOENCODING=utf-8 python dogrula.py                  # etiket dengesi + iç bağlantılar + DOCTYPE → Temiz.
+PYTHONIOENCODING=utf-8 python testler/tasarim_testi.py    # jeton, yasaklı renk, ES5, yedekler → TAMAM
 ```
 
 Görsel kontrol için yerel sunucu:
 
 ```bash
-python3 -m http.server 8777     # depo kökünden
+python -m http.server 8777     # depo kökünden
 ```
 
-Playwright ile ekran görüntüsü alırken iki tuzak var:
+Kontrast ölçümü: tarayıcıda her görünen metin için `getComputedStyle` rengi ile
+en yakın opak ata arka planı (yarı saydamlar üst üste bindirilerek) WCAG bağıl
+parlaklığıyla karşılaştırılır; `.belir` öğelerine `gorundu` ekleyip ölç. Önbellek
+CSS'i eski tutar: `cache-control: no-cache` gönder.
+
+Playwright'la (bulut kutusunda) ekran görüntüsü alırken iki tuzak var:
 - Chromium `/opt/pw-browsers/` altında, `executablePath` ile verilmeli;
   `playwright install` **çalıştırma**.
 - Bu kutuda bütün CDN'ler (cdnjs/jsdelivr/unpkg) ve `lyda.info` 403 dönüyor.
@@ -212,11 +256,13 @@ attığına göre "Verified" farklı sağlanıyor:
 Bunlar **canlıda** ve gerçek değerle doldurulmayı bekliyor:
 
 - `index.html` oynatma listesi bağlantısı: `playlist?list=OYNATMA_LISTESI_ID`
-  — gerçek liste kimliği yok.
-- `discord.gg/lyda` — davet bağlantısının doğruluğu teyit edilmedi.
-- Rehber bölümlerinin 7'si "yakında" etiketli; içerik yok. Ana sayfadaki
-  süzgeç kaldırıldı (2026-12-10); bölümler yayınlandıkça ana sayfaya hazır
-  kart olarak eklenir.
+  — gerçek liste kimliği hâlâ yok (`dogrula.py` bunu uyarı olarak gösterir).
+- `discord.gg/lyda` — davet bağlantısı **teyit edildi** (Emir, 2026-12-10).
+- Rehberin 7 bölümünden 2'sinin videosu yayında: Kurulum → Bölüm 1,
+  Sıfırdan workflow ve KSampler ayarları → Bölüm 2. Diğer 5'i "yakında"; içerik
+  yok. Bölümler yayınlandıkça `ana/veriler.js` ve rehber durumu güncellenir.
+- Lyda Prompter henüz **çalışan bir araç değil**: ana sayfada vitrin ve demo
+  (örnek metinler "örnek" etiketli), "yakında".
 - "Modeller" konu başlığı benim koyduğum geçici bir ad; değişebilir.
 - Rehber bölüm simgeleri geçici.
 - `og:url` `https://lyda.info` (sonda eğik çizgi yok), canlı bağlantı
@@ -230,4 +276,13 @@ Emir'in onayladığı ama **girdi beklediği** işler:
 - **Sampler/scheduler karşılaştırma aracı** — sabit seed'de örnek görsel
   ızgarasını onun üretmesi lazım.
 - **Workflow galerisi** — onun `.json` workflow dosyaları lazım.
+- **Lyda Prompter'ın kendisi** — şu an vitrin/demo; çalışan araç değil.
 - Sözlük / hata sözlüğü / model adı metinlerinin doğruluk kontrolü.
+
+Emir'in **onayını bekleyen içerik** (bloklamaz, yayından önce):
+
+- Prompter örnek prompt'ları (`ORNEKLER`: üç Türkçe fikir + İngilizce prompt) ve
+  vitrin sohbet metni.
+- Rehber durağı ↔ video eşleşmesi.
+- Topluluk kartlarındaki açıklama metinleri.
+
