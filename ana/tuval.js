@@ -1,12 +1,12 @@
 /* Giriş tuvali: düğüm yerleşimi, kablo çizimi, sürükleme. Döngü: dongu.js */
 var LydaTuval = (function(){
   var kok = document.documentElement;
-  if((' ' + kok.className + ' ').indexOf(' js ') < 0) kok.className += ' js';
+  if((' ' + kok.className + ' ').indexOf(' js ') < 0) kok.className = (kok.className + ' js').replace(/^\s+/, '');
   var tuval = document.getElementById('tuval');
   if(!tuval) return {ciz:function(){}, kablo:function(){return null;}};
   var svg = tuval.querySelector('svg.kablolar');
   var NS = 'http://www.w3.org/2000/svg';
-  var KANAL = 'https://youtube.com/@lydaai';
+  var KANAL = 'https://www.youtube.com/@lydaai';
   var tasindi = {};
 
   var baglar = [
@@ -78,12 +78,34 @@ var LydaTuval = (function(){
     ciz();
   }
 
+  /* Kahraman alanı: rozet, CTA ve sayaç VIDEOLAR'dan; boşsa kanala yönlendir */
+  function kahramanDoldur(){
+    if(typeof VIDEOLAR === 'undefined') return;
+    var etiket = document.getElementById('h-etiket');
+    var yazi = document.getElementById('h-etiket-yazi');
+    var cta = document.getElementById('h-cta');
+    var sayi = document.getElementById('h-sayi');
+    var v = VIDEOLAR[0];
+    if(!v){
+      if(etiket) etiket.style.display = 'none';
+      if(sayi) sayi.style.display = 'none';
+      if(cta){ cta.href = KANAL; cta.textContent = 'Kanala git \u25B6'; }
+      return;
+    }
+    if(etiket) etiket.style.display = '';
+    if(sayi) sayi.style.display = '';
+    if(yazi) yazi.textContent = 'Bölüm ' + v.bolum + ' yayında: ' + v.kisa;
+    if(cta){ cta.href = 'https://www.youtube.com/watch?v=' + v.kimlik; cta.textContent = 'Son videoyu izle \u25B6'; }
+    if(sayi){ var b = sayi.querySelector('b'); if(b) b.textContent = VIDEOLAR.length; }
+  }
+
   /* Son Video düğümünü VIDEOLAR'dan tazele; boşsa Kanal düğümü yap */
   function videoDoldur(){
     var d = document.getElementById('d-video');
     if(!d || typeof VIDEOLAR === 'undefined') return;
     var v = VIDEOLAR[0], bas = d.querySelector('.dugum-bas');
     if(!v){
+      if(!d.querySelector('.video-bag')) return;
       d.querySelector('.video-bag').outerHTML =
         '<div class="kanal-icerik"><div class="video-baslik">Lyda AI</div>' +
         '<a class="dugme kirmizi" href="' + KANAL + '" target="_blank" rel="noopener">Abone ol</a></div>';
@@ -138,6 +160,7 @@ var LydaTuval = (function(){
   }
 
   videoDoldur();
+  kahramanDoldur();
   window.addEventListener('resize', yerlestir);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(yerlestir);
   var resimler = tuval.querySelectorAll('img');
@@ -146,6 +169,7 @@ var LydaTuval = (function(){
 
   return {
     ciz: ciz,
+    tazele: function(){ videoDoldur(); kahramanDoldur(); },
     kablo: function(i){ return baglar[i] ? {taban: baglar[i].taban, akis: baglar[i].akis} : null; }
   };
 })();

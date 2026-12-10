@@ -30,6 +30,15 @@ def oku(yol):
         return f.read()
 
 
+def videolar():
+    """ana/veriler.js içindeki VIDEOLAR: [(kimlik, bolum, kisa)], en yeni başta."""
+    v = oku("ana/veriler.js")
+    v = v[:v.index("ORNEKLER")]
+    sonuc = re.findall(r"kimlik:'([^']+)',\s*bolum:(\d+).*?kisa:'([^']*)'", v)
+    assert sonuc, "veriler.js içinde video bulunamadı"
+    return [(k, int(b), ks.replace("\\'", "'")) for k, b, ks in sonuc]
+
+
 def sade(metin):
     return re.sub(r"\s+", "", metin).lower()
 
@@ -83,6 +92,10 @@ def test_fener_dokunmatik():
 def test_hareket_azaltma():
     b = sade(blok(oku("ortak/tuval.css"), "@media (prefers-reduced-motion:reduce)"))
     assert ".belir{" in b and "opacity:1" in b, "azaltılmış harekette .belir görünür değil"
+    assert "html{scroll-behavior:auto}" in b, "azaltılmış harekette yumuşak kaydırma kapanmıyor"
+    f = oku("ortak/fener.js")
+    assert "documentElement.addEventListener('pointerleave'" in f, "fener pointerleave documentElement'e bağlı değil"
+    assert "requestAnimationFrame" in f, "fener pointermove rAF ile kısılmalı"
 
 
 def test_belir_js_isaretine_bagli():
@@ -91,7 +104,7 @@ def test_belir_js_isaretine_bagli():
     for m in re.finditer(r"(^|[^.\w-])\.belir\{([^}]*)\}", css):
         assert "opacity:0" not in m.group(2), "koşulsuz .belir kuralı opacity:0 içeriyor"
     assert ".js.belir{opacity:0" in css, ".js .belir gizleme kuralı yok"
-    assert "classname" in sade(oku("ortak/fener.js")) and "'js'" in oku("ortak/fener.js"), \
+    assert "classname" in sade(oku("ortak/fener.js")) and "js'" in oku("ortak/fener.js"), \
         "fener.js documentElement'e js sınıfı eklemiyor"
 
 
@@ -142,8 +155,26 @@ def test_bolumler():
 
 def test_uydurma_yok():
     h = oku("index.html")
-    for y in ["Bölüm 3 yayında", "18:24", "12:08", "2 gün önce", "Lyda Atölye"]:
+    for y in ["18:24", "12:08", "2 gün önce", "Lyda Atölye"]:
         assert y not in h, "uydurma içerik: " + y
+    v = videolar()
+    m = re.search(r'id="h-sayi"><b>(\d+)</b>', h)
+    assert m and int(m.group(1)) == len(v), "'N bölüm yayında' sayısı VIDEOLAR uzunluğuyla uyuşmuyor"
+    enbuyuk = max(b for _, b, _ in v)
+    for k in re.findall(r"Bölüm (\d+) yayında", h):
+        assert int(k) <= enbuyuk, "veride olmayan bölüm yayında görünüyor: " + k
+
+
+def test_kahraman_yedegi_veriyle_tutarli():
+    h = oku("index.html")
+    kimlik, bolum, kisa = videolar()[0]
+    assert ("Bölüm %d yayında: %s" % (bolum, kisa)) in h, "hero rozeti son videoyla uyuşmuyor"
+    assert re.search(r'id="h-cta" href="https://www\.youtube\.com/watch\?v=%s"' % kimlik, h), "hero CTA son videoya gitmiyor"
+    d = h[h.index('id="d-video"'):h.index('id="d-prompter"')]
+    assert 'v=' + kimlik in d and ("Bölüm %d" % bolum) in d, "#d-video yedeği son videoyla uyuşmuyor"
+    t = oku("ana/tuval.js")
+    for k in ["h-etiket", "h-cta", "h-sayi", "VIDEOLAR.length", "Kanala git", "https://www.youtube.com/@lydaai"]:
+        assert k in t, "tuval.js içinde yok: " + k
 
 
 def test_prompter_yakinda():
@@ -159,9 +190,19 @@ def test_tuval_isaretleme():
         assert 'id="%s"' % i in h, "düğüm yok: " + i
     for p in ["video-o", "prompter-i", "prompter-o", "gorsel-i", "topluluk-i"]:
         assert 'data-port="%s"' % p in h, "port yok: " + p
-    v = oku("ana/veriler.js")
-    assert "BmQpvZtgzoY" in v and "hUWbsawwKic" in v, "VIDEOLAR kimlikleri eksik"
+    assert len(videolar()) >= 1, "VIDEOLAR boş"
     assert "LydaTuval" in oku("ana/tuval.js"), "LydaTuval açılmıyor"
+
+
+def test_prompter_js_siz_dolu():
+    v = oku("ana/veriler.js")
+    o = v[v.index("ORNEKLER"):]
+    fikir = re.search(r"fikir:'((?:[^'\\]|\\.)*)'", o).group(1).replace("\\'", "'")
+    prompt = re.search(r"prompt:'((?:[^'\\]|\\.)*)'", o).group(1).replace("\\'", "'")
+    h = oku("index.html")
+    assert '<span id="p-yazi">%s</span>' % fikir in h, "JS'siz FİKRİN kutusu ORNEKLER[0] ile dolu değil"
+    assert '<div class="cikti" id="p-cikti">%s</div>' % prompt in h, "JS'siz PROMPT kutusu ORNEKLER[0] ile dolu değil"
+    assert "tuval.querySelectorAll('.calisiyor, .aktif')" in oku("ana/dongu.js"), "temizle() tuvalle sınırlı değil"
 
 
 def test_ornek_etiketi():
@@ -223,7 +264,7 @@ def test_video_yedek():
     beklenen = [("Kurulum", "▶ BÖLÜM 1"), ("Arayüz ve node mantığı", "YAKINDA"), ("Model seçimi ve kurulumu", "YAKINDA"),
                 ("LoRA kullanmak", "YAKINDA"), ("Sıfırdan workflow", "▶ BÖLÜM 2"),
                 ("Kaydetmek ve paylaşmak", "YAKINDA"), ("KSampler ayarları", "▶ BÖLÜM 2")]
-    videolar = {"1": "hUWbsawwKic", "2": "BmQpvZtgzoY"}
+    kimlikler = dict((str(b), k) for k, b, _ in videolar())
     r = oku("rehber/index.html")
     rehber = [re.sub(r"<[^>]+>.*?</[^>]+>|<[^>]+>", "", x).strip() for x in re.findall(r"<h2>(.*?)</h2>", r, re.S)]
     assert len(rehber) == 7, "rehberde 7 h2 olmalı"
@@ -236,7 +277,7 @@ def test_video_yedek():
         else:
             n = rozet[-1]
             assert d.lstrip().startswith("<a "), "hazır durak bağlantı değil: " + ad
-            assert 'href="https://www.youtube.com/watch?v=%s"' % videolar[n] in d, "durak videosu yanlış: " + ad
+            assert 'href="https://www.youtube.com/watch?v=%s"' % kimlikler[n] in d, "durak videosu yanlış: " + ad
             assert 'target="_blank"' in d and 'rel="noopener"' in d, "durak dış bağlantı nitelikleri: " + ad
 
 
@@ -309,7 +350,8 @@ def test_ic_sayfalar():
 def test_rehber_yol():
     r = oku("rehber/index.html")
     assert r.count('class="durak') == 7, "rehberde 7 durak olmalı"
-    assert r.count("hUWbsawwKic") >= 1 and r.count("BmQpvZtgzoY") >= 2, "rehber durak videoları eksik"
+    for k, b, _ in videolar():
+        assert k in r, "rehberde video yok: bölüm %d" % b
     assert "rozet" in r and "▶ BÖLÜM 1" in r and "YAKINDA" in r, "rehber rozetleri yok"
 
 
