@@ -101,7 +101,7 @@ kırpan (`overflow`) bir kapsayıcının kenarına bitişik odaklanabilir öğe 
 halka (3px + 3px ofset) kesilir.
 
 **Yazı tipleri** (Google Fonts):
-- Bricolage Grotesque 800 — başlık, logo, büyük sayılar
+- Bricolage Grotesque 500/700/800 yüklü; başlık, logo, büyük sayılar 800
 - Manrope 400/500/700/800 — gövde, 17px (en küçük metin 12px, gövde ≥ 14px)
 - JetBrains Mono — kod, dosya adı, etiket, hata mesajı; `font-variant-ligatures:none`
 
@@ -140,11 +140,14 @@ olur. < 1080px'te gizli. Hareket azaltmada tam dolu ve hepsi "çalıştı".
 Ana sayfa akışı: gezinti (yüzen hap) → giriş tuvali → 01 Öğren (7 durak + 4 araç
 kartı) → 02 Videolar (gerçek videolar) → 03 Üret (Prompter vitrini, "yakında") →
 04 Topluluk → altbilgi. "Öğren" yolu 7 durağın hepsini gerçek durumuyla gösterir
-(yayında = kırmızı "hazır", diğerleri "yakında"). Rehberdeki yol aynı `.yol` /
+(yayında = kırmızı "hazır", diğerleri "yakında"): 3 hazır durak (Kurulum,
+Sıfırdan workflow, KSampler ayarları) ve 4 "yakında". Üret vitrininde "Yakında"
+rozeti var, hero cümlesi "yakında Lyda Prompter ile üret" der. Rehberdeki yol aynı `.yol` /
 `.durak` / `.rozet` parçalarını kullanır (`ortak/tuval.css`).
 
 Bilinen CSS/JS incelikleri, bozmadan önce nedenini bil:
-- **`.js` sınıfı kapısı**: `fener.js` `<html>`'e `.js` koyar; gizleyen/belirten
+- **`.js` sınıfı kapısı**: `fener.js` ve `tuval.js` ikisi de `<html>`'e `.js` koyar
+  (boşluksuz, zaten varsa dokunmaz); gizleyen/belirten
   kurallar (`.js .belir`, canlı tuval düzeni) yalnız `.js` varken geçerli. JS
   kapalıysa sayfa okunur ve bağlantılar çalışır (`<noscript>`, statik yedek).
 - `.belir` öğeleri `translateY` altındayken `getBoundingClientRect()` yanlış
@@ -159,8 +162,11 @@ Bilinen CSS/JS incelikleri, bozmadan önce nedenini bil:
 - `.yol` (`ortak/tuval.css`) `scroll-snap-type:x mandatory` kullanır. Yan dolgusu
   8px: `overflow-x:auto` kenardaki odak halkasını (3px + 3px ofset) kırpmasın
   diye. Snap dolguyu yerse `scroll-padding-inline` ver.
-- `@view-transition { navigation: auto }` sayfalar arası geçiş için — yalnız
-  Chrome/Edge'de çalışır, diğerlerinde sessizce düşer.
+  Yol çizgisi her `.durak`'ın kendi `::after` parçasıdır (tek bir `.yol::before`
+  kaydırılan genişliğe yetmiyordu).
+- `@view-transition { navigation: auto }` sayfalar arası geçiş için: ana sayfada
+  (`index.html` satır içi) ve `araclar/stil.css` kullanan sayfalarda (rehber, üç
+  araç). Sözlükte yok. Yalnız Chrome/Edge'de çalışır, diğerlerinde sessizce düşer.
 - Türkçe arama her yerde `toLocaleLowerCase("tr")` + `.replace(/ı/g,"i")` ile
   (`sadelestir()`). Yalnız "tr" küçültme "İ"yi çözer ama "CLIP"i "clıp" yapıp
   İngilizce terimleri bulunmaz kılıyordu; iki tarafı da katlamak ikisini çözer.
@@ -250,6 +256,23 @@ attığına göre "Verified" farklı sağlanıyor:
   Committer'ı Claude yaparsan GitHub commit'i "Unverified" gösterir.
   Bu makinede `python3` Store kısayoluna gidiyor; `python` kullan.
 
+## Yeni bölüm yayınlanınca
+
+1. Videoyu `ana/veriler.js` içindeki `VIDEOLAR` dizisinin **başına** ekle
+   (`kimlik`, `bolum`, `baslik`, `kisa`, `sure`, `tarih`). Hero rozeti, "Son
+   videoyu izle" bağlantısı, "N bölüm yayında" sayacı, `#d-video` düğümü ve
+   video ızgarası JS ile bu diziden gelir. Dizi boşalırsa CTA "Kanala git",
+   rozet ve sayaç gizlenir.
+2. `index.html` içindeki statik yedekleri (JS'siz görünüm) güncelle: hero rozeti
+   (`#h-etiket-yazi`), CTA `href` (`#h-cta`), "N bölüm yayında" (`#h-sayi`) ve
+   `#d-video`.
+3. Videonun kapsadığı bölümler için ana sayfa `.yol` durağını (bağlantı + "▶
+   BÖLÜM N" rozeti, `hazir` sınıfı) ve rehberdeki durak ile `h2` rozetini
+   güncelle.
+4. `PYTHONIOENCODING=utf-8 python testler/tasarim_testi.py` ve
+   `python dogrula.py` çalıştır. Testler video kimliklerini `veriler.js`'ten
+   okur; durak rozet durumları testte (`beklenen` listesi) elle güncellenir.
+
 ## Bilinen eksikler ve yer tutucular
 
 Bunlar **canlıda** ve gerçek değerle doldurulmayı bekliyor:
@@ -261,7 +284,8 @@ Bunlar **canlıda** ve gerçek değerle doldurulmayı bekliyor:
   Sıfırdan workflow ve KSampler ayarları → Bölüm 2. Diğer 5'i "yakında"; içerik
   yok. Bölümler yayınlandıkça `ana/veriler.js` ve rehber durumu güncellenir.
 - Lyda Prompter henüz **çalışan bir araç değil**: ana sayfada vitrin ve demo
-  (örnek metinler "örnek" etiketli), "yakında".
+  (örnek metinler "örnek" etiketli); vitrinde görünür "Yakında" rozeti, hero
+  cümlesinde "yakında" var. Çalışınca ikisini de kaldır.
 - "Modeller" konu başlığı benim koyduğum geçici bir ad; değişebilir.
 - Rehber bölüm simgeleri geçici.
 - `og:url` `https://lyda.info` (sonda eğik çizgi yok), canlı bağlantı
