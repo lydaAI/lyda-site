@@ -171,6 +171,30 @@ def test_dugum_mutlak_js_altinda():
     assert ".kablo-taban.soluk{opacity:.25}" in css, "soluk kablo opaklığı yok"
 
 
+def test_dongu_kurallari():
+    d = oku("ana/dongu.js")
+    for k in ["visibilitychange", "IntersectionObserver", "prefers-reduced-motion", ".animate(", "LydaDongu"]:
+        assert k in d, "dongu.js içinde yok: " + k
+    assert "setInterval" not in d, "dongu.js setInterval kullanıyor"
+    assert "ORNEKLER[0]" in d and "20/20 · bitti" in d, "azaltılmış hareket son hâli yok"
+    assert "/ana/dongu.js" in oku("index.html"), "index.html dongu.js'i yüklemiyor"
+
+
+def test_gorsel_js_altinda_gizli():
+    css = sade(oku("ana/ana.css"))
+    for m in re.finditer(r"(^|[^.\w-])\.cerceveimg\{([^}]*)\}", css):
+        assert "opacity:0" not in m.group(2) and "blur(" not in m.group(2), "koşulsuz .cerceve img gizliyor"
+    assert ".js.cerceveimg{" in css and "opacity:0" in css[css.index(".js.cerceveimg{"):][:200], ".js .cerceve img gizleme yok"
+
+
+def test_ipucu_ve_tutamac_js_altinda():
+    css = sade(oku("ana/ana.css"))
+    m = re.search(r"(^|\})\.ipucu\{([^}]*)\}", css)
+    assert m and "display:none" in m.group(2) and "display:flex" not in m.group(2), ".ipucu taban kuralı display:flex içeriyor"
+    assert not re.search(r"(^|\})\.dugum-bas\{[^}]*cursor:grab", css), "koşulsuz cursor:grab"
+    assert re.search(r"\.js\.dugum-bas\{[^}]*cursor:grab", css), ".js .dugum-bas cursor:grab yok"
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):
