@@ -244,6 +244,23 @@ def test_topluluk_erisilebilir_ad():
         assert 'aria-label="%s"' % ad in h, "toplulukta erişilebilir ad yok: " + ad
 
 
+def test_omurga():
+    j = oku("ana/omurga.js")
+    assert "passive:true" in sade(j), "omurga.js scroll dinleyicisi passive değil"
+    assert "offsetTop" in j, "omurga.js offsetTop kullanmıyor"
+    assert "getBoundingClientRect" not in j, "omurga.js getBoundingClientRect kullanıyor"
+    assert "setInterval" not in j and "requestAnimationFrame" in j, "omurga.js rAF ile kısılmalı"
+    assert "calisti" in j and "fonts.ready" in j, "omurga.js calisti / fonts.ready"
+    css = sade(oku("ana/ana.css"))
+    assert re.search(r'\.numara::after\{content:"[^"]*bekliyor', css), ".numara::after bekliyor değil"
+    assert re.search(r'\.numara\.calisti::after\{content:"[^"]*✓çalıştı', css), ".numara.calisti::after ✓ çalıştı değil"
+    assert re.search(r'\.numara::after\{content:"[^"]*"/""', css), "durum metni erişilebilir adın dışında değil"
+    assert "@media(max-width:1080px){.omurga{display:none}}" in css, "omurga dar ekranda gizlenmiyor"
+    assert "transform:scaley(0)" in css and "transform-origin:top" in css, "dolu kablo scaleY değil"
+    m = blok(oku("ana/ana.css"), "@media (min-width:1081px)")
+    assert ".js .numara::after" in m, "durum metni .js ve geniş ekranla sınırlı değil"
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):
