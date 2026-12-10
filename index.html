@@ -167,23 +167,39 @@ h1{
   animation:satirIn .6s ease-out forwards;
 }
 
-/* ---------- Kablo ---------- */
-.baglantilar{
-  list-style:none;
-  margin-top:2.75rem;
-  padding-left:1.5rem;
-  position:relative;
+/* ---------- Kablo ----------
+   Tasarım sistemindeki biçim: 8px, yumuşak eğri, uçları yuvarlak,
+   içi dolu düğüm. Satır içi SVG; liste uzayıp kısalınca boyu esner,
+   çizgi kalınlığı (non-scaling-stroke) 8px kalır. */
+.kablo-alan{position:relative;margin-top:2.75rem}
+
+.kablo{
+  position:absolute;
+  left:0;top:-.6rem;bottom:1.85rem;
+  width:32px;height:calc(100% - 1.25rem);
+  overflow:visible;
+  color:var(--kirmizi);
+  pointer-events:none;
+  clip-path:inset(0 0 100% 0);
+  animation:kabloIn .9s cubic-bezier(.23,1,.32,1) .25s forwards;
 }
 
-.baglantilar::before{
+/* Kablonun üst ucundaki düğüm */
+.kablo-alan::before{
   content:"";
   position:absolute;
-  left:4px;top:.15rem;bottom:1.9rem;
-  width:1px;
-  background:linear-gradient(var(--kirmizi),rgba(255,90,78,.18));
-  transform:scaleY(0);
-  transform-origin:top;
-  animation:kabloIn 1.15s cubic-bezier(.25,.8,.3,1) .25s forwards;
+  left:0;top:calc(-.6rem - 6px);
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--kirmizi);
+  opacity:0;
+  animation:satirIn .3s ease-out .25s forwards;
+}
+
+.baglantilar{
+  list-style:none;
+  padding-left:2.5rem;
+  position:relative;
 }
 
 .baglantilar li{
@@ -201,19 +217,23 @@ h1{
 /* Alt satırlar kapalı başlıyor, ayrıca belirmelerine gerek yok */
 .altlar li{opacity:1;transform:none;animation:none}
 
+/* Kablo üzerindeki içi dolu düğümler; son satırınki kablonun alt ucu */
 .baglantilar>li::before{
   content:"";
   position:absolute;
-  left:-1.5rem;top:1.55rem;
-  width:9px;height:9px;
+  left:-28px;top:1.35rem;
+  width:16px;height:16px;
   border-radius:50%;
-  background:var(--zemin);
-  border:1px solid var(--kirmizi);
-  transition:background .18s ease;
+  background:var(--kirmizi);
+  box-shadow:0 0 0 3px var(--zemin);
+  transition:transform .15s ease;
 }
 
-.baglantilar>li:hover::before,
-.baglantilar>li:focus-within::before{background:var(--kirmizi)}
+.baglantilar>li:focus-within::before{transform:scale(1.25)}
+
+@media (hover:hover) and (pointer:fine){
+  .baglantilar>li:hover::before{transform:scale(1.25)}
+}
 
 /* ---------- Link satırı ---------- */
 a.satir{
@@ -248,8 +268,7 @@ a.satir:focus-visible{
   left:-1.1rem;top:1.15rem;
   width:5px;height:5px;
   border-radius:50%;
-  background:var(--zemin);
-  border:1px solid rgba(255,90,78,.55);
+  background:rgba(255,90,78,.55);
   transition:background .18s ease;
 }
 
@@ -405,8 +424,7 @@ footer{
 .ayrac span{
   width:9px;height:9px;
   border-radius:50%;
-  border:1px solid var(--kirmizi);
-  background:var(--zemin);
+  background:var(--kirmizi);
   flex-shrink:0;
 }
 
@@ -527,15 +545,15 @@ a.dugum:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
 .dugum.hazir .dugum-ust{background:rgba(255,90,78,.1)}
 .dugum.hazir .dugum-etiket{color:var(--kirmizi);border-color:rgba(255,90,78,.4)}
 
-@keyframes kabloIn{to{transform:scaleY(1)}}
+@keyframes kabloIn{to{clip-path:inset(0 0 0 0)}}
 @keyframes satirIn{to{opacity:1;transform:translateY(0)}}
 @keyframes akisYukari{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes akisAsagi{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
-  h1,.tanim,footer,.baglantilar li,.sosyal,.rehber-alani,.ayrac{opacity:1;transform:none}
-  .baglantilar::before{transform:scaleY(1)}
+  h1,.tanim,footer,.baglantilar li,.sosyal,.rehber-alani,.ayrac,.kablo-alan::before{opacity:1;transform:none}
+  .kablo{clip-path:none}
 }
 </style>
 </head>
@@ -591,6 +609,10 @@ a.dugum:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
   <!-- ================================================
        LİNKLER — sadece burayı düzenle.
        ================================================ -->
+  <div class="kablo-alan">
+  <svg class="kablo" viewBox="0 0 32 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M6 0 C6 7 20 5 20 14 L20 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+  </svg>
   <ul class="baglantilar">
 
     <li>
@@ -645,6 +667,7 @@ a.dugum:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
     </li>
 
   </ul>
+  </div>
 
 </main>
 
