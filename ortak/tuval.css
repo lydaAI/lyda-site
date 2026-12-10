@@ -40,8 +40,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 .dev i{width:.16em;height:.16em;border-radius:50%;background:var(--kirmizi);display:inline-block;margin-bottom:.05em}
 
 /* ---------- kaydırınca belirme ---------- */
-.belir{opacity:0;transform:translateY(24px);transition:opacity .8s var(--egri),transform .8s var(--egri)}
-.belir.gorundu{opacity:1;transform:none}
+/* yalnız JS çalışıyorsa gizle (fener.js .js işaretini koyar) */
+.js .belir{opacity:0;transform:translateY(24px);transition:opacity .8s var(--egri),transform .8s var(--egri)}
+.js .belir.gorundu{opacity:1;transform:none}
 
 /* ---------- duyarlı ---------- */
 @media (max-width:1080px){
@@ -52,5 +53,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .belir{opacity:1;transform:none}
+  .belir,.js .belir{opacity:1;transform:none}
 }

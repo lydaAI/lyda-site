@@ -1,5 +1,6 @@
 /* Ortak fener ve belirme. Sayfada #lamba ve .belir öğelerini kendisi bulur. */
 (function(){
+  document.documentElement.className += (document.documentElement.className ? ' ' : '') + 'js';
   var lamba = document.getElementById('lamba');
   if(lamba){
     addEventListener('pointermove', function(e){

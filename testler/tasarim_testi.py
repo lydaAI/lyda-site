@@ -83,6 +83,16 @@ def test_hareket_azaltma():
     assert ".belir{" in b and "opacity:1" in b, "azaltılmış harekette .belir görünür değil"
 
 
+def test_belir_js_isaretine_bagli():
+    css = sade(oku("ortak/tuval.css"))
+    # koşulsuz .belir{ ... opacity:0 kuralı olmamalı (yalnız .js altında gizlenir)
+    for m in re.finditer(r"(^|[^.\w-])\.belir\{([^}]*)\}", css):
+        assert "opacity:0" not in m.group(2), "koşulsuz .belir kuralı opacity:0 içeriyor"
+    assert ".js.belir{opacity:0" in css, ".js .belir gizleme kuralı yok"
+    assert "classname" in sade(oku("ortak/fener.js")) and "'js'" in oku("ortak/fener.js"), \
+        "fener.js documentElement'e js sınıfı eklemiyor"
+
+
 def test_es5():
     for yol in dosyalar(["ortak", "ana"], (".js",)):
         with io.open(yol, encoding="utf-8") as f:
