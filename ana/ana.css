@@ -185,7 +185,6 @@ section.blok{position:relative;padding:120px 4vw;max-width:1280px;margin:0 auto}
   .js .tuval svg.kablolar{display:block}
   .js .dugum{position:absolute}
   .js .port,.js .port-ad{display:block}
-  .js .ipucu{display:flex}
 }
 @media (min-width:1080px) and (max-width:1299px){
   .js #d-video{width:240px}
@@ -194,6 +193,7 @@ section.blok{position:relative;padding:120px 4vw;max-width:1280px;margin:0 auto}
   .js #d-topluluk{width:180px}
 }
 @media (min-width:1080px) and (pointer:fine){
+  .js .ipucu{display:flex}
   .js .dugum-bas{touch-action:none;cursor:grab}
   .js .dugum-bas:active{cursor:grabbing}
 }

@@ -48,7 +48,7 @@ var LydaDongu = (function(){
     adim.textContent = 'bekliyor';
   }
   function temizle(){
-    var s = document.querySelectorAll('.calisiyor, .aktif'), i;
+    var s = tuval.querySelectorAll('.calisiyor, .aktif'), i;
     for(i = 0; i < s.length; i++){
       s[i].classList.remove('calisiyor');
       s[i].classList.remove('aktif');

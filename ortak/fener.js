@@ -1,15 +1,22 @@
 /* Ortak fener ve belirme. Sayfada #lamba ve .belir öğelerini kendisi bulur. */
 (function(){
-  if((' ' + document.documentElement.className + ' ').indexOf(' js ') < 0) document.documentElement.className += (document.documentElement.className ? ' ' : '') + 'js';
+  if((' ' + document.documentElement.className + ' ').indexOf(' js ') < 0) document.documentElement.className = (document.documentElement.className + ' js').replace(/^\s+/, '');
   var lamba = document.getElementById('lamba');
   if(lamba){
+    var bekliyor = false, kx = 0, ky = 0;
+    function yaz(){
+      bekliyor = false;
+      lamba.style.setProperty('--mx', kx + 'px');
+      lamba.style.setProperty('--my', ky + 'px');
+    }
     addEventListener('pointermove', function(e){
       if(e.pointerType !== 'mouse') return;
       lamba.classList.remove('sonuk');
-      lamba.style.setProperty('--mx', e.clientX + 'px');
-      lamba.style.setProperty('--my', e.clientY + 'px');
+      kx = e.clientX; ky = e.clientY;
+      if(!bekliyor){ bekliyor = true; requestAnimationFrame(yaz); }
     });
-    document.addEventListener('pointerleave', function(){ lamba.classList.add('sonuk'); });
+    /* imleç pencereden çıkınca söner */
+    document.documentElement.addEventListener('pointerleave', function(){ lamba.classList.add('sonuk'); });
   }
 
   var belirler = document.querySelectorAll('.belir');
