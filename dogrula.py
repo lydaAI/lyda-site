@@ -85,7 +85,7 @@ def hedef_var(href):
 
 def dosyalari_bul():
     for kok, klasorler, dosyalar in os.walk(KOK):
-        klasorler[:] = [k for k in klasorler if k not in (".git", "node_modules")]
+        klasorler[:] = [k for k in klasorler if k not in (".git", "node_modules", ".superpowers")]
         for d in sorted(dosyalar):
             if d.endswith(".html"):
                 yield os.path.join(kok, d)
