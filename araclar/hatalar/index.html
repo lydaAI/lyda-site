@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lyda.info/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
-<meta name="theme-color" content="#E8332C">
+<meta name="theme-color" content="#FF5A4E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -23,11 +23,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/araclar/stil.css">
 
 <style>
-.araclar-ust{position:sticky;top:0;z-index:5;background:var(--siyah);padding:1.6rem 0 1rem;margin-top:1.6rem}
+.araclar-ust{position:sticky;top:0;z-index:5;background:var(--zemin);padding:1.6rem 0 1rem;margin-top:1.6rem}
 
 .arama-kutu{position:relative}
 
@@ -38,7 +38,7 @@
   right:.5rem;top:50%;
   transform:translateY(-50%);
   background:none;border:0;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:1.1rem;
   line-height:1;
   padding:.35rem .5rem;
@@ -54,7 +54,7 @@
 
 .hata{
   padding:1.2rem 0 1.3rem 1rem;
-  border-bottom:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid var(--cizgi);
   border-left:2px solid transparent;
   transition:border-left-color .18s ease;
 }
@@ -62,22 +62,22 @@
 .hata:hover{border-left-color:var(--kirmizi)}
 
 .hata-mesaj{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.86rem;
   color:var(--kirmizi);
   word-break:break-word;
   line-height:1.45;
 }
 
-.hata-ne{color:var(--beyaz);font-size:.95rem;margin-top:.55rem}
-.hata-ne strong{font-weight:500}
+.hata-ne{color:var(--metin);font-size:.95rem;margin-top:.55rem}
+.hata-ne strong{font-weight:700}
 
 .cozum{list-style:none;margin-top:.75rem;display:flex;flex-direction:column;gap:.35rem}
 
 .cozum li{
   position:relative;
   padding-left:1.15rem;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.89rem;
 }
 
@@ -89,14 +89,14 @@
   background:var(--kirmizi);
 }
 
-.cozum li strong{color:var(--beyaz);font-weight:500}
+.cozum li strong{color:var(--metin);font-weight:700}
 
-#bos{display:none;color:var(--acikgri);padding:2.5rem 0;font-size:.95rem}
+#bos{display:none;color:var(--metin-ikincil);padding:2.5rem 0;font-size:.95rem}
 
-#bos a,.cozum a{color:var(--beyaz);text-decoration-color:var(--kirmizi);text-underline-offset:3px}
+#bos a,.cozum a{color:var(--metin);text-decoration-color:var(--kirmizi);text-underline-offset:3px}
 #bos a:hover,.cozum a:hover{color:var(--kirmizi)}
 
-#durum{color:var(--acikgri);font-size:.85rem;margin-top:1.2rem}
+#durum{color:var(--metin-ikincil);font-size:.85rem;margin-top:1.2rem}
 #durum:empty{display:none}
 </style>
 </head>

@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lyda.info/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
-<meta name="theme-color" content="#E8332C">
+<meta name="theme-color" content="#FF5A4E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -23,12 +23,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/araclar/stil.css">
 
 <style>
 #dosya{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.92rem;
 }
 
@@ -38,30 +38,30 @@ label[for="dosya"]{margin-top:2.2rem}
 
 .ornek{
   background:none;
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:100px;
-  color:var(--sonuk);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  border:1px solid var(--cizgi);
+  border-radius:var(--kose-hap);
+  color:var(--metin-soluk);
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.74rem;
   padding:.22rem .7rem;
   transition:color .18s ease,border-color .18s ease;
 }
-.ornek:hover{color:var(--beyaz);border-color:rgba(255,255,255,.4)}
-.ornek:focus-visible{outline:2px solid var(--kirmizi);outline-offset:2px}
+.ornek:hover{color:var(--metin);border-color:rgba(255,245,232,.4)}
+.ornek:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
 
 .ozet{
   margin-top:1.5rem;
   padding:1.1rem 1.25rem;
-  border:1px solid rgba(232,51,44,.4);
-  border-radius:8px;
-  background:rgba(232,51,44,.06);
+  border:1px solid rgba(255,90,78,.4);
+  border-radius:var(--kose-orta);
+  background:rgba(255,90,78,.06);
   font-size:.96rem;
 }
 
 .ozet.bos{
-  border-color:rgba(255,255,255,.12);
-  background:rgba(14,14,14,.75);
-  color:var(--acikgri);
+  border-color:rgba(255,245,232,.12);
+  background:rgba(36,41,68,.75);
+  color:var(--metin-ikincil);
   font-size:.9rem;
 }
 
@@ -73,13 +73,13 @@ label[for="dosya"]{margin-top:2.2rem}
   grid-template-columns:minmax(6.5rem,auto) 1fr;
   gap:.2rem 1.1rem;
   padding:.95rem 0;
-  border-bottom:1px solid rgba(255,255,255,.09);
+  border-bottom:1px solid var(--cizgi);
 }
 
-.parca:first-child{border-top:1px solid rgba(255,255,255,.09)}
+.parca:first-child{border-top:1px solid var(--cizgi)}
 
 .parca-metin{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.88rem;
   color:var(--kirmizi);
   word-break:break-all;
@@ -88,14 +88,14 @@ label[for="dosya"]{margin-top:2.2rem}
 .parca-tur{
   grid-column:1;
   font-size:.7rem;
-  color:var(--sonuk);
+  color:var(--metin-soluk);
 }
 
-.parca-baslik{font-size:.95rem;font-weight:500;grid-column:2;grid-row:1}
-.parca-aciklama{grid-column:2;color:var(--acikgri);font-size:.88rem;margin-top:.15rem}
+.parca-baslik{font-size:.95rem;font-weight:700;grid-column:2;grid-row:1}
+.parca-aciklama{grid-column:2;color:var(--metin-ikincil);font-size:.88rem;margin-top:.15rem}
 
-.parca.bilinmeyen .parca-metin{color:var(--acikgri)}
-.parca.bilinmeyen .parca-baslik{color:var(--acikgri);font-weight:400}
+.parca.bilinmeyen .parca-metin{color:var(--metin-ikincil)}
+.parca.bilinmeyen .parca-baslik{color:var(--metin-ikincil);font-weight:400}
 
 @media (max-width:560px){
   .parca{grid-template-columns:1fr;gap:.1rem}

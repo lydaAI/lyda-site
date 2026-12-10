@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://lyda.info/paylasim.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
-<meta name="theme-color" content="#E8332C">
+<meta name="theme-color" content="#FF5A4E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -23,25 +23,37 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --siyah:  #0A0A0A;
-  --beyaz:  #FFFFFF;
-  --kirmizi:#E8332C;
-  --gri:    #2B2B2B;
-  --acikgri:#8F8F8F;
+  /* ---- Lyda AI tasarım sistemi, Gece teması ---- */
+  /* Kaynak: claude.ai artifact 7e1acb56-2c31-4163-9920-cd10782cc412 */
+  --zemin:#171A2B;
+  --zemin-panel:#242944;
+  --cizgi:#3B4266;
+  --metin:#FFF5E8;
+  --metin-ikincil:#D9CBB6;
+  --metin-soluk:#A3998B;
+  --kirmizi:#FF5A4E;
+  --uzerinde-kirmizi:#2A1608;
+  --bal:#FFC857;
+  --odak:#FFC857;
+  --kose-kucuk:12px;
+  --kose-orta:20px;
+  --kose-buyuk:32px;
+  --kose-hap:999px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 a,button{cursor:pointer}
+:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
 
 body{
-  background:var(--siyah);
-  color:var(--beyaz);
-  font-family:"IBM Plex Sans",system-ui,sans-serif;
-  font-size:16px;
+  background:var(--zemin);
+  color:var(--metin);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-size:17px;
   line-height:1.65;
   -webkit-font-smoothing:antialiased;
   padding:clamp(2rem,6vw,4rem) 1.5rem 5rem;
@@ -52,7 +64,7 @@ body{
 /* ---------- Üst ---------- */
 .geri{
   display:inline-block;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   text-decoration:none;
   font-size:.85rem;
   margin-bottom:1.6rem;
@@ -61,16 +73,15 @@ body{
 .geri:hover,.geri:focus-visible{color:var(--kirmizi)}
 
 h1{
-  font-family:"Fraunces",Georgia,serif;
-  font-weight:600;
-  font-size:clamp(2.2rem,8vw,3rem);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(2rem,7vw,2.5rem);
   line-height:1;
   letter-spacing:-.02em;
-  font-variation-settings:"SOFT" 40,"WONK" 1;
 }
 
 .giris{
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   margin-top:.9rem;
   max-width:52ch;
   font-size:.95rem;
@@ -81,7 +92,7 @@ h1{
   position:sticky;
   top:0;
   z-index:5;
-  background:var(--siyah);
+  background:var(--zemin);
   padding:1.6rem 0 1rem;
   margin-top:1.8rem;
 }
@@ -90,25 +101,25 @@ h1{
 
 #arama{
   width:100%;
-  background:var(--gri);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:6px;
-  color:var(--beyaz);
+  background:var(--zemin-panel);
+  border:1px solid var(--cizgi);
+  border-radius:var(--kose-orta);
+  color:var(--metin);
   font:inherit;
   font-size:.95rem;
   padding:.75rem 2.6rem .75rem .9rem;
   transition:border-color .18s ease;
 }
 
-#arama::placeholder{color:var(--acikgri)}
-#arama:focus{outline:none;border-color:var(--kirmizi)}
+#arama::placeholder{color:var(--metin-ikincil)}
+#arama:focus-visible{outline:3px solid var(--odak);outline-offset:2px}
 
 #temizle{
   position:absolute;
   right:.5rem;top:50%;
   transform:translateY(-50%);
   background:none;border:0;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:1.1rem;
   line-height:1;
   padding:.35rem .5rem;
@@ -125,19 +136,19 @@ h1{
 
 .etiket{
   background:none;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:100px;
-  color:var(--acikgri);
+  border:1px solid var(--cizgi);
+  border-radius:var(--kose-hap);
+  color:var(--metin-ikincil);
   font:inherit;
   font-size:.8rem;
   padding:.3rem .8rem;
   transition:color .18s ease,border-color .18s ease;
 }
 
-.etiket:hover{color:var(--beyaz);border-color:rgba(255,255,255,.4)}
+.etiket:hover{color:var(--metin);border-color:rgba(255,245,232,.4)}
 
 .etiket[aria-pressed="true"]{
-  color:var(--siyah);
+  color:var(--uzerinde-kirmizi);
   background:var(--kirmizi);
   border-color:var(--kirmizi);
 }
@@ -148,17 +159,17 @@ h1{
 .bolum-baslik{
   color:var(--kirmizi);
   font-size:.78rem;
-  font-weight:500;
+  font-weight:700;
   letter-spacing:.06em;
   padding-bottom:.6rem;
-  border-bottom:1px solid rgba(232,51,44,.35);
+  border-bottom:1px solid rgba(255,90,78,.35);
   margin-bottom:.4rem;
 }
 
 /* ---------- Terimler ---------- */
 .terim{
   padding:1.1rem 0 1.1rem 1rem;
-  border-bottom:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid var(--cizgi);
   border-left:2px solid transparent;
   transition:border-left-color .18s ease;
 }
@@ -167,7 +178,7 @@ h1{
 
 .terim h3{
   font-size:1rem;
-  font-weight:500;
+  font-weight:700;
   display:flex;
   flex-wrap:wrap;
   align-items:baseline;
@@ -175,40 +186,40 @@ h1{
 }
 
 .ingilizce{
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.82rem;
   font-weight:400;
 }
 
 .terim p{
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.93rem;
   margin-top:.35rem;
 }
 
-.terim p strong{color:var(--beyaz);font-weight:500}
+.terim p strong{color:var(--metin);font-weight:700}
 
 .terim code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.86em;
-  background:var(--gri);
-  border-radius:3px;
+  background:var(--zemin-panel);
+  border-radius:var(--kose-kucuk);
   padding:.1em .35em;
-  color:var(--beyaz);
+  color:var(--metin);
 }
 
 /* ---------- Sonuç yok ---------- */
 #bos{
   display:none;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   padding:2.5rem 0;
   font-size:.95rem;
 }
 
-#bos a{color:var(--beyaz);text-decoration-color:var(--kirmizi);text-underline-offset:3px}
+#bos a{color:var(--metin);text-decoration-color:var(--kirmizi);text-underline-offset:3px}
 #bos a:hover{color:var(--kirmizi)}
 
-#durum{color:var(--acikgri);font-size:.85rem;margin-top:1.2rem}
+#durum{color:var(--metin-ikincil);font-size:.85rem;margin-top:1.2rem}
 #durum:empty{display:none}
 
 .bolum.gizli,.terim.gizli{display:none}
@@ -216,12 +227,12 @@ h1{
 footer{
   margin-top:4rem;
   padding-top:1.6rem;
-  border-top:1px solid rgba(255,255,255,.1);
-  color:var(--acikgri);
+  border-top:1px solid var(--cizgi);
+  color:var(--metin-ikincil);
   font-size:.82rem;
 }
 
-footer a{color:var(--acikgri);transition:color .18s ease}
+footer a{color:var(--metin-ikincil);transition:color .18s ease}
 footer a:hover{color:var(--kirmizi)}
 
 .komsu{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:1rem}

@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
 
 <!-- Discord'daki renkli kenar çizgisi bu etiketten geliyor -->
-<meta name="theme-color" content="#E8332C">
+<meta name="theme-color" content="#FF5A4E">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -35,20 +35,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  /* ---- Lyda AI marka paleti ---- */
-  --siyah:  #0A0A0A;
-  --beyaz:  #FFFFFF;
-  --kirmizi:#E8332C;
-  --gri:    #2B2B2B;
-  --acikgri:#8F8F8F;
+  /* ---- Lyda AI tasarım sistemi, Gece teması ---- */
+  /* Kaynak: claude.ai artifact 7e1acb56-2c31-4163-9920-cd10782cc412 */
+  --zemin:#171A2B;
+  --zemin-panel:#242944;
+  --cizgi:#3B4266;
+  --metin:#FFF5E8;
+  --metin-ikincil:#D9CBB6;
+  --metin-soluk:#A3998B;
+  --kirmizi:#FF5A4E;
+  --uzerinde-kirmizi:#2A1608;
+  --bal:#FFC857;
+  --odak:#FFC857;
+  --kose-kucuk:12px;
+  --kose-orta:20px;
+  --kose-buyuk:32px;
+  --kose-hap:999px;
 
   /* Arka plandaki görsellerin ne kadar görüneceği.
      Yükseltirsen görseller belirginleşir ama metin okunaksızlaşır. */
-  --fon-perde:.76;
+  --fon-perde:.84;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,11 +66,13 @@
 /* Metin imleci yerine ok; linklerde el */
 a,button{cursor:pointer}
 
+:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
+
 body{
-  background:var(--siyah);
-  color:var(--beyaz);
-  font-family:"IBM Plex Sans",system-ui,sans-serif;
-  font-size:16px;
+  background:var(--zemin);
+  color:var(--metin);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-size:17px;
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   cursor:default;
@@ -85,8 +97,8 @@ body{
   justify-content:center;
   gap:14px;
   pointer-events:none;
-  mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+  mask-image:radial-gradient(ellipse 140% 62% at 50% 50%,#000 62%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 140% 62% at 50% 50%,#000 62%,transparent 100%);
 }
 
 .sutun{
@@ -106,8 +118,8 @@ body{
 .sutun img{
   width:100%;
   display:block;
-  border-radius:6px;
-  background:var(--gri);
+  border-radius:var(--kose-orta);
+  background:var(--zemin-panel);
 }
 
 /* Görsellerin üstündeki karartma perdesi — metnin okunmasını sağlıyor */
@@ -115,11 +127,10 @@ body{
   position:fixed;inset:0;
   z-index:1;
   pointer-events:none;
-  background:linear-gradient(90deg,
-    rgba(10,10,10,var(--fon-perde)) 0%,
-    rgba(10,10,10,calc(var(--fon-perde) + .14)) 20%,
-    rgba(10,10,10,calc(var(--fon-perde) + .14)) 80%,
-    rgba(10,10,10,var(--fon-perde)) 100%);
+  /* Ortası koyu: metin görselin üstünde okunur kalsın. Doğrusal gradyan yok. */
+  background:radial-gradient(ellipse 60% 120% at 50% 50%,
+    rgba(23,26,43,calc(var(--fon-perde) + .14)) 55%,
+    rgba(23,26,43,var(--fon-perde)) 100%);
 }
 
 .sutun.genis{display:none}
@@ -139,7 +150,7 @@ body{
 .tepe{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
 
 .tanim{
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.95rem;
   max-width:34ch;
   opacity:0;
@@ -147,12 +158,11 @@ body{
 }
 
 h1{
-  font-family:"Fraunces",Georgia,serif;
-  font-weight:600;
-  font-size:clamp(2.6rem,11vw,3.4rem);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(2.2rem,9vw,2.5rem);
   line-height:.95;
   letter-spacing:-.02em;
-  font-variation-settings:"SOFT" 40,"WONK" 1;
   opacity:0;
   animation:satirIn .6s ease-out forwards;
 }
@@ -170,7 +180,7 @@ h1{
   position:absolute;
   left:4px;top:.15rem;bottom:1.9rem;
   width:1px;
-  background:linear-gradient(var(--kirmizi),rgba(232,51,44,.18));
+  background:linear-gradient(var(--kirmizi),rgba(255,90,78,.18));
   transform:scaleY(0);
   transform-origin:top;
   animation:kabloIn 1.15s cubic-bezier(.25,.8,.3,1) .25s forwards;
@@ -197,7 +207,7 @@ h1{
   left:-1.5rem;top:1.55rem;
   width:9px;height:9px;
   border-radius:50%;
-  background:var(--siyah);
+  background:var(--zemin);
   border:1px solid var(--kirmizi);
   transition:background .18s ease;
 }
@@ -212,21 +222,21 @@ a.satir{
   justify-content:space-between;
   gap:1rem;
   padding:1.05rem 0;
-  border-bottom:1px solid rgba(255,255,255,.13);
-  color:var(--beyaz);
+  border-bottom:1px solid var(--cizgi);
+  color:var(--metin);
   text-decoration:none;
 }
 
 .baglantilar>li:first-child>a.satir,
-.baglantilar>li:first-child>.satir-sarmal{border-top:1px solid rgba(255,255,255,.13)}
+.baglantilar>li:first-child>.satir-sarmal{border-top:1px solid var(--cizgi)}
 
 a.satir:hover .ad,
 a.satir:focus-visible .ad{color:var(--kirmizi)}
 
 a.satir:focus-visible{
-  outline:2px solid var(--kirmizi);
+  outline:3px solid var(--odak);
   outline-offset:4px;
-  border-radius:2px;
+  border-radius:var(--kose-kucuk);
 }
 
 /* ---------- Alt satırlar ---------- */
@@ -238,8 +248,8 @@ a.satir:focus-visible{
   left:-1.1rem;top:1.15rem;
   width:5px;height:5px;
   border-radius:50%;
-  background:var(--siyah);
-  border:1px solid rgba(232,51,44,.55);
+  background:var(--zemin);
+  border:1px solid rgba(255,90,78,.55);
   transition:background .18s ease;
 }
 
@@ -252,22 +262,22 @@ a.alt{
   justify-content:space-between;
   gap:1rem;
   padding:.75rem 0;
-  border-bottom:1px solid rgba(255,255,255,.13);
-  color:var(--acikgri);
+  border-bottom:1px solid var(--cizgi);
+  color:var(--metin-ikincil);
   font-size:.93rem;
   text-decoration:none;
   transition:color .18s ease;
 }
 
 a.alt:hover,a.alt:focus-visible{color:var(--kirmizi)}
-a.alt:focus-visible{outline:2px solid var(--kirmizi);outline-offset:4px;border-radius:2px}
+a.alt:focus-visible{outline:3px solid var(--odak);outline-offset:4px;border-radius:var(--kose-kucuk)}
 
 /* ---------- Açılır başlık ---------- */
 .satir-sarmal{
   display:flex;
   align-items:center;
   gap:.5rem;
-  border-bottom:1px solid rgba(255,255,255,.13);
+  border-bottom:1px solid var(--cizgi);
 }
 
 .satir-sarmal>a.satir{border-bottom:none;flex:0 1 auto}
@@ -278,7 +288,7 @@ button.ac{
   border:0;
   padding:.35rem .25rem;
   cursor:pointer;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.85rem;
   line-height:1;
   display:flex;
@@ -289,7 +299,7 @@ button.ac{
 button.ac i{transition:transform .25s ease}
 button.ac[aria-expanded="true"] i{transform:rotate(180deg)}
 button.ac:hover,button.ac:focus-visible{color:var(--kirmizi)}
-button.ac:focus-visible{outline:2px solid var(--kirmizi);outline-offset:2px;border-radius:3px}
+button.ac:focus-visible{outline:3px solid var(--odak);outline-offset:2px;border-radius:var(--kose-kucuk)}
 
 /* Açılıp kapanan blok — yükseklik otomatik, geçiş yumuşak */
 .altlar-sarmal{
@@ -301,13 +311,13 @@ button.ac:focus-visible{outline:2px solid var(--kirmizi);outline-offset:2px;bord
 li.acik>.altlar-sarmal{grid-template-rows:1fr}
 .altlar-sarmal>.altlar{overflow:hidden}
 
-.ad{font-weight:500;transition:color .18s ease;display:flex;align-items:center;gap:.7rem}
+.ad{font-weight:700;transition:color .18s ease;display:flex;align-items:center;gap:.7rem}
 
 .ad i{
   width:1.15em;
   font-size:.95em;
   text-align:center;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   transition:color .18s ease;
   flex-shrink:0;
 }
@@ -319,24 +329,24 @@ a.satir:focus-visible .ad i{color:var(--kirmizi)}
 .ad svg.hf{
   width:1.15em;
   height:1.05em;
-  fill:var(--acikgri);
+  fill:var(--metin-ikincil);
   flex-shrink:0;
   transition:fill .18s ease;
 }
 
 a.satir:hover .ad svg.hf,
 a.satir:focus-visible .ad svg.hf{fill:var(--kirmizi)}
-.not{color:var(--acikgri);font-size:.83rem;text-align:right;flex-shrink:0}
+.not{color:var(--metin-ikincil);font-size:.83rem;text-align:right;flex-shrink:0}
 
 footer{
   margin-top:3.5rem;
   padding-top:1.6rem;
-  border-top:1px solid rgba(255,255,255,.1);
+  border-top:1px solid var(--cizgi);
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:1rem;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.8rem;
   opacity:0;
   animation:satirIn .5s ease-out 1.5s forwards;
@@ -351,10 +361,10 @@ footer{
 .sosyal a{
   width:38px;height:38px;
   display:flex;align-items:center;justify-content:center;
-  border:1px solid rgba(255,255,255,.18);
+  border:1px solid var(--cizgi);
   border-radius:50%;
-  background:rgba(10,10,10,.55);
-  color:var(--acikgri);
+  background:rgba(23,26,43,.55);
+  color:var(--metin-ikincil);
   font-size:15px;
   text-decoration:none;
   transition:color .18s ease,border-color .18s ease;
@@ -366,7 +376,7 @@ footer{
   border-color:var(--kirmizi);
 }
 
-.sosyal a:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
+.sosyal a:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
 
 /* ---------- Sayfalar arası geçiş ---------- */
 @view-transition{navigation:auto}
@@ -390,14 +400,13 @@ footer{
 }
 
 .ayrac::before,.ayrac::after{content:"";flex:1;height:1px}
-.ayrac::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.16))}
-.ayrac::after{background:linear-gradient(90deg,rgba(255,255,255,.16),transparent)}
+.ayrac::before,.ayrac::after{background:var(--cizgi)}
 
 .ayrac span{
   width:9px;height:9px;
   border-radius:50%;
   border:1px solid var(--kirmizi);
-  background:var(--siyah);
+  background:var(--zemin);
   flex-shrink:0;
 }
 
@@ -418,19 +427,18 @@ footer{
 }
 
 .alan-ust h2{
-  font-family:"Fraunces",Georgia,serif;
-  font-weight:600;
-  font-size:clamp(1.5rem,4vw,1.9rem);
+  font-family:"Nunito",system-ui,sans-serif;
+  font-weight:800;
+  font-size:clamp(1.5rem,4vw,1.75rem);
   line-height:1;
   letter-spacing:-.01em;
-  font-variation-settings:"SOFT" 40,"WONK" 1;
 }
 
 .alan-sol{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem}
-.alan-not{color:var(--acikgri);font-size:.86rem}
+.alan-not{color:var(--metin-ikincil);font-size:.86rem}
 
 .alan-tum{
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.84rem;
   text-decoration:none;
   white-space:nowrap;
@@ -455,11 +463,11 @@ footer{
   flex-direction:column;
   width:100%;
   padding:0;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:7px;
-  background:rgba(14,14,14,.88);
+  border:1px solid var(--cizgi);
+  border-radius:var(--kose-orta);
+  background:rgba(36,41,68,.88);
   text-decoration:none;
-  color:var(--beyaz);
+  color:var(--metin);
   overflow:hidden;
   transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
 }
@@ -467,10 +475,10 @@ footer{
 a.dugum:hover,a.dugum:focus-visible{
   border-color:var(--kirmizi);
   transform:translateY(-2px);
-  box-shadow:0 6px 22px rgba(0,0,0,.45);
+  box-shadow:0 6px 22px rgba(8,10,20,.55);
 }
 
-a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
+a.dugum:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
 
 /* Başlık çubuğu — ComfyUI düğümlerindeki gibi */
 .dugum-ust{
@@ -478,8 +486,8 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
   align-items:center;
   gap:.6rem;
   padding:.6rem .85rem;
-  background:rgba(255,255,255,.05);
-  border-bottom:1px solid rgba(255,255,255,.08);
+  background:rgba(255,245,232,.05);
+  border-bottom:1px solid var(--cizgi);
 }
 
 .dugum-no{
@@ -491,12 +499,12 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
   transition:color .2s ease;
 }
 
-.dugum-ad{font-size:.92rem;font-weight:500;line-height:1.25}
+.dugum-ad{font-size:.92rem;font-weight:700;line-height:1.25}
 
 .dugum-govde{
   flex:1;
   padding:.7rem .85rem .85rem;
-  color:var(--acikgri);
+  color:var(--metin-ikincil);
   font-size:.83rem;
   line-height:1.5;
 }
@@ -505,9 +513,9 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
   display:inline-block;
   margin-left:auto;
   font-size:.7rem;
-  color:var(--acikgri);
-  border:1px solid rgba(255,255,255,.14);
-  border-radius:100px;
+  color:var(--metin-ikincil);
+  border:1px solid var(--cizgi);
+  border-radius:var(--kose-hap);
   padding:.05rem .45rem;
   flex-shrink:0;
 }
@@ -515,9 +523,9 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
 
 
 /* Hazır olan düğüm */
-.dugum.hazir{border-color:rgba(232,51,44,.5)}
-.dugum.hazir .dugum-ust{background:rgba(232,51,44,.1)}
-.dugum.hazir .dugum-etiket{color:var(--kirmizi);border-color:rgba(232,51,44,.4)}
+.dugum.hazir{border-color:rgba(255,90,78,.5)}
+.dugum.hazir .dugum-ust{background:rgba(255,90,78,.1)}
+.dugum.hazir .dugum-etiket{color:var(--kirmizi);border-color:rgba(255,90,78,.4)}
 
 @keyframes kabloIn{to{transform:scaleY(1)}}
 @keyframes satirIn{to{opacity:1;transform:translateY(0)}}
