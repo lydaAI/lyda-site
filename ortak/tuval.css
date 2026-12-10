@@ -44,8 +44,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 .alt-satir nav a:hover{color:var(--metin)}
 
 /* ---------- yedi durak yolu (ana sayfa Öğren + rehber) ---------- */
-.yol{position:relative;display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:16px;overflow-x:auto;padding:10px 2px 22px;scroll-snap-type:x mandatory}
-.yol::before{content:"";position:absolute;left:20px;right:20px;top:39px;height:4px;border-radius:4px;background:var(--cizgi-2)}
+.yol{position:relative;display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:16px;overflow-x:auto;padding:10px 8px 22px;scroll-snap-type:x mandatory}
+.yol::before{content:"";position:absolute;left:26px;right:26px;top:39px;height:4px;border-radius:4px;background:var(--cizgi-2)}
 .durak{position:relative;scroll-snap-align:start;display:block}
 a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
 .durak .nokta{width:22px;height:22px;border-radius:50%;background:var(--zemin);border:4px solid var(--cizgi-2);margin:18px 0 18px 10px;position:relative;z-index:1}

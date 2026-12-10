@@ -116,7 +116,7 @@ section.blok{position:relative;padding:120px 4vw;max-width:1280px;margin:0 auto}
 .vid:hover{border-color:var(--cizgi-2);transform:translateY(-3px)}
 .vid.buyuk{grid-row:span 2}
 .vid.sonraki{border-style:dashed;border-color:var(--cizgi-2);justify-content:flex-end;min-height:160px}
-.mini-abone{display:inline-block;margin-top:12px;font-weight:800;font-size:14px;color:var(--kirmizi)}
+.mini-abone{display:inline-block;margin-top:12px;font-weight:800;font-size:14px;color:var(--metin);text-decoration:underline;text-decoration-color:var(--kirmizi);text-decoration-thickness:2px;text-underline-offset:4px}
 .mini-abone:hover{text-decoration:underline;text-underline-offset:3px}
 .video-yedek{margin:0;color:var(--ikincil)}
 .video-yedek a{color:var(--metin);text-decoration:underline;text-underline-offset:3px}
