@@ -53,24 +53,39 @@ dogrula.py                   →                      commit öncesi doğrulama 
 
 ## Marka
 
-**Renkler** (`:root`, her sayfada aynı):
+Site, claude.ai'deki **"Lyda AI" tasarım sistemini** kullanır (artifact
+`7e1acb56-2c31-4163-9920-cd10782cc412`, `project/tokens.json` ve
+`project/README.md`). Karar: Emir, 2026-12-10. Değer değişecekse önce oradan
+teyit et. Site **Gece** temasında kalır (Emir, 2026-12-10); tasarım sistemi
+notundaki "site Gündüz'de" bu site için geçerli değil.
+
+**Renkler** (`:root` üç yerde: `index.html`, `sozluk/index.html`,
+`araclar/stil.css`; rehber ve araç sayfaları `stil.css`'ten alır):
 
 | Değişken | Değer | Kullanım |
 |---|---|---|
-| `--siyah` | `#0A0A0A` | zemin |
-| `--beyaz` | `#FFFFFF` | ana metin |
-| `--kirmizi` | `#E8332C` | tek vurgu rengi — kablo, simgeler, aktif süzgeç |
-| `--gri` | `#2B2B2B` | çerçeve, ayırıcı |
-| `--acikgri` | `#8F8F8F` | ikincil metin |
-| `--sonuk` | `#5E5E5E` | en soluk metin (yalnız `stil.css`) |
+| `--zemin` | `#171A2B` | zemin |
+| `--zemin-panel` | `#242944` | kart, girdi, kod zemini |
+| `--cizgi` | `#3B4266` | çerçeve, ayırıcı (anlam taşımaz) |
+| `--metin` | `#FFF5E8` | ana metin (15,98:1) |
+| `--metin-ikincil` | `#D9CBB6` | açıklama, ikincil metin (10,80:1) |
+| `--metin-soluk` | `#A3998B` | en soluk metin (6,14:1; panelde 5,07:1) |
+| `--kirmizi` | `#FF5A4E` | tek ana vurgu: kablo, simgeler, seçili durum (5,60:1; panelde 4,62:1, küçük kırmızı metni panel içine koyma) |
+| `--uzerinde-kirmizi` | `#2A1608` | kırmızı dolgu üstündeki metin; kırmızı üstüne krem/beyaz yazma |
+| `--bal` | `#FFC857` | seyrek ikinci vurgu: "yeni", "ipucu", başarı ✓ |
+| `--odak` | `#FFC857` | odak halkası, 3px düz |
 
-Markanın asıl paletindeki `#E5E5E5` siyah üstünde ikincil metin için fazla
-parlak kaldığı için `--acikgri` ve `--sonuk` sonradan eklendi. **Kırmızı tek
-vurgu rengi** — ikinci bir aksan rengi ekleme.
+Köşeler: `--kose-kucuk` 12px, `--kose-orta` 20px, `--kose-buyuk` 32px,
+`--kose-hap` 999px. Keskin köşe yok.
+
+**Kırmızı tek ana vurgu; bal seyrek ikinci vurgu.** Anlam hiçbir zaman yalnız
+renkle verilmez (✓/✕ + kelime). **Yeşil yok** (kırmızı–yeşil renk körlüğü).
+Saf `#000`, `#FFF`, `#FF0000` ve **doğrusal gradyan** kullanma; atmosfer
+gerekiyorsa `radial-gradient`.
 
 **Yazı tipleri** (Google Fonts):
-- Fraunces 600 — başlıklar, `font-variation-settings:"SOFT" 40,"WONK" 1`
-- IBM Plex Sans 400/500 — gövde
+- Nunito — başlık 800 (h1 en çok 40px, h2 28px), gövde 400/700, 17px
+- JetBrains Mono — kod, dosya adı, hata mesajı; `font-variant-ligatures:none`
 
 **Simgeler**: Font Awesome 6.5.2, cdnjs'ten. Hugging Face logosu FA'da yok,
 `svg.hf` olarak satır içi SVG gömülü.
@@ -80,20 +95,27 @@ Pazarlama dili, ünlem yağmuru, emoji yok.
 
 ## Tasarım dili
 
-Sayfanın omurgası **dikey kırmızı bir "kablo"** ve üstündeki içi boş node
-noktaları — ComfyUI'ın node grafiğine gönderme. Yeni bir bölüm eklerken bu
+Sayfanın omurgası **kırmızı bir "kablo"** ve üstündeki içi dolu node
+düğümleri — ComfyUI'ın node grafiğine gönderme. Biçimi tasarım sistemindeki
+gibi (Emir, 2026-12-10): 8px, yumuşak eğri, uçları yuvarlak, içi dolu düğüm.
+Ana sayfada satır içi SVG (`svg.kablo`, `vector-effect:non-scaling-stroke`,
+`preserveAspectRatio="none"`): liste uzayıp kısalınca boyu esner, kalınlığı
+8px kalır. Bir sayfada en fazla bir kablo. Yeni bir bölüm eklerken bu
 metaforu sürdür, paralel ikinci bir görsel sistem kurma. (Bir kez yatay kart
 şeridi denendi, tam da bu yüzden reddedildi.)
 
 Ana sayfanın iki alanı var ve **birbirine karışmamalı**: üstte YouTube/kanal
-bağlantı paneli, altta ComfyUI rehberi. Aralarında `.ayrac` var — iki yana
-solan 1px çizgi ve ortada içi boş kırmızı node noktası (kablonun noktalarıyla
-aynı dil).
+bağlantı paneli, altta hazır araçlar. Aralarında `.ayrac` var — `--cizgi`
+renginde 1px çizgi ve ortada içi dolu kırmızı düğüm.
+
+**Ana sayfada yalnız hazır içerik.** Kilitli ("yakında") bölümler yalnız
+`/rehber/`'de durur. Bir rehber bölümü yayına girince ana sayfaya
+`<a class="dugum hazir">` kartı olarak eklenir; kilitli bölüm eklenmez.
 
 Arka plan: 5 kolon halinde akan görsel duvarı (`.fon`), üstünde ortası
-koyulaştırılmış perde (`.perde`) — metin görselin üstünde okunabilsin diye.
-Ayarlanabilir tek düğme `--fon-perde` (şu an `.76`). Yükseltirsen görseller
-belirginleşir, metin okunaksızlaşır.
+koyulaştırılmış radyal perde (`.perde`) — metin görselin üstünde okunabilsin
+diye. Ayarlanabilir tek düğme `--fon-perde` (şu an `.84`). **Düşürürsen**
+görseller belirginleşir, metin okunaksızlaşır.
 
 Bilinen CSS incelikleri — bozmadan önce nedenini bil:
 - Akordeonlarda yumuşak yükseklik için `grid-template-rows: 0fr → 1fr`.
@@ -192,9 +214,9 @@ Bunlar **canlıda** ve gerçek değerle doldurulmayı bekliyor:
 - `index.html` oynatma listesi bağlantısı: `playlist?list=OYNATMA_LISTESI_ID`
   — gerçek liste kimliği yok.
 - `discord.gg/lyda` — davet bağlantısının doğruluğu teyit edilmedi.
-- Rehber bölümlerinin 7'si "yakında" etiketli; içerik yok. İlk bölümler
-  yayınlanınca varsayılan süzgeç `Hepsi` yerine `Başlangıç` olacak (tek
-  satırlık değişiklik, kararlaştırıldı).
+- Rehber bölümlerinin 7'si "yakında" etiketli; içerik yok. Ana sayfadaki
+  süzgeç kaldırıldı (2026-12-10); bölümler yayınlandıkça ana sayfaya hazır
+  kart olarak eklenir.
 - "Modeller" konu başlığı benim koyduğum geçici bir ad; değişebilir.
 - Rehber bölüm simgeleri geçici.
 - `og:url` `https://lyda.info` (sonda eğik çizgi yok), canlı bağlantı
