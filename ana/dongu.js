@@ -42,7 +42,7 @@ var LydaDongu = (function(){
     yazi.textContent = '';
     cikti.innerHTML = '';
     bar.style.transition = 'none';
-    bar.style.width = '0';
+    bar.style.transform = 'scaleX(0)';
     img.style.transition = 'opacity .5s ' + EGRI;
     img.style.opacity = '0';
     adim.textContent = 'bekliyor';
@@ -60,7 +60,7 @@ var LydaDongu = (function(){
     yazi.textContent = ornek.fikir;
     cikti.innerHTML = ornek.prompt;
     bar.style.transition = 'none';
-    bar.style.width = '100%';
+    bar.style.transform = 'scaleX(1)';
     img.src = ornek.gorsel;
     img.style.transition = 'none';
     img.style.opacity = '1';
@@ -91,8 +91,9 @@ var LydaDongu = (function(){
   }
   function istem(o){
     var kelimeler = o.prompt.split(' ');
-    bar.style.transition = 'width 1.4s ' + EGRI;
-    bar.style.width = '100%';
+    bar.offsetWidth;
+    bar.style.transition = 'transform 1.4s linear';
+    bar.style.transform = 'scaleX(1)';
     kelime(o, kelimeler, 0);
   }
   function kelime(o, kelimeler, k){

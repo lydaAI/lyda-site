@@ -70,7 +70,7 @@ main{position:relative}
 .cikti{margin:6px 12px 12px;background:var(--zemin);border-radius:10px;padding:10px 12px;font:12px/1.55 "JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--ikincil);min-height:112px}
 .cikti em{font-style:normal;color:var(--kirmizi)}
 .ilerleme{height:3px;background:var(--cizgi);margin:0 12px 12px;border-radius:3px;overflow:hidden}
-.ilerleme div{height:100%;width:0;background:var(--bal)}
+.ilerleme div{height:100%;width:100%;background:var(--bal);transform:scaleX(0);transform-origin:left}
 
 #d-gorsel{width:196px}
 .cerceve{margin:12px;border-radius:10px;overflow:hidden;aspect-ratio:600/877;background:var(--zemin);position:relative}

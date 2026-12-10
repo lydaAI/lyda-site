@@ -195,6 +195,13 @@ def test_ipucu_ve_tutamac_js_altinda():
     assert re.search(r"\.js\.dugum-bas\{[^}]*cursor:grab", css), ".js .dugum-bas cursor:grab yok"
 
 
+def test_ilerleme_transform():
+    css = sade(oku("ana/ana.css"))
+    assert "transition:width" not in css, "css width geçişi var"
+    assert ".style.width" not in oku("ana/dongu.js"), "dongu.js style.width kullanıyor"
+    assert "scalex(0)" in css, ".ilerleme div scaleX(0) değil"
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):
