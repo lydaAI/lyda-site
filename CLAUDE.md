@@ -14,7 +14,7 @@ YouTube kanalı. Bu depo kanalın web yüzü: bağlantı paneli + ComfyUI rehber
 alanını kapsıyor, site de buna yer bırakacak şekilde kurulmalı.
 
 Dil: **tamamı Türkçe**. Kod içindeki değişken/sınıf adları da Türkçe
-(`.baglantilar`, `--kirmizi`, `hesapla()`). Yeni kod yazarken bu düzeni koru,
+(`.durak`, `--kirmizi`, `omurgaKur()`). Yeni kod yazarken bu düzeni koru,
 İngilizce sınıf adı karıştırma.
 
 ## Yayın
@@ -105,8 +105,9 @@ halka (3px + 3px ofset) kesilir.
 - Manrope 400/500/700/800 — gövde, 17px (en küçük metin 12px, gövde ≥ 14px)
 - JetBrains Mono — kod, dosya adı, etiket, hata mesajı; `font-variant-ligatures:none`
 
-**Simgeler**: Font Awesome 6.5.2 (cdnjs) araç/rehber sayfalarında. Hugging Face
-logosu FA'da yok, `svg.hf` olarak satır içi SVG gömülü.
+**Simgeler**: simge yazı tipi yok. Simgeler metin/mono işaretlerdir (`Aa`, `!?`,
+`.st`, `8×`, bölüm numaraları) ve `aria-hidden` ile işaretlenir. Font Awesome'ı
+geri ekleme.
 
 **Ses tonu**: samimi ama abartısız, ikinci tekil şahıs ("öğren", "kur").
 Pazarlama dili, ünlem yağmuru, emoji yok. **Uydurma içerik yok**: sahte video,
@@ -120,7 +121,7 @@ tuvali**: Son Video, Lyda Prompter, Görsel ve Topluluk düğümleri bezier
 kablolarla bağlı. Düğümler başlığından sürüklenir (yalnız ince imleçli cihazlarda
 ve ≥ 1080px'te), kablolar onlarla esner. Tuvalde bir ComfyUI kuyruğu taklidi
 döner: video düğümü çalışır → kırmızı kablo → Prompter Türkçe fikri İngilizce
-prompt'a yazar → bal kablo → Görsel bulanıktan nete gelir → 3 sn bekler → sıradaki
+prompt'a yazar → bal kablo → Görsel bulanıktan nete gelir → ~3,2 sn bekler → sıradaki
 örnek.
 
 **Kablo renk anlamı**: kırmızı = veri/bilgi akışı; bal = görsel çıktı. Soluk
@@ -155,8 +156,9 @@ Bilinen CSS/JS incelikleri, bozmadan önce nedenini bil:
   `scrollTo({top, behavior:'instant'})` kullan, yoksa yarı yolda ölçersin.
 - Yalnız `transform`, `opacity`, `filter` canlandır (omurga dolgusu `transform`
   ile). `width/height/top/left` canlandırma.
-- Akordeonlarda yumuşak yükseklik için `grid-template-rows: 0fr → 1fr`.
-- `scroll-snap` kapsayıcı dolgusunu yiyor; `scroll-padding-inline` ile çözüldü.
+- `.yol` (`ortak/tuval.css`) `scroll-snap-type:x mandatory` kullanır. Yan dolgusu
+  8px: `overflow-x:auto` kenardaki odak halkasını (3px + 3px ofset) kırpmasın
+  diye. Snap dolguyu yerse `scroll-padding-inline` ver.
 - `@view-transition { navigation: auto }` sayfalar arası geçiş için — yalnız
   Chrome/Edge'de çalışır, diğerlerinde sessizce düşer.
 - Türkçe arama her yerde `toLocaleLowerCase("tr")` + `.replace(/ı/g,"i")` ile
@@ -177,8 +179,7 @@ bir araç zinciri eklemek bu projenin boyutuna göre net bir kayıp.
   altbilgi, `.yol/.durak/.rozet` orada. Kopyalama, orada ara.
 - `index.html`: ortak dosyalar + `ana/` altındaki dosyalar (`ana.css`, JS'ler).
 - `rehber/` ve `araclar/*/`: `/araclar/stil.css` + sayfaya özel satır içi ek.
-  Ortak jetonları (`.sayfa`, `.geri`, `h1`, `.panel`, `.tablo`, `.secenek`,
-  `.komsu`) orada ara. `sozluk/index.html` stili satır içi, ama jetonlar `var()`.
+  Ortak jetonları (`.sayfa`, `.geri`, `h1`, `.panel`, `.tablo`, `.secenek`) orada ara. `sozluk/index.html` stili satır içi, ama jetonlar `var()`.
 - JS yok denecek kadar az ve ES5 (`var`, fonksiyon bildirimi; ok fonksiyonu,
   `async/await`, `let/const` yok). Mevcut dosyalarda bu üslubu sürdür.
 - Dış bağlantılar her zaman `target="_blank" rel="noopener"`.
@@ -228,10 +229,8 @@ CSS'i eski tutar: `cache-control: no-cache` gönder.
 Playwright'la (bulut kutusunda) ekran görüntüsü alırken iki tuzak var:
 - Chromium `/opt/pw-browsers/` altında, `executablePath` ile verilmeli;
   `playwright install` **çalıştırma**.
-- Bu kutuda bütün CDN'ler (cdnjs/jsdelivr/unpkg) ve `lyda.info` 403 dönüyor.
-  Font Awesome'ı görebilmek için `context.route()` ile CSS ve webfont
-  isteklerini `node_modules/@fortawesome/fontawesome-free` içinden karşıla.
-  npm ve GitHub erişimi açık.
+- Bu kutuda CDN'ler (Google Fonts dahil) ve `lyda.info` 403 dönebilir; yazı
+  tipleri düşer, düzen yine de doğrulanabilir. npm ve GitHub erişimi açık.
 
 ## Commit
 
