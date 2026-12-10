@@ -146,6 +146,13 @@ def test_uydurma_yok():
         assert y not in h, "uydurma içerik: " + y
 
 
+def test_prompter_yakinda():
+    h = oku("index.html")
+    assert "yakında Lyda Prompter" in h, "hero cümlesinde 'yakında Lyda Prompter' yok"
+    v = h[h.index('class="vitrin'):h.index('id="topluluk"')]
+    assert re.search(r'class="yakinda">Yakında<', v), "vitrinde görünür 'Yakında' rozeti yok"
+
+
 def test_tuval_isaretleme():
     h = oku("index.html")
     for i in ["d-video", "d-prompter", "d-gorsel", "d-topluluk"]:

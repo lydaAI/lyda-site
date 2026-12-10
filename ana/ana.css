@@ -133,6 +133,8 @@ section.blok{position:relative;padding:120px 4vw;max-width:1280px;margin:0 auto}
 /* prompter vitrini */
 .vitrin{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:stretch;background:var(--panel);border:1px solid var(--cizgi);border-radius:32px;padding:44px;position:relative;overflow:hidden}
 .vitrin::before{content:"";position:absolute;width:700px;height:700px;left:-260px;bottom:-420px;background:radial-gradient(circle,rgba(255,200,87,.12),transparent 65%);pointer-events:none}
+.vitrin-ust{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;position:relative}
+.yakinda{font:600 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:var(--bal);color:var(--uzerinde);border-radius:999px;padding:3px 10px}
 .vitrin h2{font-size:clamp(38px,4.4vw,64px);margin:12px 0 16px;font-weight:800;position:relative}
 .vitrin p{color:var(--ikincil);margin:0 0 26px;position:relative;max-width:36ch}
 .vitrin .dugme{position:relative}
