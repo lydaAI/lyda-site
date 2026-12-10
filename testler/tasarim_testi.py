@@ -144,6 +144,24 @@ def test_uydurma_yok():
         assert y not in h, "uydurma içerik: " + y
 
 
+def test_tuval_isaretleme():
+    h = oku("index.html")
+    for i in ["d-video", "d-prompter", "d-gorsel", "d-topluluk"]:
+        assert 'id="%s"' % i in h, "düğüm yok: " + i
+    for p in ["video-o", "prompter-i", "prompter-o", "gorsel-i", "topluluk-i"]:
+        assert 'data-port="%s"' % p in h, "port yok: " + p
+    v = oku("ana/veriler.js")
+    assert "BmQpvZtgzoY" in v and "hUWbsawwKic" in v, "VIDEOLAR kimlikleri eksik"
+    assert "LydaTuval" in oku("ana/tuval.js"), "LydaTuval açılmıyor"
+
+
+def test_ornek_etiketi():
+    h = oku("index.html")
+    m = re.search(r'id="d-prompter".*?</div>', h, re.S)
+    assert m and "örnek" in m.group(0), "Prompter düğüm başlığında 'örnek' yok"
+    assert "örnek" in h[h.index('id="prompter"'):], "vitrin sohbetinde 'örnek' yok"
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):

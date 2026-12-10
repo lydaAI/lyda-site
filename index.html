@@ -66,7 +66,47 @@
     </div>
   </div>
 
-  <div class="tuval" id="tuval"></div>
+  <div class="tuval" id="tuval">
+    <svg class="kablolar" aria-hidden="true"></svg>
+
+    <div class="dugum" id="d-video" data-x="0" data-y="0">
+      <div class="dugum-bas"><i style="background:var(--kirmizi)"></i>Son Video<span>#01</span></div>
+      <a class="video-bag" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener">
+        <div class="oynatici"><img src="https://i.ytimg.com/vi/BmQpvZtgzoY/maxresdefault.jpg" alt="Sıfırdan workflow kurmak ve KSampler ayarları"><div class="oynat" aria-hidden="true"></div></div>
+        <div class="video-baslik">Sıfırdan workflow ve KSampler</div>
+        <div class="video-alt"><span>Bölüm 2 · 29:48</span><span>3 Aralık</span></div>
+      </a>
+      <div class="port cikis" data-port="video-o" style="background:var(--kirmizi)"></div>
+      <span class="port-ad" style="right:12px" aria-hidden="true">FİKİR</span>
+    </div>
+
+    <div class="dugum" id="d-prompter" data-x=".32" data-y=".46">
+      <div class="dugum-bas"><i style="background:var(--bal)"></i>Lyda Prompter · örnek<span>#02</span></div>
+      <div class="alan">FİKRİN</div>
+      <div class="girdi" id="p-girdi"><span id="p-yazi"></span><span class="imlec" aria-hidden="true"></span></div>
+      <div class="alan">PROMPT</div>
+      <div class="cikti" id="p-cikti"></div>
+      <div class="ilerleme"><div id="p-ilerleme"></div></div>
+      <div class="port giris" data-port="prompter-i" style="background:var(--kirmizi)"></div>
+      <div class="port cikis" data-port="prompter-o" style="background:var(--bal)"></div>
+    </div>
+
+    <div class="dugum" id="d-gorsel" data-x="1" data-y=".04">
+      <div class="dugum-bas"><i style="background:var(--bal)"></i>Görsel<span>#03</span></div>
+      <div class="cerceve"><img id="g-img" src="/gorseller/05.jpg" alt=""></div>
+      <div class="adim"><span id="g-adim">bekliyor</span><span>KSampler</span></div>
+      <div class="port giris" data-port="gorsel-i" style="background:var(--bal)"></div>
+    </div>
+
+    <div class="dugum" id="d-topluluk" data-x=".03" data-y=".64">
+      <div class="dugum-bas"><i style="background:var(--metin)"></i>Topluluk<span>#04</span></div>
+      <div class="yuzler" aria-hidden="true"><span style="background-image:url(/gorseller/02.jpg)"></span><span style="background-image:url(/gorseller/03.jpg)"></span><span style="background-image:url(/gorseller/04.jpg)"></span><span style="background-image:url(/gorseller/06.jpg)"></span><span style="background-image:url(/gorseller/01.jpg)"></span></div>
+      <div class="topluluk-alt">Discord'da <b>soru sor</b>, üretimini paylaş.</div>
+      <div class="port giris" data-port="topluluk-i" style="background:var(--metin)"></div>
+    </div>
+
+    <div class="ipucu" aria-hidden="true"><kbd>sürükle</kbd> düğümleri taşı</div>
+  </div>
 </section>
 
 <section class="blok" id="ogren">
@@ -141,5 +181,7 @@
   <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a><a href="/rehber/">Rehber</a></nav></div>
 </footer>
 
+<script src="/ana/veriler.js"></script>
+<script src="/ana/tuval.js"></script>
 </body>
 </html>
