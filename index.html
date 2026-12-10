@@ -10,8 +10,7 @@
 <meta property="og:description" content="ComfyUI ve diğer çeşitli yapay zeka araçlarının nasıl kullanıldığını öğren.">
 <meta property="og:url" content="https://lyda.info">
 <meta property="og:type" content="website">
-
-  <meta property="og:site_name" content="Lyda AI">
+<meta property="og:site_name" content="Lyda AI">
 <meta property="og:locale" content="tr_TR">
 
 <!-- Paylaşım görseli: 1200x630, adres MUTLAKA tam olmalı -->
@@ -25,8 +24,7 @@
 <meta name="twitter:description" content="ComfyUI ve diğer çeşitli yapay zeka araçlarının nasıl kullanıldığını öğren.">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
 
-<!-- Discord'daki renkli kenar çizgisi bu etiketten geliyor -->
-<meta name="theme-color" content="#FF5A4E">
+<meta name="theme-color" content="#09090C">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -34,720 +32,114 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  /* ---- Lyda AI tasarım sistemi, Gece teması ---- */
-  /* Kaynak: claude.ai artifact 7e1acb56-2c31-4163-9920-cd10782cc412 */
-  --zemin:#171A2B;
-  --zemin-panel:#242944;
-  --cizgi:#3B4266;
-  --metin:#FFF5E8;
-  --metin-ikincil:#D9CBB6;
-  --metin-soluk:#A3998B;
-  --kirmizi:#FF5A4E;
-  --uzerinde-kirmizi:#2A1608;
-  --bal:#FFC857;
-  --odak:#FFC857;
-  --kose-kucuk:12px;
-  --kose-orta:20px;
-  --kose-buyuk:32px;
-  --kose-hap:999px;
-
-  /* Arka plandaki görsellerin ne kadar görüneceği.
-     Yükseltirsen görseller belirginleşir ama metin okunaksızlaşır. */
-  --fon-perde:.84;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-/* Metin imleci yerine ok; linklerde el */
-a,button{cursor:pointer}
-
-:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
-
-body{
-  background:var(--zemin);
-  color:var(--metin);
-  font-family:"Nunito",system-ui,sans-serif;
-  font-size:17px;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  cursor:default;
-  min-height:100vh;
-  padding:clamp(2.5rem,8vw,5rem) 1.5rem 3rem;
-}
-
-.sayfa{
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:880px;
-  margin:0 auto;
-}
-
-/* ---------- Akan görsel duvarı ---------- */
-.fon{
-  position:fixed;inset:0;
-  z-index:0;
-  overflow:hidden;
-  display:flex;
-  justify-content:center;
-  gap:14px;
-  pointer-events:none;
-  mask-image:radial-gradient(ellipse 140% 62% at 50% 50%,#000 62%,transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 140% 62% at 50% 50%,#000 62%,transparent 100%);
-}
-
-.sutun{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-  width:clamp(170px,25vw,290px);
-  flex-shrink:0;
-  animation:akisYukari 70s linear infinite;
-}
-
-.sutun.ters{animation-name:akisAsagi;animation-duration:88s}
-.sutun:nth-child(3){animation-duration:78s}
-.sutun:nth-child(4){animation-duration:95s}
-.sutun:nth-child(5){animation-duration:82s}
-
-.sutun img{
-  width:100%;
-  display:block;
-  border-radius:var(--kose-orta);
-  background:var(--zemin-panel);
-}
-
-/* Görsellerin üstündeki karartma perdesi — metnin okunmasını sağlıyor */
-.perde{
-  position:fixed;inset:0;
-  z-index:1;
-  pointer-events:none;
-  /* Ortası koyu: metin görselin üstünde okunur kalsın. Doğrusal gradyan yok. */
-  background:radial-gradient(ellipse 60% 120% at 50% 50%,
-    rgba(23,26,43,calc(var(--fon-perde) + .14)) 55%,
-    rgba(23,26,43,var(--fon-perde)) 100%);
-}
-
-.sutun.genis{display:none}
-
-/* Geniş ekranda duvar boş kalmasın */
-@media (min-width:1100px){
-  .sutun.genis{display:flex}
-}
-
-@media (max-width:640px){
-  .sutun:nth-child(3){display:none}
-}
-
-/* ---------- İçerik ---------- */
-.kakemono{width:100%;max-width:430px;margin:0 auto}
-
-.tepe{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
-
-.tanim{
-  color:var(--metin-ikincil);
-  font-size:.95rem;
-  max-width:34ch;
-  opacity:0;
-  animation:satirIn .5s ease-out .18s forwards;
-}
-
-h1{
-  font-family:"Nunito",system-ui,sans-serif;
-  font-weight:800;
-  font-size:clamp(2.2rem,9vw,2.5rem);
-  line-height:.95;
-  letter-spacing:-.02em;
-  opacity:0;
-  animation:satirIn .6s ease-out forwards;
-}
-
-/* ---------- Kablo ----------
-   Tasarım sistemindeki biçim: 8px, yumuşak eğri, uçları yuvarlak,
-   içi dolu düğüm. Satır içi SVG; liste uzayıp kısalınca boyu esner,
-   çizgi kalınlığı (non-scaling-stroke) 8px kalır. */
-.kablo-alan{position:relative;margin-top:2.75rem}
-
-.kablo{
-  position:absolute;
-  left:0;top:-.6rem;bottom:1.85rem;
-  width:32px;height:calc(100% - 1.25rem);
-  overflow:visible;
-  color:var(--kirmizi);
-  pointer-events:none;
-  clip-path:inset(0 0 100% 0);
-  animation:kabloIn .9s cubic-bezier(.23,1,.32,1) .25s forwards;
-}
-
-/* Kablonun üst ucundaki düğüm */
-.kablo-alan::before{
-  content:"";
-  position:absolute;
-  left:0;top:calc(-.6rem - 6px);
-  width:12px;height:12px;
-  border-radius:50%;
-  background:var(--kirmizi);
-  opacity:0;
-  animation:satirIn .3s ease-out .25s forwards;
-}
-
-.baglantilar{
-  list-style:none;
-  padding-left:2.5rem;
-  position:relative;
-}
-
-.baglantilar li{
-  position:relative;
-  opacity:0;
-  transform:translateY(6px);
-  animation:satirIn .5s ease-out forwards;
-}
-
-.baglantilar>li:nth-child(1){animation-delay:.42s}
-.baglantilar>li:nth-child(2){animation-delay:.56s}
-.baglantilar>li:nth-child(3){animation-delay:.70s}
-.baglantilar>li:nth-child(4){animation-delay:.84s}
-
-/* Alt satırlar kapalı başlıyor, ayrıca belirmelerine gerek yok */
-.altlar li{opacity:1;transform:none;animation:none}
-
-/* Kablo üzerindeki içi dolu düğümler; son satırınki kablonun alt ucu */
-.baglantilar>li::before{
-  content:"";
-  position:absolute;
-  left:-28px;top:1.35rem;
-  width:16px;height:16px;
-  border-radius:50%;
-  background:var(--kirmizi);
-  box-shadow:0 0 0 3px var(--zemin);
-  transition:transform .15s ease;
-}
-
-.baglantilar>li:focus-within::before{transform:scale(1.25)}
-
-@media (hover:hover) and (pointer:fine){
-  .baglantilar>li:hover::before{transform:scale(1.25)}
-}
-
-/* ---------- Link satırı ---------- */
-a.satir{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:1rem;
-  padding:1.05rem 0;
-  border-bottom:1px solid var(--cizgi);
-  color:var(--metin);
-  text-decoration:none;
-}
-
-.baglantilar>li:first-child>a.satir,
-.baglantilar>li:first-child>.satir-sarmal{border-top:1px solid var(--cizgi)}
-
-a.satir:hover .ad,
-a.satir:focus-visible .ad{color:var(--kirmizi)}
-
-a.satir:focus-visible{
-  outline:3px solid var(--odak);
-  outline-offset:4px;
-  border-radius:var(--kose-kucuk);
-}
-
-/* ---------- Alt satırlar ---------- */
-.altlar{list-style:none;padding-left:1.6rem}
-
-.altlar li::before{
-  content:"";
-  position:absolute;
-  left:-1.1rem;top:1.15rem;
-  width:5px;height:5px;
-  border-radius:50%;
-  background:rgba(255,90,78,.55);
-  transition:background .18s ease;
-}
-
-.altlar li:hover::before,
-.altlar li:focus-within::before{background:var(--kirmizi)}
-
-a.alt{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:1rem;
-  padding:.75rem 0;
-  border-bottom:1px solid var(--cizgi);
-  color:var(--metin-ikincil);
-  font-size:.93rem;
-  text-decoration:none;
-  transition:color .18s ease;
-}
-
-a.alt:hover,a.alt:focus-visible{color:var(--kirmizi)}
-a.alt:focus-visible{outline:3px solid var(--odak);outline-offset:4px;border-radius:var(--kose-kucuk)}
-
-/* ---------- Açılır başlık ---------- */
-.satir-sarmal{
-  display:flex;
-  align-items:center;
-  gap:.5rem;
-  border-bottom:1px solid var(--cizgi);
-}
-
-.satir-sarmal>a.satir{border-bottom:none;flex:0 1 auto}
-.satir-sarmal>.not{margin-left:auto}
-
-button.ac{
-  background:none;
-  border:0;
-  padding:.35rem .25rem;
-  cursor:pointer;
-  color:var(--metin-ikincil);
-  font-size:.85rem;
-  line-height:1;
-  display:flex;
-  align-items:center;
-  transition:color .18s ease;
-}
-
-button.ac i{transition:transform .25s ease}
-button.ac[aria-expanded="true"] i{transform:rotate(180deg)}
-button.ac:hover,button.ac:focus-visible{color:var(--kirmizi)}
-button.ac:focus-visible{outline:3px solid var(--odak);outline-offset:2px;border-radius:var(--kose-kucuk)}
-
-/* Açılıp kapanan blok — yükseklik otomatik, geçiş yumuşak */
-.altlar-sarmal{
-  display:grid;
-  grid-template-rows:0fr;
-  transition:grid-template-rows .28s ease;
-}
-
-li.acik>.altlar-sarmal{grid-template-rows:1fr}
-.altlar-sarmal>.altlar{overflow:hidden}
-
-.ad{font-weight:700;transition:color .18s ease;display:flex;align-items:center;gap:.7rem}
-
-.ad i{
-  width:1.15em;
-  font-size:.95em;
-  text-align:center;
-  color:var(--metin-ikincil);
-  transition:color .18s ease;
-  flex-shrink:0;
-}
-
-a.satir:hover .ad i,
-a.satir:focus-visible .ad i{color:var(--kirmizi)}
-
-/* Font Awesome'da Hugging Face logosu yok, svg gömülü */
-.ad svg.hf{
-  width:1.15em;
-  height:1.05em;
-  fill:var(--metin-ikincil);
-  flex-shrink:0;
-  transition:fill .18s ease;
-}
-
-a.satir:hover .ad svg.hf,
-a.satir:focus-visible .ad svg.hf{fill:var(--kirmizi)}
-.not{color:var(--metin-ikincil);font-size:.83rem;text-align:right;flex-shrink:0}
-
-footer{
-  margin-top:3.5rem;
-  padding-top:1.6rem;
-  border-top:1px solid var(--cizgi);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1rem;
-  color:var(--metin-ikincil);
-  font-size:.8rem;
-  opacity:0;
-  animation:satirIn .5s ease-out 1.5s forwards;
-}
-
-/* ---------- Sağ alttaki sosyal daireler ---------- */
-.sosyal{
-  display:flex;
-  gap:10px;
-}
-
-.sosyal a{
-  width:38px;height:38px;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--cizgi);
-  border-radius:50%;
-  background:rgba(23,26,43,.55);
-  color:var(--metin-ikincil);
-  font-size:15px;
-  text-decoration:none;
-  transition:color .18s ease,border-color .18s ease;
-}
-
-.sosyal a:hover,
-.sosyal a:focus-visible{
-  color:var(--kirmizi);
-  border-color:var(--kirmizi);
-}
-
-.sosyal a:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
-
-/* ---------- Sayfalar arası geçiş ---------- */
-@view-transition{navigation:auto}
-
-::view-transition-old(root),
-::view-transition-new(root){animation-duration:.42s}
-
-/* ---------- İki alan arasındaki ayraç ---------- */
-.ayrac{
-  display:flex;
-  align-items:center;
-  gap:.9rem;
-  margin:clamp(3.2rem,8vw,4.8rem) 0;
-  opacity:0;
-  animation:satirIn .5s ease-out 1s forwards;
-}
-
-.ayrac::before,.ayrac::after{content:"";flex:1;height:1px}
-.ayrac::before,.ayrac::after{background:var(--cizgi)}
-
-.ayrac span{
-  width:9px;height:9px;
-  border-radius:50%;
-  background:var(--kirmizi);
-  flex-shrink:0;
-}
-
-/* =================================================
-   REHBER ALANI — ComfyUI'ın kendi görsel diliyle
-   ================================================= */
-.rehber-alani{
-  opacity:0;
-  animation:satirIn .6s ease-out 1.15s forwards;
-}
-
-.alan-ust{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:.6rem 1rem;
-}
-
-.alan-ust h2{
-  font-family:"Nunito",system-ui,sans-serif;
-  font-weight:800;
-  font-size:clamp(1.5rem,4vw,1.75rem);
-  line-height:1;
-  letter-spacing:-.01em;
-}
-
-.alan-sol{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem}
-.alan-not{color:var(--metin-ikincil);font-size:.86rem}
-
-.alan-tum{
-  color:var(--metin-ikincil);
-  font-size:.84rem;
-  text-decoration:none;
-  white-space:nowrap;
-  transition:color .18s ease;
-}
-.alan-tum:hover,.alan-tum:focus-visible{color:var(--kirmizi)}
-
-.dugumler{
-  list-style:none;
-  margin-top:1.4rem;
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
-  gap:1rem;
-}
-
-.dugumler li{display:flex}
-
-/* ---------- Düğüm ---------- */
-.dugum{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  width:100%;
-  padding:0;
-  border:1px solid var(--cizgi);
-  border-radius:var(--kose-orta);
-  background:rgba(36,41,68,.88);
-  text-decoration:none;
-  color:var(--metin);
-  overflow:hidden;
-  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
-}
-
-a.dugum:hover,a.dugum:focus-visible{
-  border-color:var(--kirmizi);
-  transform:translateY(-2px);
-  box-shadow:0 6px 22px rgba(8,10,20,.55);
-}
-
-a.dugum:focus-visible{outline:3px solid var(--odak);outline-offset:3px}
-
-/* Başlık çubuğu — ComfyUI düğümlerindeki gibi */
-.dugum-ust{
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  padding:.6rem .85rem;
-  background:rgba(255,245,232,.05);
-  border-bottom:1px solid var(--cizgi);
-}
-
-.dugum-no{
-  color:var(--kirmizi);
-  font-size:.92rem;
-  width:1.2em;
-  text-align:center;
-  flex-shrink:0;
-  transition:color .2s ease;
-}
-
-.dugum-ad{font-size:.92rem;font-weight:700;line-height:1.25}
-
-.dugum-govde{
-  flex:1;
-  padding:.7rem .85rem .85rem;
-  color:var(--metin-ikincil);
-  font-size:.83rem;
-  line-height:1.5;
-}
-
-.dugum-etiket{
-  display:inline-block;
-  margin-left:auto;
-  font-size:.7rem;
-  color:var(--metin-ikincil);
-  border:1px solid var(--cizgi);
-  border-radius:var(--kose-hap);
-  padding:.05rem .45rem;
-  flex-shrink:0;
-}
-
-
-
-/* Hazır olan düğüm */
-.dugum.hazir{border-color:rgba(255,90,78,.5)}
-.dugum.hazir .dugum-ust{background:rgba(255,90,78,.1)}
-.dugum.hazir .dugum-etiket{color:var(--kirmizi);border-color:rgba(255,90,78,.4)}
-
-@keyframes kabloIn{to{clip-path:inset(0 0 0 0)}}
-@keyframes satirIn{to{opacity:1;transform:translateY(0)}}
-@keyframes akisYukari{from{transform:translateY(0)}to{transform:translateY(-50%)}}
-@keyframes akisAsagi{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-
-@media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
-  h1,.tanim,footer,.baglantilar li,.sosyal,.rehber-alani,.ayrac,.kablo-alan::before{opacity:1;transform:none}
-  .kablo{clip-path:none}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ortak/tuval.css">
+<link rel="stylesheet" href="/ana/ana.css">
+<style>@view-transition{navigation:auto}</style>
+<script src="/ortak/fener.js" defer></script>
 </head>
-
 <body>
 
-<!-- ================================================
-     ARKA PLAN GÖRSELLERİ
-     gorseller/ klasörüne kendi çıktılarını at.
-     Her sütundaki liste İKİ KEZ yazılı — döngünün
-     kesintisiz olması için. Görsel değiştirirken
-     her ikisini de değiştir.
-     ================================================ -->
-<div class="fon" aria-hidden="true">
+<div class="lamba" id="lamba"></div>
+<header class="gez">
+  <a class="logo" href="/"><i></i>lyda</a>
+  <nav><a href="/#ogren">Öğren</a><a href="/#videolar">Videolar</a><a href="/#prompter">Prompter</a><a href="/#topluluk">Topluluk</a></nav>
+  <a class="abone" href="https://youtube.com/@lydaai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>Abone ol</a>
+</header>
 
-  <div class="sutun">
-    <img src="gorseller/01.jpg" alt=""><img src="gorseller/02.jpg" alt=""><img src="gorseller/03.jpg" alt="">
-    <img src="gorseller/01.jpg" alt=""><img src="gorseller/02.jpg" alt=""><img src="gorseller/03.jpg" alt="">
-  </div>
+<main id="ana">
+<div class="omurga" id="omurga" aria-hidden="true"></div>
 
-  <div class="sutun ters">
-    <img src="gorseller/04.jpg" alt=""><img src="gorseller/05.jpg" alt=""><img src="gorseller/06.jpg" alt="">
-    <img src="gorseller/04.jpg" alt=""><img src="gorseller/05.jpg" alt=""><img src="gorseller/06.jpg" alt="">
-  </div>
-
-  <div class="sutun">
-    <img src="gorseller/07.jpg" alt=""><img src="gorseller/08.jpg" alt=""><img src="gorseller/09.jpg" alt="">
-    <img src="gorseller/07.jpg" alt=""><img src="gorseller/08.jpg" alt=""><img src="gorseller/09.jpg" alt="">
-  </div>
-
-  <div class="sutun genis ters">
-    <img src="gorseller/02.jpg" alt=""><img src="gorseller/06.jpg" alt=""><img src="gorseller/09.jpg" alt="">
-    <img src="gorseller/02.jpg" alt=""><img src="gorseller/06.jpg" alt=""><img src="gorseller/09.jpg" alt="">
-  </div>
-
-  <div class="sutun genis">
-    <img src="gorseller/05.jpg" alt=""><img src="gorseller/01.jpg" alt=""><img src="gorseller/08.jpg" alt="">
-    <img src="gorseller/05.jpg" alt=""><img src="gorseller/01.jpg" alt=""><img src="gorseller/08.jpg" alt="">
-  </div>
-
-</div>
-<div class="perde"></div>
-
-<div class="sayfa">
-
-<main class="kakemono">
-
-  <header class="tepe">
-    <h1>Lyda AI</h1>
-    <p class="tanim">Türkçe yapay zeka rehberleri — ComfyUI ve ötesi.</p>
-  </header>
-
-  <!-- ================================================
-       LİNKLER — sadece burayı düzenle.
-       ================================================ -->
-  <div class="kablo-alan">
-  <svg class="kablo" viewBox="0 0 32 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M6 0 C6 7 20 5 20 14 L20 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  </svg>
-  <ul class="baglantilar">
-
-    <li>
-      <div class="satir-sarmal">
-        <a class="satir" href="https://youtube.com/@lydaai" target="_blank" rel="noopener">
-          <span class="ad"><i class="fa-brands fa-youtube" aria-hidden="true"></i>YouTube</span>
-        </a>
-        <button class="ac" type="button" aria-expanded="false" aria-controls="alt-youtube" aria-label="Alt bağlantıları aç">
-          <i class="fa-solid fa-caret-down" aria-hidden="true"></i>
-        </button>
-        <span class="not">Yeni videolar</span>
-      </div>
-      <div class="altlar-sarmal">
-      <ul class="altlar" id="alt-youtube">
-        <li>
-          <a class="alt" href="https://youtube.com/playlist?list=OYNATMA_LISTESI_ID" target="_blank" rel="noopener">
-            <span>ComfyUI başlangıç serisi</span>
-            <span class="not">Sıfırdan</span>
-          </a>
-        </li>
-      </ul>
-      </div>
-    </li>
-
-    <li>
-      <div class="satir-sarmal">
-        <a class="satir" href="https://huggingface.co/LydaAI" target="_blank" rel="noopener">
-          <span class="ad"><svg class="hf" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg>Hugging Face</span>
-        </a>
-        <button class="ac" type="button" aria-expanded="false" aria-controls="alt-hf" aria-label="Alt bağlantıları aç">
-          <i class="fa-solid fa-caret-down" aria-hidden="true"></i>
-        </button>
-        <span class="not">Model ve LoRA</span>
-      </div>
-      <div class="altlar-sarmal">
-      <ul class="altlar" id="alt-hf">
-        <li>
-          <a class="alt" href="https://huggingface.co/LydaAI/workflows" target="_blank" rel="noopener">
-            <span>Workflow dosyaları</span>
-            <span class="not">JSON indir</span>
-          </a>
-        </li>
-      </ul>
-      </div>
-    </li>
-
-    <li>
-      <a class="satir" href="mailto:lyda@lyda.info">
-        <span class="ad"><i class="fa-solid fa-envelope" aria-hidden="true"></i>İletişim</span>
-        <span class="not">lyda@lyda.info</span>
-      </a>
-    </li>
-
-  </ul>
-  </div>
-
-</main>
-
-<div class="ayrac" aria-hidden="true"><span></span></div>
-
-<!-- ARAÇLAR — yalnız hazır içerik. Rehber bölümü yayına girince buraya
-     <a class="dugum hazir"> kartı olarak eklenir; kilitli bölüm eklenmez. -->
-<section class="rehber-alani" aria-labelledby="alan-baslik">
-
-  <div class="alan-ust">
-    <div class="alan-sol">
-      <h2 id="alan-baslik">Araçlar</h2>
-      <span class="alan-not">Takıldığında aç</span>
+<section class="kahraman" id="kahraman">
+  <div class="sol">
+    <span class="etiket"><b>YENİ</b> Bölüm 2 yayında: Workflow ve KSampler</span>
+    <h1 class="ust-baslik">Yapay zekâyı<br><span class="vurgu">düğüm düğüm<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 90 4, 190 28, 280 14 S 380 10, 396 16"/></svg></span><br>öğren.</h1>
+    <p class="alt">ComfyUI ve yapay zekâ araçları, Türkçe ve temelden. Videoyu izle, rehberle pekiştir, Lyda Prompter ile üret.</p>
+    <div class="eylem">
+      <a class="dugme bir" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener">Son videoyu izle ▶</a>
+      <a class="dugme iki" href="/rehber/">Rehbere başla</a>
     </div>
-    <a class="alan-tum" href="/rehber/">Rehber yol haritası →</a>
+    <div class="istatistik">
+      <div><b>2</b>bölüm yayında</div>
+      <div><b>45</b>terimlik sözlük</div>
+      <div><b>4</b>ücretsiz araç</div>
+    </div>
   </div>
 
-      <ul class="dugumler">
-        <li>
-          <a class="dugum hazir" href="/sozluk/">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-book" aria-hidden="true"></i>
-              <span class="dugum-ad">Sözlük</span>
-              <span class="dugum-etiket">hazır</span>
-            </span>
-            <span class="dugum-govde">45 terim, aranabilir. Takıldığında buraya bak.</span>
-          </a>
-        </li>
-        <li>
-          <a class="dugum hazir" href="/araclar/cozunurluk/">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-crop-simple" aria-hidden="true"></i>
-              <span class="dugum-ad">Çözünürlük seçici</span>
-              <span class="dugum-etiket">hazır</span>
-            </span>
-            <span class="dugum-govde">Modeline ve oranına göre doğru görsel boyutu.</span>
-          </a>
-        </li>
-        <li>
-          <a class="dugum hazir" href="/araclar/model-adi/">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-tag" aria-hidden="true"></i>
-              <span class="dugum-ad">Model adı çözücü</span>
-              <span class="dugum-etiket">hazır</span>
-            </span>
-            <span class="dugum-govde">Dosya adındaki fp8, Q4_K_M, pruned ne demek.</span>
-          </a>
-        </li>
-        <li>
-          <a class="dugum hazir" href="/araclar/hatalar/">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-              <span class="dugum-ad">Hata sözlüğü</span>
-              <span class="dugum-etiket">hazır</span>
-            </span>
-            <span class="dugum-govde">Aldığın hata ne anlama geliyor, nasıl çözülür.</span>
-          </a>
-        </li>
-      </ul>
-
+  <div class="tuval" id="tuval"></div>
 </section>
 
-<footer>
-    <span>lyda.info</span>
+<section class="blok" id="ogren">
+  <div class="bolum-ust belir">
+    <div><div class="numara">01 / ÖĞREN</div><h2 class="ust-baslik">Sıfırdan ilk görseline,<br>yedi durakta.</h2></div>
+    <p>Her durak bir video ve bir yazılı rehber. Takıldığın yerde sözlük ve araçlar hazır.</p>
+  </div>
+  <div class="yol belir">
+    <div class="durak hazir"><div class="nokta"></div><div class="kart"><small>DURAK 1</small><h3>Kurulum</h3><p>ComfyUI'ı kur, ilk görselini üret.</p><span class="rozet">▶ BÖLÜM 1</span></div></div>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 2</small><h3>Arayüz ve node mantığı</h3><p>Düğüm, kablo, kuyruk.</p><span class="rozet">YAKINDA</span></div></div>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 3</small><h3>Model seçimi ve kurulumu</h3><p>Checkpoint, VAE, CLIP nereye.</p><span class="rozet">YAKINDA</span></div></div>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 4</small><h3>LoRA kullanmak</h3><p>Stil ve karakter eklemek.</p><span class="rozet">YAKINDA</span></div></div>
+    <div class="durak hazir"><div class="nokta"></div><div class="kart"><small>DURAK 5</small><h3>Sıfırdan workflow</h3><p>Boş tuvalden çalışan akışa.</p><span class="rozet">▶ BÖLÜM 2</span></div></div>
+    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 6</small><h3>Kaydetmek ve paylaşmak</h3><p>Workflow'unu sakla, başkasına ver.</p><span class="rozet">YAKINDA</span></div></div>
+    <div class="durak hazir"><div class="nokta"></div><div class="kart"><small>DURAK 7</small><h3>KSampler ayarları</h3><p>Adım, CFG, sampler, scheduler.</p><span class="rozet">▶ BÖLÜM 2</span></div></div>
+  </div>
+  <div class="araclar belir">
+    <a class="arac" href="/sozluk/"><span class="simge">Aa</span><h3>Sözlük</h3><p>45 ComfyUI terimi, sade Türkçe.</p><span class="ok">→</span></a>
+    <a class="arac" href="/araclar/hatalar/"><span class="simge">!?</span><h3>Hata sözlüğü</h3><p>Hata mesajını yapıştır, çözümü gör.</p><span class="ok">→</span></a>
+    <a class="arac" href="/araclar/model-adi/"><span class="simge">.st</span><h3>Model adı çözücü</h3><p>Dosya adındaki kısaltmaları açar.</p><span class="ok">→</span></a>
+    <a class="arac" href="/araclar/cozunurluk/"><span class="simge">8×</span><h3>Çözünürlük seçici</h3><p>Modele uygun boyutu bul.</p><span class="ok">→</span></a>
+  </div>
+</section>
 
-    <!-- SOSYAL MEDYA — daire silmek için ilgili a satırını kaldır -->
-    <nav class="sosyal" aria-label="Sosyal medya">
-      <a href="https://instagram.com/lyda.ai" aria-label="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-      <a href="https://x.com/Lyda_AI" aria-label="X" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-      <a href="https://discord.gg/lyda" aria-label="Discord" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
-    </nav>
+<section class="blok" id="videolar">
+  <div class="bolum-ust belir">
+    <div><div class="numara">02 / VİDEOLAR</div><h2 class="ust-baslik">Kanalda son<br>neler var.</h2></div>
+    <a class="dugme iki" href="https://youtube.com/playlist?list=OYNATMA_LISTESI_ID" target="_blank" rel="noopener">Tüm videolar ↗</a>
+  </div>
+  <div id="video-izgara"></div>
+</section>
+
+<section class="blok" id="prompter">
+  <div class="vitrin belir">
+    <div>
+      <div class="numara">03 / ÜRET</div>
+      <h2 class="ust-baslik">Türkçe düşün,<br>Lyda yazsın.</h2>
+      <p>Aklındaki sahneyi kendi cümlelerinle anlat. Lyda Prompter onu modelin anlayacağı prompt'a çevirsin; ne yaptığını da açıklasın.</p>
+      <a class="dugme kirmizi" href="https://discord.gg/lyda" target="_blank" rel="noopener">Discord'da haber al</a>
+      <div class="ozellik"><span>Türkçe girdi</span><span>Modele göre ayar</span><span>Neden böyle, açıklamalı</span></div>
+    </div>
+    <div class="terminal">
+      <div class="ust"><i></i><i></i><i></i><span>lyda prompter · örnek önizleme</span></div>
+      <div class="sohbet">
+        <div class="balon sen">Fırtınalı bir gecede, kalenin tepesinde dev bir ejderha. Sinematik olsun.</div>
+        <div class="balon lyda">İşte prompt'un. Ejderhayı ön plana, ışığı şimşeğe bağladım:
+          <code><b>positive:</b> colossal dragon coiled around a stone watchtower, lone knight in a glowing doorway, storm, lightning, molten orange light, cinematic, ultra detailed<br><b>negative:</b> blurry, lowres, text, watermark</code></div>
+        <div class="balon sen">Daha karanlık olsun.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="topluluk">
+  <div class="bolum-ust belir">
+    <div><div class="numara">04 / TOPLULUK</div><h2 class="ust-baslik">Yalnız öğrenme.</h2></div>
+    <p>Takıldığında sor, ürettiğini göster, yeni videodan ilk sen haberdar ol.</p>
+  </div>
+  <div class="topluluk belir">
+    <div class="kanal ana"><div><span class="marka">DISCORD</span><h3><a href="https://discord.gg/lyda" target="_blank" rel="noopener">Discord</a></h3><p>Soru-cevap, üretim paylaşımı, workflow takası.</p></div><span class="git">Sunucuya katıl →</span></div>
+    <div class="kanal"><div><span class="marka">YOUTUBE</span><h3><a href="https://youtube.com/@lydaai" target="_blank" rel="noopener">@LydaAI</a></h3><p>Bütün bölümler ve kısa videolar.</p></div></div>
+    <div class="kanal"><div><span class="marka">INSTAGRAM</span><h3><a href="https://instagram.com/lyda.ai" target="_blank" rel="noopener">Üretimler</a></h3><p>Videolarda yapılan görseller.</p></div></div>
+    <div class="kanal"><div><span class="marka">X</span><h3><a href="https://x.com/Lyda_AI" target="_blank" rel="noopener">Duyurular</a></h3><p>Yeni bölüm ve araç haberleri.</p></div></div>
+    <div class="kanal"><div><span class="marka">HUGGING FACE</span><h3><a href="https://huggingface.co/LydaAI" target="_blank" rel="noopener">LydaAI</a></h3><p>Modeller ve workflow'lar.</p><a class="kucuk" href="https://huggingface.co/LydaAI/workflows" target="_blank" rel="noopener">Workflow'lara git ↗</a></div></div>
+    <div class="kanal"><div><span class="marka">E-POSTA</span><h3><a href="mailto:lyda@lyda.info">lyda@lyda.info</a></h3><p>İş birliği ve sorular.</p></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="altbilgi">
+  <p class="dev">lyda<i></i></p>
+  <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a><a href="/rehber/">Rehber</a></nav></div>
 </footer>
-
-</div>
-
-<script>
-document.querySelectorAll("button.ac").forEach(function (dugme) {
-  dugme.addEventListener("click", function () {
-    var satir = dugme.closest("li");
-    var acik = satir.classList.toggle("acik");
-    dugme.setAttribute("aria-expanded", acik ? "true" : "false");
-    dugme.setAttribute("aria-label", acik ? "Alt bağlantıları kapat" : "Alt bağlantıları aç");
-  });
-});
-</script>
 
 </body>
 </html>

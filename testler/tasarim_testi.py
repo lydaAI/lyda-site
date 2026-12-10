@@ -10,7 +10,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Yasak renk/yazı taraması burada listelenen yollar üstünde yapılır.
 # Sonraki görevler listeyi genişletir. Klasör ya da dosya yolu olabilir.
-YASAK_TARAMA = ["ortak", "ana"]
+YASAK_TARAMA = ["ortak", "ana", "index.html"]
 YASAK = ["linear-gradient", "#000000", "#000;", "#FFF;", "#FFFFFF",
          "#7BC96F", "Nunito", "Fraunces"]
 ES5_YASAK = ["=>", "async ", "await ", "let ", "const "]
@@ -99,6 +99,49 @@ def test_es5():
             metin = f.read()
         for y in ES5_YASAK:
             assert y not in metin, "%s içinde ES5 dışı: %r" % (yol, y)
+
+
+DIS_BAGLANTILAR = [
+    "https://youtube.com/@lydaai", "https://discord.gg/lyda",
+    "https://instagram.com/lyda.ai", "https://x.com/Lyda_AI",
+    "https://huggingface.co/LydaAI", "https://huggingface.co/LydaAI/workflows",
+    "https://youtube.com/playlist?list=OYNATMA_LISTESI_ID",
+]
+
+
+def test_dis_baglantilar_korundu():
+    h = oku("index.html")
+    for b in DIS_BAGLANTILAR:
+        assert b in h or b.replace("https://youtube.com", "https://www.youtube.com") in h, "dış bağlantı yok: " + b
+    for m in re.finditer(r"<a\b[^>]*href=\"http[^>]*>", h):
+        assert 'target="_blank"' in m.group(0) and 'rel="noopener"' in m.group(0), \
+            "dış bağlantıda target/rel eksik: " + m.group(0)[:80]
+
+
+def test_ic_baglantilar():
+    h = oku("index.html")
+    for b in ["/sozluk/", "/rehber/", "/araclar/hatalar/", "/araclar/model-adi/", "/araclar/cozunurluk/"]:
+        assert b in h, "iç bağlantı yok: " + b
+
+
+def test_bolumler():
+    h = oku("index.html")
+    for i in ["kahraman", "ogren", "videolar", "prompter", "topluluk"]:
+        assert h.count('id="%s"' % i) == 1, "bölüm kimliği tek değil: " + i
+    seviyeler = [int(x) for x in re.findall(r"<h([1-6])\b", h)]
+    assert seviyeler.count(1) == 1, "h1 tek olmalı"
+    assert seviyeler[0] == 1 and 4 not in seviyeler and 5 not in seviyeler and 6 not in seviyeler, "başlık sırası bozuk"
+    assert seviyeler[1] == 2, "h1'den sonra doğrudan h3"
+    onceki = 1
+    for s in seviyeler:
+        assert s <= onceki + 1, "başlık seviyesi atlıyor"
+        onceki = s
+
+
+def test_uydurma_yok():
+    h = oku("index.html")
+    for y in ["Bölüm 3 yayında", "18:24", "12:08", "2 gün önce", "Lyda Atölye"]:
+        assert y not in h, "uydurma içerik: " + y
 
 
 def main():
