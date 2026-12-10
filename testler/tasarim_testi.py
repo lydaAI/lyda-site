@@ -162,6 +162,15 @@ def test_ornek_etiketi():
     assert "örnek" in h[h.index('id="prompter"'):], "vitrin sohbetinde 'örnek' yok"
 
 
+def test_dugum_mutlak_js_altinda():
+    css = sade(oku("ana/ana.css"))
+    assert ".dugum{position:relative" in css, "varsayılan .dugum düzeni mutlak olmamalı"
+    assert ".js.dugum{position:absolute}" in css, "mutlak konum .js altında olmalı"
+    for m in re.finditer(r"(^|[^.\w-])\.dugum\{[^}]*position:absolute", css):
+        raise AssertionError("koşulsuz .dugum{position:absolute}")
+    assert ".kablo-taban.soluk{opacity:.25}" in css, "soluk kablo opaklığı yok"
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):

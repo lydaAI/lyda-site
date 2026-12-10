@@ -1,5 +1,7 @@
 /* Giriş tuvali: düğüm yerleşimi, kablo çizimi, sürükleme. Döngü: dongu.js */
 var LydaTuval = (function(){
+  var kok = document.documentElement;
+  if((' ' + kok.className + ' ').indexOf(' js ') < 0) kok.className += ' js';
   var tuval = document.getElementById('tuval');
   if(!tuval) return {ciz:function(){}, kablo:function(){return null;}};
   var svg = tuval.querySelector('svg.kablolar');
@@ -18,7 +20,7 @@ var LydaTuval = (function(){
     k.taban.setAttribute('class', 'kablo-taban');
     k.taban.setAttribute('stroke', k.renk);
     if(k.soluk){
-      k.taban.setAttribute('opacity', '.25');
+      k.taban.setAttribute('class', 'kablo-taban soluk');
       k.taban.setAttribute('stroke-dasharray', '2 8');
     }
     k.akis = document.createElementNS(NS, 'path');
