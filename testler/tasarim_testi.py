@@ -202,6 +202,48 @@ def test_ilerleme_transform():
     assert "scalex(0)" in css, ".ilerleme div scaleX(0) değil"
 
 
+def test_video_yedek():
+    h = oku("index.html")
+    m = re.search(r'id="video-izgara"[^>]*>(.*?)</noscript>', h, re.S)
+    assert m and "<noscript>" in m.group(1), "#video-izgara içinde noscript yok"
+    assert re.search(r'<a\b[^>]*href="https://(www\.)?youtube\.com/@lydaai"[^>]*target="_blank"[^>]*rel="noopener"', m.group(1)), "noscript kanal bağlantısı yok"
+    assert "/ana/videolar.js" in h and h.index("/ana/veriler.js") < h.index("/ana/videolar.js"), "videolar.js veriler.js'ten sonra yüklenmeli"
+    yol = h[h.index('class="yol'):h.index('class="araclar')]
+    duraklar = re.findall(r'<(?:a|div)\b[^>]*class="durak[^"]*"[^>]*>.*?</(?:a|div)>\s*(?=<(?:a|div)\b[^>]*class="durak|\s*</div>)', yol, re.S)
+    assert len(duraklar) == 7, "7 durak olmalı: %d" % len(duraklar)
+    beklenen = [("Kurulum", "▶ BÖLÜM 1"), ("Arayüz ve node mantığı", "YAKINDA"), ("Model seçimi ve kurulumu", "YAKINDA"),
+                ("LoRA kullanmak", "YAKINDA"), ("Sıfırdan workflow", "▶ BÖLÜM 2"),
+                ("Kaydetmek ve paylaşmak", "YAKINDA"), ("KSampler ayarları", "▶ BÖLÜM 2")]
+    videolar = {"1": "hUWbsawwKic", "2": "BmQpvZtgzoY"}
+    r = oku("rehber/index.html")
+    rehber = [re.sub(r"<[^>]+>.*?</[^>]+>|<[^>]+>", "", x).strip() for x in re.findall(r"<h2>(.*?)</h2>", r, re.S)]
+    assert len(rehber) == 7, "rehberde 7 h2 olmalı"
+    for d, (ad, rozet), rh in zip(duraklar, beklenen, rehber):
+        assert re.search(r"<h3>%s</h3>" % re.escape(ad), d), "durak adı: " + ad
+        assert ad == rh, "rehber başlığıyla uyuşmuyor: %s / %s" % (ad, rh)
+        assert re.search(r'class="rozet">%s<' % re.escape(rozet), d), "rozet: %s %s" % (ad, rozet)
+        if rozet == "YAKINDA":
+            assert "<a " not in d and "href" not in d, "yakında durak bağlantılı: " + ad
+        else:
+            n = rozet[-1]
+            assert d.lstrip().startswith("<a "), "hazır durak bağlantı değil: " + ad
+            assert 'href="https://www.youtube.com/watch?v=%s"' % videolar[n] in d, "durak videosu yanlış: " + ad
+            assert 'target="_blank"' in d and 'rel="noopener"' in d, "durak dış bağlantı nitelikleri: " + ad
+
+
+def test_videolar_js():
+    v = oku("ana/videolar.js")
+    for k in ["VIDEOLAR", "video-izgara", "maxresdefault.jpg", "textContent", "hidden", "sub_confirmation=1", "loading"]:
+        assert k in v, "videolar.js içinde yok: " + k
+    assert "innerHTML" not in v, "videolar.js innerHTML kullanıyor"
+
+
+def test_topluluk_erisilebilir_ad():
+    h = oku("index.html")
+    for ad in ["Instagram: Üretimler", "X: Duyurular", "YouTube: @LydaAI"]:
+        assert 'aria-label="%s"' % ad in h, "toplulukta erişilebilir ad yok: " + ad
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):
