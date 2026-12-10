@@ -417,46 +417,6 @@ footer{
   gap:.6rem 1rem;
 }
 
-/* ---------- Kategori süzgeci ---------- */
-.suzgec{
-  display:flex;
-  flex-wrap:wrap;
-  gap:.3rem 1.4rem;
-  margin-top:1rem;
-  padding-bottom:.85rem;
-  border-bottom:1px solid rgba(255,255,255,.1);
-}
-
-.suz{
-  position:relative;
-  background:none;
-  border:0;
-  padding:.15rem 0;
-  font:inherit;
-  font-size:.86rem;
-  color:var(--acikgri);
-  transition:color .18s ease;
-}
-
-.suz:hover{color:var(--beyaz)}
-.suz[aria-pressed="true"]{color:var(--kirmizi)}
-
-.suz[aria-pressed="true"]::after{
-  content:"";
-  position:absolute;
-  left:0;right:0;bottom:-.85rem;
-  height:1px;
-  background:var(--kirmizi);
-}
-
-.suz:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px;border-radius:2px}
-
-.kategori.gizli{display:none}
-
-/* Tek kategori süzüldüğünde başlık süzgeci tekrar etmesin */
-.rehber-alani.tekli .kategori-ad{display:none}
-.rehber-alani.tekli .kategori{margin-top:1.6rem}
-
 .alan-ust h2{
   font-family:"Fraunces",Georgia,serif;
   font-weight:600;
@@ -464,7 +424,6 @@ footer{
   line-height:1;
   letter-spacing:-.01em;
   font-variation-settings:"SOFT" 40,"WONK" 1;
-  view-transition-name:rehber-baslik;
 }
 
 .alan-sol{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem}
@@ -479,23 +438,9 @@ footer{
 }
 .alan-tum:hover,.alan-tum:focus-visible{color:var(--kirmizi)}
 
-/* ---------- Kategoriler ---------- */
-.kategori{margin-top:2.1rem}
-.kategori:first-of-type{margin-top:1.8rem}
-
-.kategori-ad{
-  color:var(--kirmizi);
-  font-size:.8rem;
-  font-weight:500;
-  padding-bottom:.55rem;
-  border-bottom:1px solid rgba(232,51,44,.3);
-  margin-bottom:1.1rem;
-}
-
-.kategori-ad span{color:var(--acikgri);font-weight:400;margin-left:.55rem}
-
 .dugumler{
   list-style:none;
+  margin-top:1.4rem;
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(228px,1fr));
   gap:1rem;
@@ -573,10 +518,6 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
 .dugum.hazir{border-color:rgba(232,51,44,.5)}
 .dugum.hazir .dugum-ust{background:rgba(232,51,44,.1)}
 .dugum.hazir .dugum-etiket{color:var(--kirmizi);border-color:rgba(232,51,44,.4)}
-
-/* Henüz yayında olmayanlar */
-.dugum.kilitli .dugum-ad{color:var(--acikgri);font-weight:400}
-.dugum.kilitli .dugum-no{color:rgba(232,51,44,.45)}
 
 @keyframes kabloIn{to{transform:scaleY(1)}}
 @keyframes satirIn{to{opacity:1;transform:translateY(0)}}
@@ -701,34 +642,18 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
 
 <div class="ayrac" aria-hidden="true"><span></span></div>
 
-<!-- =================================================
-     REHBER ALANI
-     Kilitli bölümler bilerek bağlantı değil (<div>): tıklanınca
-     boş bir sayfaya gitmesin. Bölüm yayına girince <div class="dugum
-     kilitli"> → <a class="dugum hazir" href="bölümün adresi">, etiketi
-     "hazır" yap.
-     ================================================= -->
+<!-- ARAÇLAR — yalnız hazır içerik. Rehber bölümü yayına girince buraya
+     <a class="dugum hazir"> kartı olarak eklenir; kilitli bölüm eklenmez. -->
 <section class="rehber-alani" aria-labelledby="alan-baslik">
 
   <div class="alan-ust">
     <div class="alan-sol">
-      <h2 id="alan-baslik">ComfyUI Rehberi</h2>
-      <span class="alan-not">Konu başlıklarına göre</span>
+      <h2 id="alan-baslik">Araçlar</h2>
+      <span class="alan-not">Takıldığında aç</span>
     </div>
-    <a class="alan-tum" href="/rehber/">Rehbere git →</a>
+    <a class="alan-tum" href="/rehber/">Rehber yol haritası →</a>
   </div>
 
-  <div class="suzgec" role="group" aria-label="Kategoriye göre süz">
-    <button class="suz" type="button" data-kategori="hepsi" aria-pressed="true">Hepsi</button>
-    <button class="suz" type="button" data-kategori="araclar" aria-pressed="false">Araçlar</button>
-    <button class="suz" type="button" data-kategori="baslangic" aria-pressed="false">Başlangıç</button>
-    <button class="suz" type="button" data-kategori="modeller" aria-pressed="false">Modeller</button>
-    <button class="suz" type="button" data-kategori="workflow" aria-pressed="false">Workflow</button>
-    <button class="suz" type="button" data-kategori="ayarlar" aria-pressed="false">Üretim ayarları</button>
-  </div>
-
-    <div class="kategori" data-kategori="araclar">
-      <h3 class="kategori-ad">Araçlar<span>Hazır olanlar — her zaman açık kalabilir</span></h3>
       <ul class="dugumler">
         <li>
           <a class="dugum hazir" href="/sozluk/">
@@ -771,101 +696,6 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
           </a>
         </li>
       </ul>
-    </div>
-
-    <div class="kategori" data-kategori="baslangic">
-      <h3 class="kategori-ad">Başlangıç<span>Kurmak ve arayüzü tanımak</span></h3>
-      <ul class="dugumler">
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-download" aria-hidden="true"></i>
-              <span class="dugum-ad">Kurulum</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">Kurmak, model klasörleri, ilk açılış.</span>
-          </div>
-        </li>
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-diagram-project" aria-hidden="true"></i>
-              <span class="dugum-ad">Arayüz ve node mantığı</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">Düğümler neden böyle bağlanıyor.</span>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="kategori" data-kategori="modeller">
-      <h3 class="kategori-ad">Modeller<span>Hangi model, nereye, nasıl</span></h3>
-      <ul class="dugumler">
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-cube" aria-hidden="true"></i>
-              <span class="dugum-ad">Model seçimi ve kurulumu</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">Checkpoint, VAE, text encoder nereye konur.</span>
-          </div>
-        </li>
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-layer-group" aria-hidden="true"></i>
-              <span class="dugum-ad">LoRA kullanmak</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">Eklemek, güç ayarı, birden fazlasını birlikte.</span>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="kategori" data-kategori="workflow">
-      <h3 class="kategori-ad">Workflow<span>Kendi akışını kurmak ve yönetmek</span></h3>
-      <ul class="dugumler">
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-pen-ruler" aria-hidden="true"></i>
-              <span class="dugum-ad">Sıfırdan workflow</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">Her düğümü kendin bağlayarak.</span>
-          </div>
-        </li>
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-floppy-disk" aria-hidden="true"></i>
-              <span class="dugum-ad">Kaydetmek ve paylaşmak</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">JSON, PNG'ye gömülü akış, eksik düğümler.</span>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="kategori" data-kategori="ayarlar">
-      <h3 class="kategori-ad">Üretim ayarları<span>Çıktıyı belirleyen değerler</span></h3>
-      <ul class="dugumler">
-        <li>
-          <div class="dugum kilitli">
-            <span class="dugum-ust">
-              <i class="dugum-no fa-solid fa-sliders" aria-hidden="true"></i>
-              <span class="dugum-ad">KSampler ayarları</span>
-              <span class="dugum-etiket">yakında</span>
-            </span>
-            <span class="dugum-govde">Steps, CFG, sampler, seed, denoise.</span>
-          </div>
-        </li>
-      </ul>
-    </div>
 
 </section>
 
@@ -883,30 +713,6 @@ a.dugum:focus-visible{outline:2px solid var(--kirmizi);outline-offset:3px}
 </div>
 
 <script>
-/* ---------- Kategori süzgeci ---------- */
-(function () {
-  var dugmeler = Array.prototype.slice.call(document.querySelectorAll(".suz"));
-  var kategoriler = Array.prototype.slice.call(document.querySelectorAll(".kategori"));
-  if (!dugmeler.length) return;
-
-  dugmeler.forEach(function (dugme) {
-    dugme.addEventListener("click", function () {
-      var secili = dugme.dataset.kategori;
-
-      dugmeler.forEach(function (d) {
-        d.setAttribute("aria-pressed", d === dugme ? "true" : "false");
-      });
-
-      kategoriler.forEach(function (k) {
-        k.classList.toggle("gizli", secili !== "hepsi" && k.dataset.kategori !== secili);
-      });
-
-      document.querySelector(".rehber-alani")
-        .classList.toggle("tekli", secili !== "hepsi");
-    });
-  });
-})();
-
 document.querySelectorAll("button.ac").forEach(function (dugme) {
   dugme.addEventListener("click", function () {
     var satir = dugme.closest("li");
