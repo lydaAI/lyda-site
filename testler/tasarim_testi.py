@@ -10,7 +10,8 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Yasak renk/yazı taraması burada listelenen yollar üstünde yapılır.
 # Sonraki görevler listeyi genişletir. Klasör ya da dosya yolu olabilir.
-YASAK_TARAMA = ["ortak", "ana", "index.html", "rehber/index.html", "sozluk/index.html",
+YASAK_TARAMA = ["ortak", "ana", "index.html", "kanal/index.html", "prompter/index.html",
+                "rehber/index.html", "sozluk/index.html",
                 "araclar/stil.css", "araclar/cozunurluk/index.html",
                 "araclar/model-adi/index.html", "araclar/hatalar/index.html"]
 YASAK = ["linear-gradient", "#000000", "#000;", "#FFF;", "#FFFFFF",
@@ -329,7 +330,7 @@ def test_omurga():
     assert ".js .numara::after" in m, "durum metni .js ve geniş ekranla sınırlı değil"
 
 
-IC_SAYFALAR = ["rehber", "sozluk", "araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar"]
+IC_SAYFALAR = ["kanal", "prompter", "rehber", "sozluk", "araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar"]
 STIL_KULLANAN = ["araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar", "rehber"]
 # Araç sayfalarındaki form/çıktı kimlikleri (Task 7 öncesi dosyalardan çıkarıldı)
 IC_KIMLIKLER = {
@@ -377,6 +378,51 @@ def test_altbilgi_ortak():
     t = oku("ortak/tuval.css")
     assert ".alt-satir" in t, ".alt-satir ortak CSS'te olmalı"
     assert ".alt-satir" not in oku("ana/ana.css"), ".alt-satir ana.css'te kalmış"
+
+
+SAYFALAR = ["index.html", "kanal/index.html", "prompter/index.html", "rehber/index.html",
+            "sozluk/index.html", "araclar/cozunurluk/index.html",
+            "araclar/model-adi/index.html", "araclar/hatalar/index.html"]
+
+
+def test_gezinti_her_sayfada_ayni():
+    parcalar = set()
+    for y in SAYFALAR:
+        h = oku(y)
+        bas = h.index('<header class="gez">'); son = h.index("</header>", bas)
+        parcalar.add(re.sub(r'\s*aria-current="page"', "", h[bas:son]))
+        assert '<a class="atla" href="#icerik">' in h and 'id="icerik"' in h, y
+        for b in ['href="/kanal/"', 'href="/rehber/"', 'href="/prompter/"', "yakında"]:
+            assert b in h[bas:son], y + ": " + b
+        assert "/#ogren" not in h and "/#videolar" not in h, y + ": eski çapa"
+    assert len(parcalar) == 1, "gezinti sayfalar arasında farklı"
+
+
+def test_gezinti_dar_ekran():
+    t = oku("ortak/tuval.css")
+    assert ".gez nav{display:none}" not in t.replace(" ", "")
+    assert "@media (max-width:640px)" in t and ".atla" in t
+    assert "min-height:44px" in t.replace(" ", "")
+
+
+def test_aria_current():
+    for y, bag in [("kanal/index.html", "/kanal/"), ("prompter/index.html", "/prompter/"), ("rehber/index.html", "/rehber/")]:
+        assert re.search(r'href="%s"[^>]*aria-current="page"|aria-current="page"[^>]*href="%s"' % (bag, bag), oku(y)), y
+
+
+def test_prompter_sayfasi_durust():
+    h = oku("prompter/index.html")
+    assert "Yakında" in h
+    for yasak in ["<input", "<textarea", "<form", "örnek", "ORNEKLER"]:
+        assert yasak not in h, "prompter: " + yasak
+
+
+def test_kanal_sayfasi():
+    h = oku("kanal/index.html")
+    for k in ['id="son-video"', 'id="video-izgara"', "@lydaai/videos", "discord.gg/lyda", "instagram.com/lyda.ai", "x.com/Lyda_AI", "/ortak/videolar.js"]:
+        assert k in h, "kanal: " + k
+    assert "/gorseller/" not in h, "kanal: avatar/yüz kalmış"
+    assert videolar()[0][0] in h, "kanal: statik yedek son videoyla tutarsız"
 
 
 def main():

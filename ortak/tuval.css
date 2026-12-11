@@ -23,17 +23,29 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
   transition:opacity .4s}
 .lamba.sonuk{opacity:0}
 
+/* ---------- içeriğe atla ---------- */
+/* ekran dışında bekler; klavyeyle odaklanınca sol üstte görünür */
+.atla{position:fixed;top:12px;left:12px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;
+  background:var(--bal);color:var(--uzerinde);font-weight:800;font-size:15px;border-radius:var(--kose-hap);
+  transform:translateY(calc(-100% - 24px));transition:transform .2s var(--egri)}
+.atla:focus,.atla:focus-visible{transform:none;outline-color:var(--metin)}
+
 /* ---------- gezinti ---------- */
 .gez{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;
   padding:6px 6px 6px 18px;background:rgba(18,18,23,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--cizgi);border-radius:999px;width:min(980px,calc(100% - 24px))}
-.logo{display:flex;align-items:center;gap:8px;font:800 19px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin-right:auto}
+  border:1px solid var(--cizgi);border-radius:var(--kose-hap);width:min(980px,calc(100% - 24px))}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;font:800 19px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin-right:auto}
 .logo i{width:11px;height:11px;border-radius:50%;background:var(--kirmizi);box-shadow:0 0 0 4px rgba(255,90,78,.18)}
 .gez nav{display:flex;gap:2px}
-.gez nav a{padding:8px 14px;border-radius:999px;font-size:15px;font-weight:700;color:var(--ikincil);transition:color .2s,background .2s}
+.gez nav a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--kose-hap);
+  font-size:15px;font-weight:700;color:var(--ikincil);white-space:nowrap;transition:color .2s,background .2s}
 .gez nav a:hover{color:var(--metin);background:var(--panel-2)}
-.abone{display:flex;align-items:center;gap:8px;background:var(--kirmizi);color:var(--uzerinde);font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px}
-.abone svg{width:16px;height:16px}
+.gez nav a[aria-current="page"]{color:var(--metin);background:var(--panel-2)}
+.yakinda-bag{color:var(--ikincil)}
+.yakinda-bag small{font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--ikincil);
+  padding:2px 7px;border:1px solid var(--cizgi-2);border-radius:var(--kose-hap)}
+.abone{display:flex;align-items:center;gap:8px;min-height:44px;background:var(--kirmizi);color:var(--uzerinde);font-weight:800;font-size:14px;padding:9px 18px;border-radius:var(--kose-hap);white-space:nowrap}
+.abone svg{width:16px;height:16px;flex:none}
 
 /* ---------- altbilgi ---------- */
 .altbilgi{position:relative;padding:80px 4vw 40px;overflow:hidden;border-top:1px solid var(--cizgi);margin-top:60px}
@@ -74,8 +86,15 @@ a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
 .js .belir.gorundu{opacity:1;transform:none}
 
 /* ---------- duyarlı ---------- */
-@media (max-width:1080px){
-  .gez nav{display:none}
+/* dar ekran: gezinti iki satır; üstte logo ve abone, altta üç bağlantı eşit.
+   Sabit kalırsa ekranın sekizde birini kaplıyor; sayfayla birlikte kayar. */
+@media (max-width:640px){
+  body{padding-top:56px}
+  .gez{position:absolute;top:12px;flex-wrap:wrap;row-gap:4px;padding:6px 6px 6px 16px;border-radius:var(--kose-buyuk)}
+  .gez nav{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-left:-10px}
+  .gez nav a{padding:6px 8px}
+  .gez nav a.yakinda-bag{flex-direction:column;gap:3px;line-height:1.1}
+  .yakinda-bag small{padding:1px 6px}
 }
 @media (hover:none){
   .lamba{display:none}

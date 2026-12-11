@@ -1,0 +1,139 @@
+/* Sayfa parçaları: sahne başlığı, kapılar, video kartları, kaynak kartları,
+   "Yakında" rozeti, düğmeler. /ortak/tuval.css'ten SONRA yüklenir; renkler
+   yalnız onun jetonlarından. */
+
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
+
+/* ---------- sayfa iskeleti ---------- */
+.sutun{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+main h1,main h2,main h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.025em;margin:0}
+.bolum{margin-top:clamp(72px,9vw,112px)}
+.bolum-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:24px}
+.bolum-bas h2{font-size:clamp(30px,3.6vw,44px);line-height:1}
+.dis-bag{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:15px;color:var(--metin);
+  text-decoration:underline;text-decoration-color:var(--kirmizi);text-decoration-thickness:2px;text-underline-offset:5px}
+.dis-bag:hover{text-decoration-color:var(--metin)}
+
+/* ---------- sahne: sayfa başı ---------- */
+.sahne{padding-top:clamp(132px,14vw,176px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px 48px;align-items:end}
+.sahne h1{font-size:clamp(60px,9.4vw,128px);line-height:.92;letter-spacing:-.045em}
+.sahne-bas{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.sahne-alt{margin:0;padding-bottom:10px;color:var(--ikincil);font-size:19px;line-height:1.55;max-width:38ch}
+
+/* ---------- "Yakında" rozeti ---------- */
+.yakinda{display:inline-flex;align-items:center;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ikincil);border:1px solid var(--cizgi-2);border-radius:var(--kose-hap);padding:5px 12px;white-space:nowrap}
+.sahne .yakinda{font-size:13px;padding:7px 14px;transform:translateY(6px)}
+
+/* ---------- düğmeler ---------- */
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px}
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:var(--kose-hap);
+  font-weight:800;font-size:16px;border:1px solid transparent;transition:transform .16s var(--egri),background .2s,border-color .2s}
+.dugme:active{transform:scale(.97)}
+.dugme.kirmizi{background:var(--kirmizi);color:var(--uzerinde)}
+.dugme.iki{border-color:var(--cizgi-2);color:var(--metin)}
+.dugme.iki:hover{background:var(--panel-2);border-color:var(--ikincil)}
+.dugme svg{width:18px;height:18px;flex:none}
+
+/* ---------- kapılar: tam tıklanır kartlar ---------- */
+.kapilar{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.kapi{position:relative;display:flex;flex-direction:column;min-height:360px;padding:28px;background:var(--panel);
+  border:1px solid var(--cizgi);border-radius:var(--kose-buyuk);overflow:hidden;transition:transform .25s var(--egri),border-color .25s}
+.kapi:hover{transform:translateY(-4px);border-color:var(--cizgi-2)}
+.kapi h2{font-size:clamp(36px,3.4vw,48px);line-height:1;margin:22px 0 10px}
+.kapi p{margin:0;color:var(--ikincil);font-size:16px;line-height:1.5;max-width:32ch}
+.kapi .git{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--metin)}
+.kapi .git b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kirmizi);color:var(--uzerinde)}
+.kapi-kanal:hover{border-color:var(--kirmizi)}
+.kapi-prompter{background:var(--zemin);border-style:dashed;border-color:var(--cizgi-2)}
+.kapi-rehber:hover{border-color:var(--bal)}
+
+/* kanal kapısındaki mini kapak */
+.mini-video{position:relative;aspect-ratio:16/9;border-radius:var(--kose-orta);overflow:hidden;background:var(--panel-2);border:1px solid var(--cizgi-2)}
+.mini-video img{display:block;width:100%;height:100%;object-fit:cover}
+.mini-video.bos,.mini-video.kirik{background:var(--panel-2)}
+.mini-video .etiket{position:absolute;left:12px;bottom:12px;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
+  color:var(--metin);background:color-mix(in srgb,var(--zemin) 84%,transparent);border-radius:var(--kose-hap);padding:6px 10px}
+
+/* ---------- video kartları ---------- */
+.kapak{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--panel-2)}
+.kapak img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--egri)}
+.kapak.kirik{background:var(--panel-2)}
+.sure{position:absolute;right:10px;bottom:10px;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
+  color:var(--metin);background:color-mix(in srgb,var(--zemin) 84%,transparent);border-radius:var(--kose-hap);padding:5px 9px}
+
+/* son bölüm: büyük kart */
+.son-kart{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:40px;
+  padding:14px;background:var(--panel);border:1px solid var(--cizgi);border-radius:var(--kose-buyuk);transition:border-color .25s}
+.son-kart:hover{border-color:var(--kirmizi)}
+.son-kart .kapak{grid-row:1 / 4;border-radius:var(--kose-orta)}
+.son-kart:hover .kapak img{transform:scale(1.03)}
+/* oynat işareti: boş içerikli süs, ekran okuyucuya bir şey söylemez */
+/* köşede durur: kapakların kendi başlık yazısını örtmesin */
+.son-kart .kapak::before{content:"";position:absolute;right:20px;bottom:20px;z-index:1;width:64px;height:64px;border-radius:50%;
+  background:var(--kirmizi);box-shadow:0 0 0 10px color-mix(in srgb,var(--kirmizi) 22%,transparent);transition:transform .3s var(--egri)}
+.son-kart .kapak::after{content:"";position:absolute;right:41px;bottom:41px;z-index:2;
+  border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--uzerinde)}
+.son-kart:hover .kapak::before{transform:scale(1.08)}
+.son-kart small{grid-column:2;grid-row:2;font:600 12px/1.4 "JetBrains Mono",monospace;font-variant-ligatures:none;letter-spacing:.06em;color:var(--bal)}
+.son-kart h3{grid-column:2;grid-row:3;margin:10px 0 18px;padding-right:18px;font-size:clamp(28px,2.9vw,42px);line-height:1.04;letter-spacing:-.03em}
+
+/* bütün videolar */
+.videolar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.vid{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--cizgi);border-radius:var(--kose-orta);overflow:hidden;
+  transition:transform .25s var(--egri),border-color .25s}
+.vid:hover{transform:translateY(-3px);border-color:var(--cizgi-2)}
+.vid:hover .kapak img{transform:scale(1.04)}
+.vid .bilgi{padding:16px 18px 20px}
+.vid .bilgi small{font:600 12px/1.4 "JetBrains Mono",monospace;font-variant-ligatures:none;letter-spacing:.06em;color:var(--bal)}
+.vid .bilgi h3{margin-top:6px;font-size:21px;line-height:1.18;letter-spacing:-.02em}
+.bos-not{margin:0;padding:28px;color:var(--ikincil);background:var(--panel);border:1px dashed var(--cizgi-2);border-radius:var(--kose-orta)}
+
+/* ---------- kaynak kartları ---------- */
+.kaynaklar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kaynak{position:relative;display:flex;flex-direction:column;min-height:200px;padding:26px 26px 22px;background:var(--panel);
+  border:1px solid var(--cizgi);border-radius:var(--kose-buyuk);overflow:hidden;transition:transform .25s var(--egri),border-color .25s}
+.kaynak:hover{transform:translateY(-4px);border-color:var(--cizgi-2)}
+.kaynak.ana{background:radial-gradient(circle at 85% 0%,color-mix(in srgb,var(--kirmizi) 26%,transparent),transparent 60%),var(--panel)}
+.kaynak.ana:hover{border-color:var(--kirmizi)}
+.kaynak h3{font-size:30px;line-height:1.05}
+.kaynak p{margin:8px 0 0;color:var(--ikincil);font-size:16px;line-height:1.5}
+.kaynak .adres{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font:600 13px/1.3 "JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--ikincil)}
+.kaynak .adres b{font:400 20px/1 Manrope,sans-serif;color:var(--metin);transition:transform .25s var(--egri)}
+.kaynak:hover .adres b{transform:translate(3px,-3px)}
+
+/* ---------- prompter bekleme paneli ---------- */
+.bekleme{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px 40px;padding:clamp(24px,4vw,40px);
+  background:var(--zemin);border:1px dashed var(--cizgi-2);border-radius:var(--kose-buyuk)}
+.bekleme p{margin:0;max-width:46ch;font-size:18px;line-height:1.55;color:var(--metin)}
+
+/* ---------- duyarlı ---------- */
+@media (max-width:960px){
+  .sahne{grid-template-columns:minmax(0,1fr)}
+  .sahne-alt{padding-bottom:0}
+  .kapilar{grid-template-columns:1fr 1fr}
+  .kapilar .kapi:first-child{grid-column:1 / -1}
+  .son-kart{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;padding:12px}
+  .son-kart .kapak{grid-row:auto}
+  .son-kart small,.son-kart h3{grid-column:1;grid-row:auto;padding:0 8px}
+  .son-kart small{margin-top:18px}
+  .son-kart h3{margin:8px 0 10px}
+  .kaynaklar{grid-template-columns:minmax(0,1fr)}
+  .kaynak{min-height:0}
+}
+@media (max-width:640px){
+  .sutun{width:calc(100% - 32px)}
+  .sahne{padding-top:116px}
+  .sahne h1{font-size:clamp(52px,16vw,72px)}
+  .sahne-alt{font-size:17px}
+  .kapilar{grid-template-columns:minmax(0,1fr)}
+  .kapi{min-height:0;padding:22px}
+  .videolar{grid-template-columns:minmax(0,1fr)}
+  .son-kart .kapak::before{right:12px;bottom:12px;width:48px;height:48px;box-shadow:0 0 0 6px color-mix(in srgb,var(--kirmizi) 22%,transparent)}
+  .son-kart .kapak::after{right:28px;bottom:28px;border-width:8px 0 8px 13px}
+  .bekleme .dugmeler,.bekleme .dugme{width:100%}
+  .bekleme p{font-size:17px}
+}
