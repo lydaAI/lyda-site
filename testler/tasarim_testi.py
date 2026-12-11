@@ -320,6 +320,7 @@ def test_kanal_sayfasi():
 
 def test_karsilama():
     h = oku("index.html")
+    assert h.count("<h1") == 1, "karşılama: tam bir h1 olmalı"
     assert not os.path.exists(os.path.join(KOK, "ana"))
     for k in ['id="kanal-kapi"', 'href="/kanal/"', 'href="/prompter/"', 'href="/rehber/"', "Yakında"]:
         assert k in h, "karşılama: " + k
@@ -365,6 +366,37 @@ def test_hareket_azaltma_gecis():
         if "@view-transition" in h:
             i = h.index("@view-transition")
             assert "prefers-reduced-motion:no-preference" in h[max(0, i - 120):i].replace(" ", ""), y
+
+
+def test_atla_lamba_sirasi():
+    for y in SAYFALAR:
+        h = oku(y)
+        assert h.index('class="atla"') < h.index('class="lamba"') < h.index('<header class="gez">'), y
+
+
+def test_ok_simgeleri_gizli():
+    # Süs oklar ekran okuyucuya okunmasın: çıplak → / ↗ metni olmamalı
+    for y in SAYFALAR:
+        h = oku(y)
+        govde = h[h.index("<body"):]
+        govde = re.sub(r"<script.*?</script>", "", govde, flags=re.S)
+        govde = re.sub(r'<(b|span)[^>]*aria-hidden="true"[^>]*>[^<]*</\1>', "", govde)
+        for ok in ["\u2192", "\u2197"]:
+            for m in re.finditer(ok, govde):
+                bag = govde[max(0, m.start() - 80):m.start()]
+                assert "<pre" in bag or "<code" in bag or "<li" in bag or "<strong" in bag or "<td" in bag, y + ": çıplak ok " + ok
+
+
+def test_altbilgi_dokunma_hedefi():
+    t = oku("ortak/tuval.css").replace(" ", "")
+    i = t.index(".alt-satirnava{")
+    assert "min-height:44px" in t[i:t.index("}", i)]
+
+
+def test_model_adi_cipleri_mono():
+    h = oku("araclar/model-adi/index.html").replace(" ", "")
+    i = h.index("#ornekler.secenek{")
+    assert "JetBrainsMono" in h[i:h.index("}", i)]
 
 
 def main():

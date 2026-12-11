@@ -53,6 +53,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 .dev i{width:.16em;height:.16em;border-radius:50%;background:var(--kirmizi);display:inline-block;margin-bottom:.05em}
 .alt-satir{display:flex;justify-content:space-between;color:var(--soluk);font-size:14px;margin-top:30px;flex-wrap:wrap;gap:12px}
 .alt-satir nav{display:flex;gap:18px;flex-wrap:wrap}
+.alt-satir nav a{display:inline-flex;align-items:center;min-height:44px}
 .alt-satir nav a:hover{color:var(--metin)}
 
 /* ---------- kaydırınca belirme ---------- */

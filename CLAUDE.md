@@ -14,7 +14,7 @@ YouTube kanalı. Bu depo kanalın web yüzü: bağlantı paneli + ComfyUI rehber
 alanını kapsıyor, site de buna yer bırakacak şekilde kurulmalı.
 
 Dil: **tamamı Türkçe**. Kod içindeki değişken/sınıf adları da Türkçe
-(`.durak`, `--kirmizi`, `omurgaKur()`). Yeni kod yazarken bu düzeni koru,
+(`.kapi`, `--kirmizi`, `.secenek`). Yeni kod yazarken bu düzeni koru,
 İngilizce sınıf adı karıştırma.
 
 ## Yayın
@@ -37,25 +37,26 @@ Ara aşama, staging, build adımı yok. Yayın 30–60 saniye içinde geçer.
 ## Dosya ve URL haritası
 
 ```
-index.html                   → lyda.info            ana sayfa (Canlı Tuval)
-rehber/index.html            → /rehber/             rehber yol haritası (7 durak)
+index.html                   → lyda.info            karşılama: sahne + üç kapı (Kanal, Prompter, Rehber)
+kanal/index.html             → /kanal/              son video, bütün videolar, topluluk
+prompter/index.html          → /prompter/           "yakında" sayfası (araç yok)
+rehber/index.html            → /rehber/             rehber çerçevesi: REHBER listesi + Kaynaklar
 sozluk/index.html            → /sozluk/             45 terimlik ComfyUI sözlüğü
 araclar/cozunurluk/          → /araclar/cozunurluk/ çözünürlük seçici
 araclar/model-adi/           → /araclar/model-adi/  model dosya adı çözücü
 araclar/hatalar/             → /araclar/hatalar/    hata sözlüğü
-araclar/stil.css             →                      araç + rehber sayfalarının paylaşılan stili
-ortak/tuval.css              →                      bütün sayfaların ortağı: jetonlar, nokta ızgarası,
-                                                    lamba (fener), gezinti, altbilgi, .yol/.durak/.rozet, .belir
+araclar/stil.css             →                      sözlük benzeri iç sayfaların (araçlar, `main.sayfa`) paylaşılan stili
+ortak/tuval.css              →                      bütün sayfaların ortağı: jetonlar, nokta ızgarası, lamba (fener),
+                                                    gezinti, "İçeriğe atla", altbilgi, .belir
+ortak/sayfa.css              →                      sayfa bileşenleri: kapı, kaynak kartı, .secenek çipi, rozet,
+                                                    kanal/rehber/prompter düzeni, @view-transition
 ortak/fener.js               →                      imleç ışığı (--mx/--my) + kaydırınca belirme + .js işareti
-ana/ana.css                  →                      yalnız ana sayfaya özel stiller
-ana/veriler.js               →                      VIDEOLAR ve ORNEKLER dizileri (gerçek veri burada)
-ana/tuval.js                 →                      giriş düğümlerinin yerleşimi, bezier kablolar, sürükleme
-ana/videolar.js              →                      video ızgarasını VIDEOLAR'dan kurar
-ana/dongu.js                 →                      ComfyUI kuyruğu taklidi çalışma döngüsü
-ana/omurga.js                →                      kaydırmaya bağlı omurga kablosu, bekliyor → ✓ çalıştı
+ortak/veriler.js             →                      VIDEOLAR ve REHBER dizileri (gerçek veri burada)
+ortak/videolar.js            →                      #kanal-kapi, #son-video, #video-izgara kaplarını VIDEOLAR'dan doldurur
+ortak/rehber.js              →                      #rehber-liste kabını REHBER'den doldurur
 testler/tasarim_testi.py     →                      statik tasarım denetimleri (jeton, yasaklı renk, ES5, yedekler)
-docs/superpowers/            →                      yeniden tasarımın spec'i ve planı
-gorseller/01.jpg … 09.jpg    →                      Prompter demosundaki örnek görseller (artık arka plan değil)
+docs/superpowers/            →                      tasarım spec'leri ve planlar (önceki tuval tasarımı, üç kapı)
+gorseller/01.jpg … 09.jpg    →                      eski Prompter demosunun görselleri; hiçbir sayfa kullanmıyor
 paylasim.png                 →                      1200×624 sosyal kart
 favicon*.{ico,png}           →                      site ikonları
 CNAME                        →                      özel alan adı (dokunma)
@@ -66,7 +67,9 @@ dogrula.py                   →                      commit öncesi doğrulama 
 
 Tasarım kaynağı artık claude.ai'deki "Lyda AI" tasarım sistemi değil,
 **onaylı yeniden tasarım spec'i**: `docs/superpowers/specs/2026-12-10-site-yeniden-tasarim-design.md`
-(Emir, 2026-12-10). Değer değişecekse önce oradan teyit et. Eski sistemin
+(Emir, 2026-12-10); site yapısı sonradan üç kapılı yapıya geçti
+(`2026-12-11-uc-kapi-design.md`, Emir onaylı) ama jetonlar bu spec'ten aynen
+geçer. Değer değişecekse önce oradan teyit et. Eski sistemin
 "Gece/Gündüz" ayrımı bu site için bitti; site tek temada, koyu **tuval** zeminde.
 
 **Renkler** (`:root` tek yerde: `ortak/tuval.css`; diğer dosyalar `var()` ile alır,
@@ -106,67 +109,63 @@ halka (3px + 3px ofset) kesilir.
 - JetBrains Mono — kod, dosya adı, etiket, hata mesajı; `font-variant-ligatures:none`
 
 **Simgeler**: simge yazı tipi yok. Simgeler metin/mono işaretlerdir (`Aa`, `!?`,
-`.st`, `8×`, bölüm numaraları) ve `aria-hidden` ile işaretlenir. Font Awesome'ı
+`.st`, `8×`, `→`, `↗`) ve `aria-hidden` ile işaretlenir. Font Awesome'ı
 geri ekleme.
 
 **Ses tonu**: samimi ama abartısız, ikinci tekil şahıs ("öğren", "kur").
 Pazarlama dili, ünlem yağmuru, emoji yok. **Uydurma içerik yok**: sahte video,
-süre ya da sayı canlıya çıkmaz; örnekler "örnek" etiketli.
+süre ya da sayı canlıya çıkmaz.
 
 ## Tasarım dili
 
-Konsept **Canlı Tuval**: site bir ComfyUI tuvali gibi davranır. Her sayfanın
-zemininde sabit 24px nokta ızgarası var. Ana sayfanın girişi bir **düğüm
-tuvali**: Son Video, Lyda Prompter, Görsel ve Topluluk düğümleri bezier
-kablolarla bağlı. Düğümler başlığından sürüklenir (yalnız ince imleçli cihazlarda
-ve ≥ 1080px'te), kablolar onlarla esner. Tuvalde bir ComfyUI kuyruğu taklidi
-döner: video düğümü çalışır → kırmızı kablo → Prompter Türkçe fikri İngilizce
-prompt'a yazar → bal kablo → Görsel bulanıktan nete gelir → ~3,2 sn bekler → sıradaki
-örnek.
+Konsept: koyu **tuval** zemin, tek tema. Her sayfanın zemininde sabit 24px nokta
+ızgarası var; imleç çevresindeki noktaları bal rengine yakan **fener** bütün
+sayfalarda kalır. Gerisi içeriktir: süs yok denecek kadar az.
 
-**Kablo renk anlamı**: kırmızı = veri/bilgi akışı; bal = görsel çıktı. Soluk
-kesikli kablo topluluk bağlantısı. **Bir sayfada tek kablo sistemi**: ana sayfada
-giriş tuvali ve omurga, rehberde tek yatay yol. Yeni bölümde bu metaforu sürdür,
-paralel ikinci bir görsel sistem kurma.
+Site **üç kapılı bir karşılama** (`/`) ve üç ayrı parçadan oluşur: **Kanal**
+(videolar, topluluk), **Prompter** (yakında) ve **Rehber** (ComfyUI öğrenme
+çerçevesi). Ana sayfa ComfyUI'a sıkıştırılmaz; ağırlık orada olsa da kanal
+daha geniş. Spec: `docs/superpowers/specs/2026-12-11-uc-kapi-design.md`.
+
+Karşılama akışı: gezinti (yüzen hap: logo · Kanal / Rehber / Prompter [yakında] ·
+"Abone ol") → sahne (karşılama cümlesi) → üç kapı (Kanal geniş ve son videonun
+kapağıyla; Prompter kesik kenarlı, "Yakında" rozetli, **yazı alanı/demo yok**;
+Rehber küçük statik node çizimiyle) → altbilgi. Kartın tamamı tek bağlantıdır;
+< 900px'te alt alta dizilir. Gezinti dar ekranda gizlenmez (hamburger yok).
+
+**Kablo renk anlamı**: kırmızı = veri/bilgi akışı; bal = görsel çıktı. Kablo
+yalnız **Rehber kapısının süs çiziminde** (`aria-hidden`) ve onun `.kablo` /
+`.kablo-kesik` sınıflarında yaşar; başka yerde ikinci bir görsel sistem kurma.
 
 **Fener**: imleç renkli leke bırakmaz; yalnız imlecin çevresindeki ızgara
 noktalarını bal rengine yakar (`.lamba`, `--mx/--my`). Dokunmatikte yok, imleç
 pencereden çıkınca söner.
 
-**Omurga**: ana sayfada bölümlerin solundan geçen dikey kablo, kaydırdıkça
-dolar. Her bölümün `.numara` etiketi sinyal ulaşınca `bekliyor` → `✓ çalıştı`
-olur. < 1080px'te gizli. Hareket azaltmada tam dolu ve hepsi "çalıştı".
-
-Ana sayfa akışı: gezinti (yüzen hap) → giriş tuvali → 01 Öğren (7 durak + 4 araç
-kartı) → 02 Videolar (gerçek videolar) → 03 Üret (Prompter vitrini, "yakında") →
-04 Topluluk → altbilgi. "Öğren" yolu 7 durağın hepsini gerçek durumuyla gösterir
-(yayında = kırmızı "hazır", diğerleri "yakında"): 3 hazır durak (Kurulum,
-Sıfırdan workflow, KSampler ayarları) ve 4 "yakında". Üret vitrininde "Yakında"
-rozeti var, hero cümlesi "yakında Lyda Prompter ile üret" der. Rehberdeki yol aynı `.yol` /
-`.durak` / `.rozet` parçalarını kullanır (`ortak/tuval.css`).
+**Erişilebilirlik**: her sayfada gövdenin ilk öğesi "İçeriğe atla" (`.atla`),
+ardından `.lamba`, ardından gezinti; `#icerik` ana alanda. Süs oklar
+(`→`, `↗`) `aria-hidden`. Altbilgi bağlantıları 44px yüksekliğinde.
 
 Bilinen CSS/JS incelikleri, bozmadan önce nedenini bil:
-- **`.js` sınıfı kapısı**: `fener.js` ve `tuval.js` ikisi de `<html>`'e `.js` koyar
-  (boşluksuz, zaten varsa dokunmaz); gizleyen/belirten
-  kurallar (`.js .belir`, canlı tuval düzeni) yalnız `.js` varken geçerli. JS
-  kapalıysa sayfa okunur ve bağlantılar çalışır (`<noscript>`, statik yedek).
+- **`.js` sınıfı kapısı**: `fener.js` `<html>`'e `.js` koyar (boşluksuz, zaten
+  varsa dokunmaz); gizleyen/belirten kurallar (`.js .belir`) yalnız `.js` varken
+  geçerli. JS kapalıysa sayfa okunur ve bağlantılar çalışır (statik yedek: Kanal
+  kartı, son video ve REHBER listesi HTML'de de yazılı).
 - `.belir` öğeleri `translateY` altındayken `getBoundingClientRect()` yanlış
   konum verir; düzen hesabı `offsetTop` zinciriyle yapılır.
 - Arka plan sekmesinde animasyon/`requestAnimationFrame` donar; tarayıcıyla
-  kontrol ederken sekme önde olmalı. Döngü sekme gizliyken durur, dönünce temiz
-  turdan başlar.
+  kontrol ederken sekme önde olmalı.
 - `html{scroll-behavior:smooth}` var; kaydırma ölçen kontrollerde
   `scrollTo({top, behavior:'instant'})` kullan, yoksa yarı yolda ölçersin.
-- Yalnız `transform`, `opacity`, `filter` canlandır (omurga dolgusu `transform`
-  ile). `width/height/top/left` canlandırma.
-- `.yol` (`ortak/tuval.css`) `scroll-snap-type:x mandatory` kullanır. Yan dolgusu
-  8px: `overflow-x:auto` kenardaki odak halkasını (3px + 3px ofset) kırpmasın
-  diye. Snap dolguyu yerse `scroll-padding-inline` ver.
-  Yol çizgisi her `.durak`'ın kendi `::after` parçasıdır (tek bir `.yol::before`
-  kaydırılan genişliğe yetmiyordu).
-- `@view-transition { navigation: auto }` sayfalar arası geçiş için: ana sayfada
-  (`index.html` satır içi) ve `araclar/stil.css` kullanan sayfalarda (rehber, üç
-  araç). Sözlükte yok. Yalnız Chrome/Edge'de çalışır, diğerlerinde sessizce düşer.
+- Yalnız `transform`, `opacity`, `filter` canlandır. `width/height/top/left`
+  canlandırma.
+- Kapak yüklenemezse `videolar.js` görseli gizler, altındaki düz panel kalır.
+- Gezinti, altbilgi ve "İçeriğe atla" 8 sayfada **bayt bayt aynı** olmalı
+  (test zorlar); değişiklik 8 dosyada birden yapılır. Tek fark `aria-current`.
+- `@view-transition { navigation: auto }` sayfalar arası geçiş için; yalnız
+  `prefers-reduced-motion:no-preference` altında açık (`ortak/sayfa.css`,
+  `araclar/stil.css`). Yalnız Chrome/Edge'de çalışır, diğerlerinde sessizce düşer.
+- Çip tek bileşen: `.secenek` (`ortak/sayfa.css`). Dosya adı çipleri (model adı
+  örnekleri) mono yazı tipiyle, sayfanın satır içi ek stilinde.
 - Türkçe arama her yerde `toLocaleLowerCase("tr")` + `.replace(/ı/g,"i")` ile
   (`sadelestir()`). Yalnız "tr" küçültme "İ"yi çözer ama "CLIP"i "clıp" yapıp
   İngilizce terimleri bulunmaz kılıyordu; iki tarafı da katlamak ikisini çözer.
@@ -182,10 +181,13 @@ Build adımı, bağımlılık, framework **yok** — düz HTML/CSS/JS. Öyle kal
 bir araç zinciri eklemek bu projenin boyutuna göre net bir kayıp.
 
 - Her sayfa `ortak/tuval.css` + `ortak/fener.js`'i bağlar; jetonlar, gezinti,
-  altbilgi, `.yol/.durak/.rozet` orada. Kopyalama, orada ara.
-- `index.html`: ortak dosyalar + `ana/` altındaki dosyalar (`ana.css`, JS'ler).
-- `rehber/` ve `araclar/*/`: `/araclar/stil.css` + sayfaya özel satır içi ek.
-  Ortak jetonları (`.sayfa`, `.geri`, `h1`, `.panel`, `.tablo`, `.secenek`) orada ara. `sozluk/index.html` stili satır içi, ama jetonlar `var()`.
+  altbilgi orada. Kopyalama, orada ara.
+- `index.html`, `kanal/`, `prompter/`, `rehber/`: ortak dosyalar + `ortak/sayfa.css`
+  (+ gereken `ortak/*.js`). Veri `ortak/veriler.js`'te, her sayfa yalnız kendi
+  kabını taşır; kabı olmayan işlev sessizce çıkar.
+- `araclar/*/`: `/araclar/stil.css` + sayfaya özel satır içi ek. Ortak jetonları
+  (`.sayfa`, `.geri`, `h1`, `.panel`, `.tablo`) orada ara. `sozluk/index.html`
+  stili satır içi, ama jetonlar `var()`.
 - JS yok denecek kadar az ve ES5 (`var`, fonksiyon bildirimi; ok fonksiyonu,
   `async/await`, `let/const` yok). Mevcut dosyalarda bu üslubu sürdür.
 - Dış bağlantılar her zaman `target="_blank" rel="noopener"`.
@@ -258,36 +260,33 @@ attığına göre "Verified" farklı sağlanıyor:
 
 ## Yeni bölüm yayınlanınca
 
-1. Videoyu `ana/veriler.js` içindeki `VIDEOLAR` dizisinin **başına** ekle
-   (`kimlik`, `bolum`, `baslik`, `kisa`, `sure`, `tarih`). Hero rozeti, "Son
-   videoyu izle" bağlantısı, "N bölüm yayında" sayacı, `#d-video` düğümü ve
-   video ızgarası JS ile bu diziden gelir. Dizi boşalırsa CTA "Kanala git",
-   rozet ve sayaç gizlenir.
-2. `index.html` içindeki statik yedekleri (JS'siz görünüm) güncelle: hero rozeti
-   (`#h-etiket-yazi`), CTA `href` (`#h-cta`), "N bölüm yayında" (`#h-sayi`) ve
-   `#d-video`.
-3. Videonun kapsadığı bölümler için ana sayfa `.yol` durağını (bağlantı + "▶
-   BÖLÜM N" rozeti, `hazir` sınıfı) ve rehberdeki durak ile `h2` rozetini
-   güncelle.
-4. `PYTHONIOENCODING=utf-8 python testler/tasarim_testi.py` ve
-   `python dogrula.py` çalıştır. Testler video kimliklerini `veriler.js`'ten
-   okur; durak rozet durumları testte (`beklenen` listesi) elle güncellenir.
+1. Videoyu `ortak/veriler.js` içindeki `VIDEOLAR` dizisinin **başına** ekle
+   (`kimlik`, `bolum`, `baslik`, `kisa`, `sure`, `tarih`). Karşılamadaki Kanal
+   kartı, Kanal sayfasındaki son video ve video ızgarası JS ile bu diziden gelir.
+   Dizi boşalırsa kapak yerine düz panel görünür.
+2. Gerekiyorsa `REHBER`'e kayıt ekle (`baslik`, `kisa`, `bag`, `durum`:
+   `hazir` | `yakinda`). `bag` şimdilik YouTube video adresi.
+3. Statik yedekleri (JS'siz görünüm) güncelle: `index.html` `#kanal-kapi`,
+   `kanal/index.html` `#son-video` ve `#video-izgara`, gerekiyorsa
+   `rehber/index.html` `#rehber-liste`. Testler yedeklerin `veriler.js` ile
+   tutarlı olduğunu denetler.
+4. İki doğrulama komutunu çalıştır (yukarıda).
 
 ## Bilinen eksikler ve yer tutucular
 
-Bunlar **canlıda** ve gerçek değerle doldurulmayı bekliyor:
-
-- `index.html` oynatma listesi bağlantısı: `playlist?list=OYNATMA_LISTESI_ID`
-  — gerçek liste kimliği hâlâ yok (`dogrula.py` bunu uyarı olarak gösterir).
+- **Lyda Prompter askıda**: çalışan araç, demo ve örnek yok; `/prompter/` yalnız
+  "yakında" der. Araç gelince sayfa, kapı kartı ve gezinti "yakında" etiketi
+  birlikte güncellenir.
+- **Metinler yer tutucu, Emir'in onayında**: karşılama cümlesi, üç kapının
+  açıklamaları, Kanal/Rehber/Prompter sayfa cümleleri. Yayından önce onayından
+  geçer; Emir düzeltince buradan kaldır.
+- **7 durak kaldırıldı (2026-12-11)**: eski yol haritası, omurga ve canlı tuval
+  git geçmişinde durur; rehber içeriği yeniden
+  kurulacak, çerçeve esnek. Rehberde şimdilik yalnız yayındaki iki video var.
 - `discord.gg/lyda` — davet bağlantısı **teyit edildi** (Emir, 2026-12-10).
-- Rehberin 7 bölümünden 2'sinin videosu yayında: Kurulum → Bölüm 1,
-  Sıfırdan workflow ve KSampler ayarları → Bölüm 2. Diğer 5'i "yakında"; içerik
-  yok. Bölümler yayınlandıkça `ana/veriler.js` ve rehber durumu güncellenir.
-- Lyda Prompter henüz **çalışan bir araç değil**: ana sayfada vitrin ve demo
-  (örnek metinler "örnek" etiketli); vitrinde görünür "Yakında" rozeti, hero
-  cümlesinde "yakında" var. Çalışınca ikisini de kaldır.
+- Kanal sayfasındaki "Tüm videolar" bağlantısı gerçek oynatma listesi kimliği
+  gelene kadar `youtube.com/@lydaai/videos` adresine gider.
 - "Modeller" konu başlığı benim koyduğum geçici bir ad; değişebilir.
-- Rehber bölüm simgeleri geçici.
 - `og:url` `https://lyda.info` (sonda eğik çizgi yok), canlı bağlantı
   `lyda.info/` olarak görünüyor — kozmetik tutarsızlık, dokunulmadı.
 - Maskot (kedi) sitede kullanılmıyor; yalnız `paylasim.png` içinde var.
@@ -299,13 +298,13 @@ Emir'in onayladığı ama **girdi beklediği** işler:
 - **Sampler/scheduler karşılaştırma aracı** — sabit seed'de örnek görsel
   ızgarasını onun üretmesi lazım.
 - **Workflow galerisi** — onun `.json` workflow dosyaları lazım.
-- **Lyda Prompter'ın kendisi** — şu an vitrin/demo; çalışan araç değil.
+- **Lyda Prompter'ın kendisi** — şu an yalnız "yakında" sayfası; çalışan araç değil.
 - Sözlük / hata sözlüğü / model adı metinlerinin doğruluk kontrolü.
 
 Emir'in **onayını bekleyen içerik** (bloklamaz, yayından önce):
 
-- Prompter örnek prompt'ları (`ORNEKLER`: üç Türkçe fikir + İngilizce prompt) ve
-  vitrin sohbet metni.
-- Rehber durağı ↔ video eşleşmesi.
+- Karşılama cümlesi, kapı metinleri ve Kanal/Prompter/Rehber sayfa cümleleri
+  (yer tutucu).
+- Rehber içeriğinin yapısı (7 durak kaldırıldı, 2026-12-11; yeniden kurulacak).
 - Topluluk kartlarındaki açıklama metinleri.
 
