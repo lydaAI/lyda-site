@@ -31,9 +31,9 @@ def oku(yol):
 
 
 def videolar():
-    """ana/veriler.js içindeki VIDEOLAR: [(kimlik, bolum, kisa)], en yeni başta."""
-    v = oku("ana/veriler.js")
-    v = v[:v.index("ORNEKLER")]
+    """ortak/veriler.js içindeki VIDEOLAR: [(kimlik, bolum, kisa)], en yeni başta."""
+    v = oku("ortak/veriler.js")
+    v = v[:v.index("REHBER")]
     sonuc = re.findall(r"kimlik:'([^']+)',\s*bolum:(\d+).*?kisa:'([^']*)'", v)
     assert sonuc, "veriler.js içinde video bulunamadı"
     return [(k, int(b), ks.replace("\\'", "'")) for k, b, ks in sonuc]
@@ -195,7 +195,7 @@ def test_tuval_isaretleme():
 
 
 def test_prompter_js_siz_dolu():
-    v = oku("ana/veriler.js")
+    v = oku("ortak/veriler.js")
     o = v[v.index("ORNEKLER"):]
     fikir = re.search(r"fikir:'((?:[^'\\]|\\.)*)'", o).group(1).replace("\\'", "'")
     prompt = re.search(r"prompt:'((?:[^'\\]|\\.)*)'", o).group(1).replace("\\'", "'")
@@ -257,7 +257,7 @@ def test_video_yedek():
     m = re.search(r'id="video-izgara"[^>]*>(.*?)</noscript>', h, re.S)
     assert m and "<noscript>" in m.group(1), "#video-izgara içinde noscript yok"
     assert re.search(r'<a\b[^>]*href="https://(www\.)?youtube\.com/@lydaai"[^>]*target="_blank"[^>]*rel="noopener"', m.group(1)), "noscript kanal bağlantısı yok"
-    assert "/ana/videolar.js" in h and h.index("/ana/veriler.js") < h.index("/ana/videolar.js"), "videolar.js veriler.js'ten sonra yüklenmeli"
+    assert "/ortak/videolar.js" in h and h.index("/ortak/veriler.js") < h.index("/ortak/videolar.js"), "videolar.js veriler.js'ten sonra yüklenmeli"
     yol = h[h.index('class="yol'):h.index('class="araclar')]
     duraklar = re.findall(r'<(?:a|div)\b[^>]*class="durak[^"]*"[^>]*>.*?</(?:a|div)>\s*(?=<(?:a|div)\b[^>]*class="durak|\s*</div>)', yol, re.S)
     assert len(duraklar) == 7, "7 durak olmalı: %d" % len(duraklar)
@@ -281,11 +281,29 @@ def test_video_yedek():
             assert 'target="_blank"' in d and 'rel="noopener"' in d, "durak dış bağlantı nitelikleri: " + ad
 
 
+def test_ortak_veri():
+    v = oku("ortak/veriler.js")
+    assert "var VIDEOLAR" in v and "var REHBER" in v
+    assert not os.path.exists(os.path.join(KOK, "ana/veriler.js"))
+    assert v.count("durum:'hazir'") + v.count("durum:'yakinda'") == v.count("baslik:") - len(videolar())
+
+
 def test_videolar_js():
-    v = oku("ana/videolar.js")
-    for k in ["VIDEOLAR", "video-izgara", "maxresdefault.jpg", "textContent", "hidden", "sub_confirmation=1", "loading"]:
-        assert k in v, "videolar.js içinde yok: " + k
-    assert "innerHTML" not in v, "videolar.js innerHTML kullanıyor"
+    j = oku("ortak/videolar.js")
+    for k in ["kanal-kapi", "son-video", "video-izgara", "textContent", "onerror"]:
+        assert k in j, "videolar.js: " + k
+    assert "innerHTML" not in j
+    assert not os.path.exists(os.path.join(KOK, "ana/videolar.js"))
+
+
+def test_videolar_bos_dizi():
+    j = oku("ortak/videolar.js")
+    assert "İlk bölüm hazırlanıyor." in j and ".length" in j and "hidden" in j
+
+
+def test_kapak_hata_yedegi():
+    j = oku("ortak/videolar.js")
+    assert "onerror" in j and "kirik" in j
 
 
 def test_topluluk_erisilebilir_ad():
