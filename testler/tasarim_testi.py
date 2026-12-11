@@ -40,6 +40,15 @@ def videolar():
     return [(k, int(b), ks.replace("\\'", "'")) for k, b, ks in sonuc]
 
 
+def rehber_kayitlari():
+    """ortak/veriler.js içindeki REHBER kayıtları."""
+    v = oku("ortak/veriler.js")
+    v = v[v.index("var REHBER"):]
+    kalip = r"baslik:'((?:[^'\\]|\\.)*)',\s*kisa:'((?:[^'\\]|\\.)*)',\s*bag:'([^']*)',\s*durum:'(\w+)'"
+    return [{"baslik": b.replace("\\'", "'"), "kisa": k.replace("\\'", "'"), "bag": g, "durum": d}
+            for b, k, g, d in re.findall(kalip, v)]
+
+
 def sade(metin):
     return re.sub(r"\s+", "", metin).lower()
 
@@ -199,7 +208,7 @@ def test_kapak_hata_yedegi():
 
 
 IC_SAYFALAR = ["kanal", "prompter", "rehber", "sozluk", "araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar"]
-STIL_KULLANAN = ["araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar", "rehber"]
+STIL_KULLANAN = ["araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar"]
 # Araç sayfalarındaki form/çıktı kimlikleri (Task 7 öncesi dosyalardan çıkarıldı)
 IC_KIMLIKLER = {
     "sozluk": ["arama", "bos", "durum", "temizle"],
@@ -215,7 +224,7 @@ def test_ic_sayfalar():
         h = oku(yol + "/index.html")
         assert h.startswith("<!DOCTYPE html>"), yol + ": DOCTYPE ilk bayt değil"
         assert "/ortak/tuval.css" in h and "/ortak/fener.js" in h, yol + ": ortak dosyalar bağlı değil"
-        if yol in STIL_KULLANAN and yol != "rehber":
+        if yol in STIL_KULLANAN:
             assert h.index("/ortak/tuval.css") < h.index("/araclar/stil.css"), yol + ": tuval.css stil.css'ten önce olmalı"
         assert '<div class="lamba" id="lamba"></div>' in h, yol + ": lamba yok"
         assert '<header class="gez">' in h and '<footer class="altbilgi">' in h, yol + ": gezinti/altbilgi yok"
@@ -234,13 +243,30 @@ def test_ic_sayfalar():
     assert ":root" not in s, "araclar/stil.css içinde :root kalmış"
 
 
-def test_rehber_yol():
+def test_rehber_cerceve():
     r = oku("rehber/index.html")
-    assert r.count('class="durak') == 7, "rehberde 7 durak olmalı"
+    assert 'class="durak' not in r and "DURAK" not in r
+    assert 'id="rehber-liste"' in r
+    for b in ["/sozluk/", "/araclar/cozunurluk/", "/araclar/model-adi/", "/araclar/hatalar/"]:
+        assert 'href="%s"' % b in r, "rehber: kaynak yok " + b
     for k, b, _ in videolar():
-        assert k in r, "rehberde video yok: bölüm %d" % b
-    assert "rozet" in r and "▶ BÖLÜM 1" in r and "YAKINDA" in r, "rehber rozetleri yok"
+        assert k in r, "rehber: statik yedekte video yok %d" % b
+    t = oku("ortak/tuval.css")
+    assert ".durak" not in t and ".yol{" not in t.replace(" ", "")
+    assert "/araclar/stil.css" not in r and "/ortak/sayfa.css" in r
+    assert h_sira(r, ["/ortak/fener.js", "/ortak/veriler.js", "/ortak/rehber.js"]), "rehber: betik sırası"
+    assert '<script src="/ortak/fener.js" defer></script>' in r
 
+
+def h_sira(h, parcalar):
+    yer = [h.index(p) for p in parcalar]
+    return yer == sorted(yer)
+
+
+def test_rehber_js():
+    j = oku("ortak/rehber.js")
+    assert "REHBER" in j and "rehber-liste" in j and "Rehber hazırlanıyor." in j
+    assert "innerHTML" not in j and "textContent" in j
 
 def test_altbilgi_ortak():
     t = oku("ortak/tuval.css")
@@ -308,6 +334,13 @@ def test_js_siz_yedek():
     k, b, _ = videolar()[0]
     bas = h.index('id="kanal-kapi"')
     assert k in h[bas:bas + 1500], "karşılama: statik kapak son videoyla tutarsız"
+    r = oku("rehber/index.html")
+    liste = r[r.index('id="rehber-liste"'):]
+    kayitlar = rehber_kayitlari()
+    assert kayitlar, "veriler.js içinde REHBER kaydı bulunamadı"
+    for x in kayitlar:
+        assert x["bag"] in liste and x["kisa"] in liste and x["baslik"] in liste, \
+            "rehber: statik yedek REHBER ile tutarsız: " + x["bag"]
 
 
 def main():

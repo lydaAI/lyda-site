@@ -55,31 +55,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
 .alt-satir nav{display:flex;gap:18px;flex-wrap:wrap}
 .alt-satir nav a:hover{color:var(--metin)}
 
-/* ---------- yedi durak yolu (ana sayfa Öğren + rehber) ---------- */
-.yol{position:relative;display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:16px;overflow-x:auto;padding:10px 8px 22px;scroll-snap-type:x mandatory}
-/* çizgi her durağın kendi parçası: dar ekranda kaydırınca da kesintisiz */
-.durak:not(:last-child)::after{content:"";position:absolute;left:21px;width:calc(100% + 16px);top:27px;height:4px;border-radius:4px;background:var(--cizgi-2)}
-.durak{position:relative;scroll-snap-align:start;display:block}
-a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
-.durak .nokta{width:22px;height:22px;border-radius:50%;background:var(--zemin);border:4px solid var(--cizgi-2);margin:18px 0 18px 10px;position:relative;z-index:1}
-.durak.hazir .nokta{background:var(--kirmizi);border-color:var(--kirmizi);box-shadow:0 0 0 6px rgba(255,90,78,.2)}
-.durak .kart{background:var(--panel);border:1px solid var(--cizgi);border-radius:16px;padding:16px;min-height:150px;transition:transform .25s var(--egri),border-color .25s}
-.durak .kart:hover{transform:translateY(-4px);border-color:var(--cizgi-2)}
-.durak small{font:600 12px "JetBrains Mono",monospace;color:var(--soluk)}
-.durak h3{margin:6px 0 6px;font:800 19px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
-.durak p{margin:0;font-size:14px;color:var(--ikincil);line-height:1.45}
-.rozet{display:inline-block;white-space:nowrap;margin-top:10px;font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:999px;border:1px solid var(--cizgi-2);color:var(--soluk)}
-.durak.hazir .rozet{background:var(--kirmizi);color:var(--uzerinde);border-color:var(--kirmizi)}
-
-/* geniş ekranda yedi durak kaydırmasız sığar */
-@media (min-width:1081px){
-  .yol{grid-template-columns:repeat(7,minmax(0,1fr))}
-}
-@media (min-width:1081px) and (max-width:1279px){
-  .durak h3{font-size:17px}
-  .durak .kart{padding:14px 12px}
-}
-
 /* ---------- kaydırınca belirme ---------- */
 /* yalnız JS çalışıyorsa gizle (fener.js .js işaretini koyar) */
 .js .belir{opacity:0;transform:translateY(24px);transition:opacity .8s var(--egri),transform .8s var(--egri)}
@@ -102,6 +77,5 @@ a.durak:hover .kart{transform:translateY(-4px);border-color:var(--kirmizi)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .belir,.js .belir{opacity:1;transform:none}
-  .yol{scroll-snap-type:none}
   html{scroll-behavior:auto}
 }

@@ -128,6 +128,10 @@ main h1,main h2,main h3{font-family:"Bricolage Grotesque",sans-serif;font-weight
 .kaynak p{margin:8px 0 0;color:var(--ikincil);font-size:16px;line-height:1.5}
 .kaynak .adres{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;
   font:600 13px/1.3 "JetBrains Mono",monospace;font-variant-ligatures:none;color:var(--ikincil)}
+.kaynaklar.iki{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kaynak.soluk{background:var(--zemin);border-style:dashed;border-color:var(--cizgi-2)}
+.kaynak.soluk:hover{transform:none;border-color:var(--cizgi-2)}
+.kaynak h3{overflow-wrap:anywhere}
 .kaynak .adres b{font:400 20px/1 Manrope,sans-serif;color:var(--metin);transition:transform .25s var(--egri)}
 .kaynak:hover .adres b{transform:translate(3px,-3px)}
 
@@ -145,7 +149,7 @@ main h1,main h2,main h3{font-family:"Bricolage Grotesque",sans-serif;font-weight
   .son-kart small,.son-kart h3{grid-column:1;grid-row:auto;padding:0 8px}
   .son-kart small{margin-top:18px}
   .son-kart h3{margin:8px 0 10px}
-  .kaynaklar{grid-template-columns:minmax(0,1fr)}
+  .kaynaklar,.kaynaklar.iki{grid-template-columns:minmax(0,1fr)}
   .kaynak{min-height:0}
 }
 @media (max-width:640px){
