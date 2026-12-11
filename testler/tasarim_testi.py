@@ -10,7 +10,7 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Yasak renk/yazı taraması burada listelenen yollar üstünde yapılır.
 # Sonraki görevler listeyi genişletir. Klasör ya da dosya yolu olabilir.
-YASAK_TARAMA = ["ortak", "ana", "index.html", "kanal/index.html", "prompter/index.html",
+YASAK_TARAMA = ["ortak", "index.html", "kanal/index.html", "prompter/index.html",
                 "rehber/index.html", "sozluk/index.html",
                 "araclar/stil.css", "araclar/cozunurluk/index.html",
                 "araclar/model-adi/index.html", "araclar/hatalar/index.html"]
@@ -110,7 +110,7 @@ def test_belir_js_isaretine_bagli():
 
 
 def test_es5():
-    for yol in dosyalar(["ortak", "ana"], (".js",)):
+    for yol in dosyalar(["ortak"], (".js",)):
         with io.open(yol, encoding="utf-8") as f:
             metin = f.read()
         for y in ES5_YASAK:
@@ -120,18 +120,21 @@ def test_es5():
 DIS_BAGLANTILAR = [
     "https://youtube.com/@lydaai", "https://discord.gg/lyda",
     "https://instagram.com/lyda.ai", "https://x.com/Lyda_AI",
-    "https://huggingface.co/LydaAI", "https://huggingface.co/LydaAI/workflows",
-    "https://youtube.com/playlist?list=OYNATMA_LISTESI_ID",
+    "https://www.youtube.com/@lydaai/videos",
 ]
+# Hugging Face bağlantıları eski ana sayfanın topluluk bölümündeydi; yeni yerleri
+# henüz kararlaştırılmadı (Task 3 raporu). Yer bulununca DIS_BAGLANTILAR'a geri girer.
+BEKLEYEN_DIS = ["https://huggingface.co/LydaAI", "https://huggingface.co/LydaAI/workflows"]
 
 
 def test_dis_baglantilar_korundu():
-    h = oku("index.html")
+    site = "".join(oku(y) for y in SAYFALAR)
     for b in DIS_BAGLANTILAR:
-        assert b in h or b.replace("https://youtube.com", "https://www.youtube.com") in h, "dış bağlantı yok: " + b
-    for m in re.finditer(r"<a\b[^>]*href=\"http[^>]*>", h):
-        assert 'target="_blank"' in m.group(0) and 'rel="noopener"' in m.group(0), \
-            "dış bağlantıda target/rel eksik: " + m.group(0)[:80]
+        assert b in site or b.replace("https://youtube.com", "https://www.youtube.com") in site, "dış bağlantı yok: " + b
+    for y in SAYFALAR:
+        for m in re.finditer(r"<a\b[^>]*href=\"http[^>]*>", oku(y)):
+            assert 'target="_blank"' in m.group(0) and 'rel="noopener"' in m.group(0), \
+                "%s: dış bağlantıda target/rel eksik: %s" % (y, m.group(0)[:80])
 
 
 def test_ic_baglantilar():
@@ -140,146 +143,22 @@ def test_ic_baglantilar():
         assert b in h, "iç bağlantı yok: " + b
 
 
-def test_bolumler():
-    h = oku("index.html")
-    for i in ["kahraman", "ogren", "videolar", "prompter", "topluluk"]:
-        assert h.count('id="%s"' % i) == 1, "bölüm kimliği tek değil: " + i
-    seviyeler = [int(x) for x in re.findall(r"<h([1-6])\b", h)]
-    assert seviyeler.count(1) == 1, "h1 tek olmalı"
-    assert seviyeler[0] == 1 and 4 not in seviyeler and 5 not in seviyeler and 6 not in seviyeler, "başlık sırası bozuk"
-    assert seviyeler[1] == 2, "h1'den sonra doğrudan h3"
-    onceki = 1
-    for s in seviyeler:
-        assert s <= onceki + 1, "başlık seviyesi atlıyor"
-        onceki = s
-
-
 def test_uydurma_yok():
     h = oku("index.html")
     for y in ["18:24", "12:08", "2 gün önce", "Lyda Atölye"]:
         assert y not in h, "uydurma içerik: " + y
     v = videolar()
-    m = re.search(r'id="h-sayi"><b>(\d+)</b>', h)
-    assert m and int(m.group(1)) == len(v), "'N bölüm yayında' sayısı VIDEOLAR uzunluğuyla uyuşmuyor"
     enbuyuk = max(b for _, b, _ in v)
     for k in re.findall(r"Bölüm (\d+) yayında", h):
         assert int(k) <= enbuyuk, "veride olmayan bölüm yayında görünüyor: " + k
 
 
-def test_kahraman_yedegi_veriyle_tutarli():
-    h = oku("index.html")
-    kimlik, bolum, kisa = videolar()[0]
-    assert ("Bölüm %d yayında: %s" % (bolum, kisa)) in h, "hero rozeti son videoyla uyuşmuyor"
-    assert re.search(r'id="h-cta" href="https://www\.youtube\.com/watch\?v=%s"' % kimlik, h), "hero CTA son videoya gitmiyor"
-    d = h[h.index('id="d-video"'):h.index('id="d-prompter"')]
-    assert 'v=' + kimlik in d and ("Bölüm %d" % bolum) in d, "#d-video yedeği son videoyla uyuşmuyor"
-    t = oku("ana/tuval.js")
-    for k in ["h-etiket", "h-cta", "h-sayi", "VIDEOLAR.length", "Kanala git", "https://www.youtube.com/@lydaai"]:
-        assert k in t, "tuval.js içinde yok: " + k
-
-
-def test_prompter_yakinda():
-    h = oku("index.html")
-    assert "yakında Lyda Prompter" in h, "hero cümlesinde 'yakında Lyda Prompter' yok"
-    v = h[h.index('class="vitrin'):h.index('id="topluluk"')]
-    assert re.search(r'class="yakinda">Yakında<', v), "vitrinde görünür 'Yakında' rozeti yok"
-
-
-def test_tuval_isaretleme():
-    h = oku("index.html")
-    for i in ["d-video", "d-prompter", "d-gorsel", "d-topluluk"]:
-        assert 'id="%s"' % i in h, "düğüm yok: " + i
-    for p in ["video-o", "prompter-i", "prompter-o", "gorsel-i", "topluluk-i"]:
-        assert 'data-port="%s"' % p in h, "port yok: " + p
-    assert len(videolar()) >= 1, "VIDEOLAR boş"
-    assert "LydaTuval" in oku("ana/tuval.js"), "LydaTuval açılmıyor"
-
-
-def test_prompter_js_siz_dolu():
-    v = oku("ortak/veriler.js")
-    o = v[v.index("ORNEKLER"):]
-    fikir = re.search(r"fikir:'((?:[^'\\]|\\.)*)'", o).group(1).replace("\\'", "'")
-    prompt = re.search(r"prompt:'((?:[^'\\]|\\.)*)'", o).group(1).replace("\\'", "'")
-    h = oku("index.html")
-    assert '<span id="p-yazi">%s</span>' % fikir in h, "JS'siz FİKRİN kutusu ORNEKLER[0] ile dolu değil"
-    assert '<div class="cikti" id="p-cikti">%s</div>' % prompt in h, "JS'siz PROMPT kutusu ORNEKLER[0] ile dolu değil"
-    assert "tuval.querySelectorAll('.calisiyor, .aktif')" in oku("ana/dongu.js"), "temizle() tuvalle sınırlı değil"
-
-
-def test_ornek_etiketi():
-    h = oku("index.html")
-    m = re.search(r'id="d-prompter".*?</div>', h, re.S)
-    assert m and "örnek" in m.group(0), "Prompter düğüm başlığında 'örnek' yok"
-    assert "örnek" in h[h.index('id="prompter"'):], "vitrin sohbetinde 'örnek' yok"
-
-
-def test_dugum_mutlak_js_altinda():
-    css = sade(oku("ana/ana.css"))
-    assert ".dugum{position:relative" in css, "varsayılan .dugum düzeni mutlak olmamalı"
-    assert ".js.dugum{position:absolute}" in css, "mutlak konum .js altında olmalı"
-    for m in re.finditer(r"(^|[^.\w-])\.dugum\{[^}]*position:absolute", css):
-        raise AssertionError("koşulsuz .dugum{position:absolute}")
-    assert ".kablo-taban.soluk{opacity:.25}" in css, "soluk kablo opaklığı yok"
-
-
-def test_dongu_kurallari():
-    d = oku("ana/dongu.js")
-    for k in ["visibilitychange", "IntersectionObserver", "prefers-reduced-motion", ".animate(", "LydaDongu"]:
-        assert k in d, "dongu.js içinde yok: " + k
-    assert "setInterval" not in d, "dongu.js setInterval kullanıyor"
-    assert "ORNEKLER[0]" in d and "20/20 · bitti" in d, "azaltılmış hareket son hâli yok"
-    assert "/ana/dongu.js" in oku("index.html"), "index.html dongu.js'i yüklemiyor"
-
-
-def test_gorsel_js_altinda_gizli():
-    css = sade(oku("ana/ana.css"))
-    for m in re.finditer(r"(^|[^.\w-])\.cerceveimg\{([^}]*)\}", css):
-        assert "opacity:0" not in m.group(2) and "blur(" not in m.group(2), "koşulsuz .cerceve img gizliyor"
-    assert ".js.cerceveimg{" in css and "opacity:0" in css[css.index(".js.cerceveimg{"):][:200], ".js .cerceve img gizleme yok"
-
-
-def test_ipucu_ve_tutamac_js_altinda():
-    css = sade(oku("ana/ana.css"))
-    m = re.search(r"(^|\})\.ipucu\{([^}]*)\}", css)
-    assert m and "display:none" in m.group(2) and "display:flex" not in m.group(2), ".ipucu taban kuralı display:flex içeriyor"
-    assert not re.search(r"(^|\})\.dugum-bas\{[^}]*cursor:grab", css), "koşulsuz cursor:grab"
-    assert re.search(r"\.js\.dugum-bas\{[^}]*cursor:grab", css), ".js .dugum-bas cursor:grab yok"
-
-
-def test_ilerleme_transform():
-    css = sade(oku("ana/ana.css"))
-    assert "transition:width" not in css, "css width geçişi var"
-    assert ".style.width" not in oku("ana/dongu.js"), "dongu.js style.width kullanıyor"
-    assert "scalex(0)" in css, ".ilerleme div scaleX(0) değil"
-
-
 def test_video_yedek():
-    h = oku("index.html")
-    m = re.search(r'id="video-izgara"[^>]*>(.*?)</noscript>', h, re.S)
-    assert m and "<noscript>" in m.group(1), "#video-izgara içinde noscript yok"
-    assert re.search(r'<a\b[^>]*href="https://(www\.)?youtube\.com/@lydaai"[^>]*target="_blank"[^>]*rel="noopener"', m.group(1)), "noscript kanal bağlantısı yok"
-    assert "/ortak/videolar.js" in h and h.index("/ortak/veriler.js") < h.index("/ortak/videolar.js"), "videolar.js veriler.js'ten sonra yüklenmeli"
-    yol = h[h.index('class="yol'):h.index('class="araclar')]
-    duraklar = re.findall(r'<(?:a|div)\b[^>]*class="durak[^"]*"[^>]*>.*?</(?:a|div)>\s*(?=<(?:a|div)\b[^>]*class="durak|\s*</div>)', yol, re.S)
-    assert len(duraklar) == 7, "7 durak olmalı: %d" % len(duraklar)
-    beklenen = [("Kurulum", "▶ BÖLÜM 1"), ("Arayüz ve node mantığı", "YAKINDA"), ("Model seçimi ve kurulumu", "YAKINDA"),
-                ("LoRA kullanmak", "YAKINDA"), ("Sıfırdan workflow", "▶ BÖLÜM 2"),
-                ("Kaydetmek ve paylaşmak", "YAKINDA"), ("KSampler ayarları", "▶ BÖLÜM 2")]
-    kimlikler = dict((str(b), k) for k, b, _ in videolar())
-    r = oku("rehber/index.html")
-    rehber = [re.sub(r"<[^>]+>.*?</[^>]+>|<[^>]+>", "", x).strip() for x in re.findall(r"<h2>(.*?)</h2>", r, re.S)]
-    assert len(rehber) == 7, "rehberde 7 h2 olmalı"
-    for d, (ad, rozet), rh in zip(duraklar, beklenen, rehber):
-        assert re.search(r"<h3>%s</h3>" % re.escape(ad), d), "durak adı: " + ad
-        assert ad == rh, "rehber başlığıyla uyuşmuyor: %s / %s" % (ad, rh)
-        assert re.search(r'class="rozet">%s<' % re.escape(rozet), d), "rozet: %s %s" % (ad, rozet)
-        if rozet == "YAKINDA":
-            assert "<a " not in d and "href" not in d, "yakında durak bağlantılı: " + ad
-        else:
-            n = rozet[-1]
-            assert d.lstrip().startswith("<a "), "hazır durak bağlantı değil: " + ad
-            assert 'href="https://www.youtube.com/watch?v=%s"' % kimlikler[n] in d, "durak videosu yanlış: " + ad
-            assert 'target="_blank"' in d and 'rel="noopener"' in d, "durak dış bağlantı nitelikleri: " + ad
+    for y in ["index.html", "kanal/index.html"]:
+        h = oku(y)
+        assert h.index("/ortak/fener.js") < h.index("/ortak/veriler.js") < h.index("/ortak/videolar.js"), \
+            y + ": betik sırası fener → veriler → videolar olmalı"
+        assert '<script src="/ortak/fener.js" defer></script>' in h, y + ": fener.js defer değil"
 
 
 def test_ortak_veri():
@@ -305,29 +184,6 @@ def test_videolar_bos_dizi():
 def test_kapak_hata_yedegi():
     j = oku("ortak/videolar.js")
     assert "onerror" in j and "kirik" in j
-
-
-def test_topluluk_erisilebilir_ad():
-    h = oku("index.html")
-    for ad in ["Instagram: Üretimler", "X: Duyurular", "YouTube: @LydaAI"]:
-        assert 'aria-label="%s"' % ad in h, "toplulukta erişilebilir ad yok: " + ad
-
-
-def test_omurga():
-    j = oku("ana/omurga.js")
-    assert "passive:true" in sade(j), "omurga.js scroll dinleyicisi passive değil"
-    assert "offsetTop" in j, "omurga.js offsetTop kullanmıyor"
-    assert "getBoundingClientRect" not in j, "omurga.js getBoundingClientRect kullanıyor"
-    assert "setInterval" not in j and "requestAnimationFrame" in j, "omurga.js rAF ile kısılmalı"
-    assert "calisti" in j and "fonts.ready" in j, "omurga.js calisti / fonts.ready"
-    css = sade(oku("ana/ana.css"))
-    assert re.search(r'\.numara::after\{content:"[^"]*bekliyor', css), ".numara::after bekliyor değil"
-    assert re.search(r'\.numara\.calisti::after\{content:"[^"]*✓çalıştı', css), ".numara.calisti::after ✓ çalıştı değil"
-    assert re.search(r'\.numara::after\{content:"[^"]*"/""', css), "durum metni erişilebilir adın dışında değil"
-    assert "@media(max-width:1080px){.omurga{display:none}}" in css, "omurga dar ekranda gizlenmiyor"
-    assert "transform:scaley(0)" in css and "transform-origin:top" in css, "dolu kablo scaleY değil"
-    m = blok(oku("ana/ana.css"), "@media (min-width:1081px)")
-    assert ".js .numara::after" in m, "durum metni .js ve geniş ekranla sınırlı değil"
 
 
 IC_SAYFALAR = ["kanal", "prompter", "rehber", "sozluk", "araclar/cozunurluk", "araclar/model-adi", "araclar/hatalar"]
@@ -377,7 +233,6 @@ def test_rehber_yol():
 def test_altbilgi_ortak():
     t = oku("ortak/tuval.css")
     assert ".alt-satir" in t, ".alt-satir ortak CSS'te olmalı"
-    assert ".alt-satir" not in oku("ana/ana.css"), ".alt-satir ana.css'te kalmış"
 
 
 SAYFALAR = ["index.html", "kanal/index.html", "prompter/index.html", "rehber/index.html",
@@ -423,6 +278,24 @@ def test_kanal_sayfasi():
         assert k in h, "kanal: " + k
     assert "/gorseller/" not in h, "kanal: avatar/yüz kalmış"
     assert videolar()[0][0] in h, "kanal: statik yedek son videoyla tutarsız"
+
+
+def test_karsilama():
+    h = oku("index.html")
+    assert not os.path.exists(os.path.join(KOK, "ana"))
+    for k in ['id="kanal-kapi"', 'href="/kanal/"', 'href="/prompter/"', 'href="/rehber/"', "Yakında"]:
+        assert k in h, "karşılama: " + k
+    assert h.count('class="kapi ') == 3
+    for yasak in ["/ana/", "tuval.js", "dongu.js", "omurga.js", "ORNEKLER", "/gorseller/", "20/20", "<input", "numara"]:
+        assert yasak not in h, "karşılama: " + yasak
+    assert "ORNEKLER" not in oku("ortak/veriler.js")
+
+
+def test_js_siz_yedek():
+    h = oku("index.html")
+    k, b, _ = videolar()[0]
+    bas = h.index('id="kanal-kapi"')
+    assert k in h[bas:bas + 1500], "karşılama: statik kapak son videoyla tutarsız"
 
 
 def main():

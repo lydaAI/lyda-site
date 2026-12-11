@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lyda AI</title>
-<meta name="description" content="ComfyUI ve diğer çeşitli yapay zeka araçlarının nasıl kullanıldığını öğren.">
+<meta name="description" content="Lyda AI: yapay zekâyla görsel ve video üretmeyi Türkçe anlatan kanal. Videolar, rehber ve araçlar.">
 
 <meta property="og:title" content="Lyda AI">
-<meta property="og:description" content="ComfyUI ve diğer çeşitli yapay zeka araçlarının nasıl kullanıldığını öğren.">
+<meta property="og:description" content="Lyda AI: yapay zekâyla görsel ve video üretmeyi Türkçe anlatan kanal. Videolar, rehber ve araçlar.">
 <meta property="og:url" content="https://lyda.info">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lyda AI">
@@ -21,7 +21,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lyda AI">
-<meta name="twitter:description" content="ComfyUI ve diğer çeşitli yapay zeka araçlarının nasıl kullanıldığını öğren.">
+<meta name="twitter:description" content="Lyda AI: yapay zekâyla görsel ve video üretmeyi Türkçe anlatan kanal. Videolar, rehber ve araçlar.">
 <meta name="twitter:image" content="https://lyda.info/paylasim.png">
 
 <meta name="theme-color" content="#09090C">
@@ -34,9 +34,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ortak/tuval.css">
-<link rel="stylesheet" href="/ana/ana.css">
+<link rel="stylesheet" href="/ortak/sayfa.css">
 <style>@view-transition{navigation:auto}</style>
-<script src="/ortak/fener.js" defer></script>
 </head>
 <body>
 
@@ -49,143 +48,39 @@
 </header>
 
 <main id="icerik">
-<div class="omurga" id="omurga" aria-hidden="true"></div>
+  <section class="sahne karsilama sutun">
+    <h1>Yapay zekâyla üretmeyi <em>Türkçe</em> anlatıyorum.</h1>
+    <p class="sahne-alt">Videolar çekiyorum, rehber yazıyorum, araç yapıyorum. Nereden başlamak istersin?</p>
+  </section>
 
-<section class="kahraman" id="kahraman">
-  <div class="sol">
-    <span class="etiket" id="h-etiket"><b>YENİ</b> <span id="h-etiket-yazi">Bölüm 2 yayında: Sıfırdan workflow ve KSampler</span></span>
-    <h1 class="ust-baslik">Yapay zekâyı<br><span class="vurgu">düğüm düğüm<svg viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 90 4, 190 28, 280 14 S 380 10, 396 16"/></svg></span><br>öğren.</h1>
-    <p class="alt">ComfyUI ve yapay zekâ araçları, Türkçe ve temelden. Videoyu izle, rehberle pekiştir, yakında Lyda Prompter ile üret.</p>
-    <div class="eylem">
-      <a class="dugme bir" id="h-cta" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener">Son videoyu izle ▶</a>
-      <a class="dugme iki" href="/rehber/">Rehbere başla</a>
-    </div>
-    <div class="istatistik">
-      <div id="h-sayi"><b>2</b>bölüm yayında</div>
-      <div><b>45</b>terimlik sözlük</div>
-      <div><b>4</b>ücretsiz araç</div>
-    </div>
+  <div class="kapilar sutun">
+    <a class="kapi kapi-kanal" id="kanal-kapi" href="/kanal/">
+      <div class="kapi-ust"><div class="mini-video"><img src="https://i.ytimg.com/vi/BmQpvZtgzoY/maxresdefault.jpg" alt="Sıfırdan workflow kurmak ve KSampler ayarları" width="1280" height="720"><span class="etiket">▶ SON BÖLÜM · 29:48</span></div></div>
+      <h2>Kanal</h2>
+      <p>Videolar ve Discord topluluğu. Yeni bölümler burada.</p>
+      <span class="git">Kanala gir <b aria-hidden="true">→</b></span>
+    </a>
+    <a class="kapi kapi-prompter" href="/prompter/">
+      <div class="kapi-ust"><span class="yakinda">Yakında</span></div>
+      <h2>Prompter</h2>
+      <p>Türkçe fikrini görsel üretim için prompt'a çeviren araç. Hazırlanıyor.</p>
+    </a>
+    <a class="kapi kapi-rehber" href="/rehber/">
+      <div class="kapi-ust"><svg class="rehber-sus" viewBox="0 0 330 120" aria-hidden="true" focusable="false"><path class="kablo" d="M70 40 C 120 40,120 80,170 80"/><path class="kablo-kesik" d="M230 80 C 260 80,250 40,280 40"/><rect x="10" y="22" width="60" height="36" rx="8"/><rect x="170" y="62" width="60" height="36" rx="8"/><rect x="280" y="22" width="40" height="36" rx="8"/></svg></div>
+      <h2>Rehber</h2>
+      <p>ComfyUI'dan başlayarak adım adım öğren.</p>
+      <span class="git">Rehbere gir →</span>
+    </a>
   </div>
-
-  <div class="tuval" id="tuval">
-    <svg class="kablolar" aria-hidden="true"></svg>
-
-    <div class="dugum" id="d-video" data-x="0" data-y="0">
-      <div class="dugum-bas"><i style="background:var(--kirmizi)"></i>Son Video<span>#01</span></div>
-      <a class="video-bag" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener">
-        <div class="oynatici"><img src="https://i.ytimg.com/vi/BmQpvZtgzoY/maxresdefault.jpg" alt="Sıfırdan workflow kurmak ve KSampler ayarları"><div class="oynat" aria-hidden="true"></div></div>
-        <div class="video-baslik">Sıfırdan workflow ve KSampler</div>
-        <div class="video-alt"><span>Bölüm 2 · 29:48</span><span>3 Aralık</span></div>
-      </a>
-      <div class="port cikis" data-port="video-o" style="background:var(--kirmizi)"></div>
-      <span class="port-ad" style="right:12px" aria-hidden="true">FİKİR</span>
-    </div>
-
-    <div class="dugum" id="d-prompter" data-x=".40" data-y=".56">
-      <div class="dugum-bas"><i style="background:var(--bal)"></i>Lyda Prompter · örnek<span>#02</span></div>
-      <div class="alan">FİKRİN</div>
-      <div class="girdi" id="p-girdi"><span id="p-yazi">Fırtınada kalenin tepesinde dev bir ejderha</span><span class="imlec" aria-hidden="true"></span></div>
-      <div class="alan">PROMPT</div>
-      <div class="cikti" id="p-cikti"><em>positive:</em> colossal dragon coiled around a stone watchtower, storm, lightning, molten orange glow, cinematic, ultra detailed</div>
-      <div class="ilerleme"><div id="p-ilerleme"></div></div>
-      <div class="port giris" data-port="prompter-i" style="background:var(--kirmizi)"></div>
-      <div class="port cikis" data-port="prompter-o" style="background:var(--bal)"></div>
-    </div>
-
-    <div class="dugum" id="d-gorsel" data-x="1" data-y=".04">
-      <div class="dugum-bas"><i style="background:var(--bal)"></i>Görsel<span>#03</span></div>
-      <div class="cerceve"><img id="g-img" src="/gorseller/05.jpg" alt=""></div>
-      <div class="adim"><span id="g-adim">bekliyor</span><span>KSampler</span></div>
-      <div class="port giris" data-port="gorsel-i" style="background:var(--bal)"></div>
-    </div>
-
-    <div class="dugum" id="d-topluluk" data-x=".03" data-y=".70">
-      <div class="dugum-bas"><i style="background:var(--metin)"></i>Topluluk<span>#04</span></div>
-      <div class="yuzler" aria-hidden="true"><span style="background-image:url(/gorseller/02.jpg)"></span><span style="background-image:url(/gorseller/03.jpg)"></span><span style="background-image:url(/gorseller/04.jpg)"></span><span style="background-image:url(/gorseller/06.jpg)"></span><span style="background-image:url(/gorseller/01.jpg)"></span></div>
-      <div class="topluluk-alt">Discord'da <b>soru sor</b>, üretimini paylaş.</div>
-      <div class="port giris" data-port="topluluk-i" style="background:var(--metin)"></div>
-    </div>
-
-    <div class="ipucu" aria-hidden="true"><kbd>sürükle</kbd> düğümleri taşı</div>
-  </div>
-</section>
-
-<section class="blok" id="ogren">
-  <div class="bolum-ust belir">
-    <div><div class="numara">01 / ÖĞREN</div><h2 class="ust-baslik">Sıfırdan ilk görseline,<br>yedi durakta.</h2></div>
-    <p>Her durak bir video ve bir yazılı rehber. Takıldığın yerde sözlük ve araçlar hazır.</p>
-  </div>
-  <div class="yol belir">
-    <a class="durak hazir" href="https://www.youtube.com/watch?v=hUWbsawwKic" target="_blank" rel="noopener"><div class="nokta"></div><div class="kart"><small>DURAK 1</small><h3>Kurulum</h3><p>ComfyUI'ı kur, ilk görselini üret.</p><span class="rozet">▶ BÖLÜM 1</span></div></a>
-    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 2</small><h3>Arayüz ve node mantığı</h3><p>Düğüm, kablo, kuyruk.</p><span class="rozet">YAKINDA</span></div></div>
-    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 3</small><h3>Model seçimi ve kurulumu</h3><p>Checkpoint, VAE, CLIP nereye.</p><span class="rozet">YAKINDA</span></div></div>
-    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 4</small><h3>LoRA kullanmak</h3><p>Stil ve karakter eklemek.</p><span class="rozet">YAKINDA</span></div></div>
-    <a class="durak hazir" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener"><div class="nokta"></div><div class="kart"><small>DURAK 5</small><h3>Sıfırdan workflow</h3><p>Boş tuvalden çalışan akışa.</p><span class="rozet">▶ BÖLÜM 2</span></div></a>
-    <div class="durak"><div class="nokta"></div><div class="kart"><small>DURAK 6</small><h3>Kaydetmek ve paylaşmak</h3><p>Workflow'unu sakla, başkasına ver.</p><span class="rozet">YAKINDA</span></div></div>
-    <a class="durak hazir" href="https://www.youtube.com/watch?v=BmQpvZtgzoY" target="_blank" rel="noopener"><div class="nokta"></div><div class="kart"><small>DURAK 7</small><h3>KSampler ayarları</h3><p>Adım, CFG, sampler, scheduler.</p><span class="rozet">▶ BÖLÜM 2</span></div></a>
-  </div>
-  <div class="araclar belir">
-    <a class="arac" href="/sozluk/"><span class="simge">Aa</span><h3>Sözlük</h3><p>45 ComfyUI terimi, sade Türkçe.</p><span class="ok">→</span></a>
-    <a class="arac" href="/araclar/hatalar/"><span class="simge">!?</span><h3>Hata sözlüğü</h3><p>Hata mesajını yapıştır, çözümü gör.</p><span class="ok">→</span></a>
-    <a class="arac" href="/araclar/model-adi/"><span class="simge">.st</span><h3>Model adı çözücü</h3><p>Dosya adındaki kısaltmaları açar.</p><span class="ok">→</span></a>
-    <a class="arac" href="/araclar/cozunurluk/"><span class="simge">8×</span><h3>Çözünürlük seçici</h3><p>Modele uygun boyutu bul.</p><span class="ok">→</span></a>
-  </div>
-</section>
-
-<section class="blok" id="videolar">
-  <div class="bolum-ust belir">
-    <div><div class="numara">02 / VİDEOLAR</div><h2 class="ust-baslik">Kanalda son<br>neler var.</h2></div>
-    <a class="dugme iki" href="https://youtube.com/playlist?list=OYNATMA_LISTESI_ID" target="_blank" rel="noopener">Tüm videolar ↗</a>
-  </div>
-  <div id="video-izgara"><noscript><p class="video-yedek">Videolar JavaScript ile yüklenir. <a href="https://youtube.com/@lydaai" target="_blank" rel="noopener">Bütün videolar YouTube kanalında ↗</a></p></noscript></div>
-</section>
-
-<section class="blok" id="prompter">
-  <div class="vitrin belir">
-    <div>
-      <div class="vitrin-ust"><div class="numara">03 / ÜRET</div><span class="yakinda">Yakında</span></div>
-      <h2 class="ust-baslik">Türkçe düşün,<br>Lyda yazsın.</h2>
-      <p>Aklındaki sahneyi kendi cümlelerinle anlat. Lyda Prompter onu modelin anlayacağı prompt'a çevirsin; ne yaptığını da açıklasın.</p>
-      <a class="dugme kirmizi" href="https://discord.gg/lyda" target="_blank" rel="noopener">Discord'da haber al</a>
-      <div class="ozellik"><span>Türkçe girdi</span><span>Modele göre ayar</span><span>Neden böyle, açıklamalı</span></div>
-    </div>
-    <div class="terminal">
-      <div class="ust"><i></i><i></i><i></i><span>lyda prompter · örnek önizleme</span></div>
-      <div class="sohbet">
-        <div class="balon sen">Fırtınalı bir gecede, kalenin tepesinde dev bir ejderha. Sinematik olsun.</div>
-        <div class="balon lyda">İşte prompt'un. Ejderhayı ön plana, ışığı şimşeğe bağladım:
-          <code><b>positive:</b> colossal dragon coiled around a stone watchtower, lone knight in a glowing doorway, storm, lightning, molten orange light, cinematic, ultra detailed<br><b>negative:</b> blurry, lowres, text, watermark</code></div>
-        <div class="balon sen">Daha karanlık olsun.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="blok" id="topluluk">
-  <div class="bolum-ust belir">
-    <div><div class="numara">04 / TOPLULUK</div><h2 class="ust-baslik">Yalnız öğrenme.</h2></div>
-    <p>Takıldığında sor, ürettiğini göster, yeni videodan ilk sen haberdar ol.</p>
-  </div>
-  <div class="topluluk belir">
-    <div class="kanal ana"><div><span class="marka">DISCORD</span><h3><a href="https://discord.gg/lyda" target="_blank" rel="noopener">Discord</a></h3><p>Soru-cevap, üretim paylaşımı, workflow takası.</p></div><span class="git">Sunucuya katıl →</span></div>
-    <div class="kanal"><div><span class="marka">YOUTUBE</span><h3><a href="https://youtube.com/@lydaai" target="_blank" rel="noopener" aria-label="YouTube: @LydaAI">@LydaAI</a></h3><p>Bütün bölümler ve kısa videolar.</p></div></div>
-    <div class="kanal"><div><span class="marka">INSTAGRAM</span><h3><a href="https://instagram.com/lyda.ai" target="_blank" rel="noopener" aria-label="Instagram: Üretimler">Üretimler</a></h3><p>Videolarda yapılan görseller.</p></div></div>
-    <div class="kanal"><div><span class="marka">X</span><h3><a href="https://x.com/Lyda_AI" target="_blank" rel="noopener" aria-label="X: Duyurular">Duyurular</a></h3><p>Yeni bölüm ve araç haberleri.</p></div></div>
-    <div class="kanal"><div><span class="marka">HUGGING FACE</span><h3><a href="https://huggingface.co/LydaAI" target="_blank" rel="noopener">LydaAI</a></h3><p>Modeller ve workflow'lar.</p><a class="kucuk" href="https://huggingface.co/LydaAI/workflows" target="_blank" rel="noopener">Workflow'lara git ↗</a></div></div>
-    <div class="kanal"><div><span class="marka">E-POSTA</span><h3><a href="mailto:lyda@lyda.info">lyda@lyda.info</a></h3><p>İş birliği ve sorular.</p></div></div>
-  </div>
-</section>
 </main>
 
 <footer class="altbilgi">
   <p class="dev" aria-hidden="true">lyda<i></i></p>
-  <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a><a href="/rehber/">Rehber</a></nav></div>
+  <div class="alt-satir"><span>© 2026 Lyda AI</span><nav aria-label="Site bağlantıları"><a href="/kanal/">Kanal</a><a href="/rehber/">Rehber</a><a href="/prompter/">Prompter</a><a href="/sozluk/">Sözlük</a><a href="/araclar/hatalar/">Hata sözlüğü</a><a href="/araclar/model-adi/">Model adı</a><a href="/araclar/cozunurluk/">Çözünürlük</a></nav></div>
 </footer>
 
+<script src="/ortak/fener.js" defer></script>
 <script src="/ortak/veriler.js"></script>
 <script src="/ortak/videolar.js"></script>
-<script src="/ana/tuval.js"></script>
-<script src="/ana/dongu.js"></script>
-<script src="/ana/omurga.js"></script>
 </body>
 </html>
