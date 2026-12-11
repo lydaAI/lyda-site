@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ortak/tuval.css">
+<link rel="stylesheet" href="/ortak/sayfa.css">
 <link rel="stylesheet" href="/araclar/stil.css">
 <script src="/ortak/fener.js" defer></script>
 
@@ -38,18 +39,6 @@ label[for="dosya"]{margin-top:2.2rem}
 
 .ornekler{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
 
-.ornek{
-  background:none;
-  border:1px solid var(--cizgi);
-  border-radius:var(--kose-hap);
-  color:var(--soluk);
-  font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
-  font-size:.75rem;
-  padding:.22rem .7rem;
-  transition:color .18s ease,border-color .18s ease;
-}
-.ornek:hover{color:var(--metin);border-color:var(--ikincil)}
-.ornek:focus-visible{outline-offset:2px;border-radius:var(--kose-hap)}
 
 .ozet{
   margin-top:1.5rem;
@@ -412,7 +401,7 @@ label[for="dosya"]{margin-top:2.2rem}
   ORNEKLER.forEach(function (o) {
     var d = document.createElement("button");
     d.type = "button";
-    d.className = "ornek";
+    d.className = "secenek";
     d.textContent = o;
     d.addEventListener("click", function () { girdi.value = o; yaz(); girdi.focus(); });
     ornekKutu.appendChild(d);

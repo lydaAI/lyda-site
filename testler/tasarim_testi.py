@@ -343,6 +343,30 @@ def test_js_siz_yedek():
             "rehber: statik yedek REHBER ile tutarsız: " + x["bag"]
 
 
+def test_tek_cip():
+    for y in ["sozluk/index.html", "araclar/model-adi/index.html"]:
+        h = oku(y)
+        assert ".etiket{" not in h.replace(" ", "") and ".ornek{" not in h.replace(" ", ""), y
+        assert 'class="secenek' in h or '"secenek"' in h, y
+    assert ".secenek{" not in oku("araclar/stil.css").replace(" ", "")
+    assert ".secenek" in oku("ortak/sayfa.css")
+
+
+def test_temizle_font():
+    for y in ["sozluk/index.html", "araclar/hatalar/index.html"]:
+        h = oku(y).replace(" ", "")
+        i = h.find("#temizle{")
+        assert i >= 0 and "font:inherit" in h[i:h.index("}", i)], y
+
+
+def test_hareket_azaltma_gecis():
+    for y in ["index.html", "araclar/stil.css", "kanal/index.html", "prompter/index.html"]:
+        h = oku(y)
+        if "@view-transition" in h:
+            i = h.index("@view-transition")
+            assert "prefers-reduced-motion:no-preference" in h[max(0, i - 120):i].replace(" ", ""), y
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):

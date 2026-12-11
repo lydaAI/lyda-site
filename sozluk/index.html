@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ortak/tuval.css">
+<link rel="stylesheet" href="/ortak/sayfa.css">
 <script src="/ortak/fener.js" defer></script>
 
 <style>
@@ -91,6 +92,7 @@ h1{
   transform:translateY(-50%);
   background:none;border:0;
   color:var(--ikincil);
+  font:inherit;
   font-size:1.1rem;
   line-height:1;
   padding:.35rem .5rem;
@@ -103,26 +105,6 @@ h1{
   flex-wrap:wrap;
   gap:.45rem;
   margin-top:.8rem;
-}
-
-.etiket{
-  background:none;
-  border:1px solid var(--cizgi);
-  border-radius:var(--kose-hap);
-  color:var(--ikincil);
-  font:inherit;
-  font-size:.8rem;
-  padding:.3rem .8rem;
-  transition:color .18s ease,border-color .18s ease;
-}
-
-.etiket:focus-visible{outline-offset:2px;border-radius:var(--kose-hap)}
-.etiket:hover{color:var(--metin);border-color:var(--ikincil)}
-
-.etiket[aria-pressed="true"]{
-  color:var(--uzerinde);
-  background:var(--kirmizi);
-  border-color:var(--kirmizi);
 }
 
 /* ---------- Bölümler ---------- */
@@ -227,13 +209,13 @@ h1{
       <button id="temizle" type="button" aria-label="Aramayı temizle">×</button>
     </div>
     <div class="etiketler" role="group" aria-label="Kategoriye göre süz">
-      <button class="etiket" type="button" data-kategori="hepsi" aria-pressed="true">Hepsi</button>
-      <button class="etiket" type="button" data-kategori="temel" aria-pressed="false">Temel</button>
-      <button class="etiket" type="button" data-kategori="ksampler" aria-pressed="false">Üretim ayarları</button>
-      <button class="etiket" type="button" data-kategori="model" aria-pressed="false">Model ve dosya</button>
-      <button class="etiket" type="button" data-kategori="kontrol" aria-pressed="false">Kontrol ve eklenti</button>
-      <button class="etiket" type="button" data-kategori="teknik" aria-pressed="false">Teknikler</button>
-      <button class="etiket" type="button" data-kategori="arayuz" aria-pressed="false">Arayüz</button>
+      <button class="secenek" type="button" data-kategori="hepsi" aria-pressed="true">Hepsi</button>
+      <button class="secenek" type="button" data-kategori="temel" aria-pressed="false">Temel</button>
+      <button class="secenek" type="button" data-kategori="ksampler" aria-pressed="false">Üretim ayarları</button>
+      <button class="secenek" type="button" data-kategori="model" aria-pressed="false">Model ve dosya</button>
+      <button class="secenek" type="button" data-kategori="kontrol" aria-pressed="false">Kontrol ve eklenti</button>
+      <button class="secenek" type="button" data-kategori="teknik" aria-pressed="false">Teknikler</button>
+      <button class="secenek" type="button" data-kategori="arayuz" aria-pressed="false">Arayüz</button>
     </div>
   </div>
 
@@ -513,7 +495,7 @@ h1{
   var bos = document.getElementById("bos");
   var durum = document.getElementById("durum");
   var bolumler = Array.prototype.slice.call(document.querySelectorAll(".bolum"));
-  var etiketler = Array.prototype.slice.call(document.querySelectorAll(".etiket"));
+  var etiketler = Array.prototype.slice.call(document.querySelectorAll(".secenek"));
   var secili = "hepsi";
 
   // "tr" küçültme "İ"yi doğru çevirir ama İngilizce "CLIP"i "clıp" yapar;

@@ -7,9 +7,11 @@
 *{margin:0;padding:0}
 a,button{cursor:pointer}
 
-@view-transition{navigation:auto}
-::view-transition-old(root),
-::view-transition-new(root){animation-duration:.42s}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),
+  ::view-transition-new(root){animation-duration:.42s}
+}
 
 /* sabit gezintinin altında kalmasın diye üst boşluk */
 .sayfa{max-width:calc(720px + 3rem);margin:0 auto;padding:clamp(6rem,14vw,7.5rem) 1.5rem 0}
@@ -60,28 +62,6 @@ input::placeholder{color:var(--soluk)}
 
 /* Seçenek düğmeleri */
 .secenekler{display:flex;flex-wrap:wrap;gap:.4rem}
-
-.secenek{
-  background:none;
-  border:1px solid var(--cizgi-2);
-  border-radius:var(--kose-hap);
-  color:var(--ikincil);
-  font:inherit;
-  font-size:.875rem;
-  padding:.3rem .8rem;
-  transition:color .18s ease,border-color .18s ease,background .18s ease;
-}
-
-.secenek:hover{color:var(--metin);border-color:var(--ikincil)}
-
-.secenek[aria-pressed="true"]{
-  background:var(--kirmizi);
-  border-color:var(--kirmizi);
-  color:var(--uzerinde);
-  font-weight:700;
-}
-
-.secenek:focus-visible{outline-offset:2px;border-radius:var(--kose-hap)}
 
 /* ---------- Panel ---------- */
 .panel{
