@@ -121,10 +121,16 @@ DIS_BAGLANTILAR = [
     "https://youtube.com/@lydaai", "https://discord.gg/lyda",
     "https://instagram.com/lyda.ai", "https://x.com/Lyda_AI",
     "https://www.youtube.com/@lydaai/videos",
+    "https://huggingface.co/LydaAI", "https://huggingface.co/LydaAI/workflows",
 ]
-# Hugging Face bağlantıları eski ana sayfanın topluluk bölümündeydi; yeni yerleri
-# henüz kararlaştırılmadı (Task 3 raporu). Yer bulununca DIS_BAGLANTILAR'a geri girer.
-BEKLEYEN_DIS = ["https://huggingface.co/LydaAI", "https://huggingface.co/LydaAI/workflows"]
+ALTBILGI_BAGLANTILARI = ['href="https://huggingface.co/LydaAI"', 'href="https://huggingface.co/LydaAI/workflows"',
+                         'href="mailto:lyda@lyda.info"']
+
+
+def altbilgi(yol):
+    h = oku(yol)
+    bas = h.index('<footer class="altbilgi">')
+    return h[bas:h.index("</footer>", bas)]
 
 
 def test_dis_baglantilar_korundu():
@@ -135,6 +141,12 @@ def test_dis_baglantilar_korundu():
         for m in re.finditer(r"<a\b[^>]*href=\"http[^>]*>", oku(y)):
             assert 'target="_blank"' in m.group(0) and 'rel="noopener"' in m.group(0), \
                 "%s: dış bağlantıda target/rel eksik: %s" % (y, m.group(0)[:80])
+    a = altbilgi("index.html")
+    for b in ALTBILGI_BAGLANTILARI:
+        assert b in a, "altbilgide yok: " + b
+    assert a.count('<span aria-hidden="true">↗</span>') == 2, "altbilgi okları aria-hidden değil"
+    farkli = [y for y in SAYFALAR if altbilgi(y) != a]
+    assert not farkli, "altbilgi sayfalar arasında farklı: " + ", ".join(farkli)
 
 
 def test_ic_baglantilar():
