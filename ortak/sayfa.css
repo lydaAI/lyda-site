@@ -17,10 +17,10 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 .dis-bag:hover{text-decoration-color:var(--metin)}
 
 /* ---------- sahne: sayfa başı ---------- */
-.sahne{padding-top:clamp(132px,14vw,176px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px 48px;align-items:end}
+.sahne{padding-top:clamp(132px,14vw,176px);display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
 .sahne h1{font-size:clamp(60px,9.4vw,128px);line-height:.92;letter-spacing:-.045em}
 .sahne-bas{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
-.sahne-alt{margin:0;padding-bottom:10px;color:var(--ikincil);font-size:19px;line-height:1.55;max-width:38ch}
+.sahne-alt{margin:0;color:var(--ikincil);font-size:19px;line-height:1.55;max-width:46ch}
 
 /* ---------- "Yakında" rozeti ---------- */
 .yakinda{display:inline-flex;align-items:center;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
@@ -42,7 +42,8 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 .kapi{position:relative;display:flex;flex-direction:column;min-height:360px;padding:28px;background:var(--panel);
   border:1px solid var(--cizgi);border-radius:var(--kose-buyuk);overflow:hidden;transition:transform .25s var(--egri),border-color .25s}
 .kapi:hover{transform:translateY(-4px);border-color:var(--cizgi-2)}
-.kapi h2{font-size:clamp(36px,3.4vw,48px);line-height:1;margin:22px 0 10px}
+.kapi h2{font-size:clamp(36px,3.4vw,48px);line-height:1;margin:0 0 10px}
+.kapi .kapi-ust{margin-bottom:22px}
 .kapi p{margin:0;color:var(--ikincil);font-size:16px;line-height:1.5;max-width:32ch}
 .kapi .git{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--metin)}
 .kapi .git b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--kirmizi);color:var(--uzerinde)}
@@ -66,7 +67,6 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 
 /* karşılama: sahne + üç kapı */
 .sahne.karsilama{padding-top:clamp(116px,9vw,132px)}
-@media (min-width:961px){.sahne.karsilama{grid-template-columns:minmax(0,1fr) minmax(0,340px)}}
 .sahne.karsilama h1{font-size:clamp(44px,6vw,80px);line-height:.98;letter-spacing:-.035em}
 .sahne.karsilama h1 em{font-style:normal;color:var(--kirmizi)}
 .sahne.karsilama + .kapilar{margin-top:clamp(36px,4vw,52px)}
@@ -80,6 +80,9 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 .mini-video{position:relative;aspect-ratio:16/9;border-radius:var(--kose-orta);overflow:hidden;background:var(--panel-2);border:1px solid var(--cizgi-2)}
 .mini-video img{display:block;width:100%;height:100%;object-fit:cover}
 .mini-video.bos,.mini-video.kirik{background:var(--panel-2)}
+.mini-video img[hidden],.kapak img[hidden]{display:none}
+.mini-video.bos{display:grid;place-items:center}
+.mini-video.bos::after{content:"İlk bölüm hazırlanıyor";color:var(--ikincil);font-size:15px}
 .mini-video .etiket{position:absolute;right:10px;bottom:10px;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
   color:var(--metin);background:color-mix(in srgb,var(--zemin) 84%,transparent);border-radius:var(--kose-hap);padding:6px 10px}
 
@@ -107,12 +110,12 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 .son-kart h3{grid-column:2;grid-row:3;margin:10px 0 18px;padding-right:18px;font-size:clamp(28px,2.9vw,42px);line-height:1.04;letter-spacing:-.03em}
 
 /* bütün videolar */
-.videolar{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.videolar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .vid{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--cizgi);border-radius:var(--kose-orta);overflow:hidden;
   transition:transform .25s var(--egri),border-color .25s}
 .vid:hover{transform:translateY(-3px);border-color:var(--cizgi-2)}
 .vid:hover .kapak img{transform:scale(1.04)}
-.vid .bilgi{padding:16px 18px 20px}
+.vid .bilgi{padding:20px}
 .vid .bilgi small{font:600 12px/1.4 "JetBrains Mono",monospace;font-variant-ligatures:none;letter-spacing:.06em;color:var(--bal)}
 .vid .bilgi h3{margin-top:6px;font-size:21px;line-height:1.18;letter-spacing:-.02em}
 .bos-not{margin:0;padding:28px;color:var(--ikincil);background:var(--panel);border:1px dashed var(--cizgi-2);border-radius:var(--kose-orta)}

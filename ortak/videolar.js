@@ -42,14 +42,18 @@
   }
 
   function kart(v, sira){
-    var a = baglanti(v, 'vid' + (sira === 0 ? ' buyuk' : ''));
+    var a = baglanti(v, 'vid');
     var kapak = oge('div', 'kapak');
     kapak.appendChild(kapakResmi(v, sira > 0));
     kapak.appendChild(oge('span', 'sure', v.sure));
     a.appendChild(kapak);
     var bilgi = oge('div', 'bilgi');
-    bilgi.appendChild(oge('small', '', 'BÖLÜM ' + v.bolum + ' · ' + v.tarih + (sira === 0 ? ' · YENİ' : '')));
-    bilgi.appendChild(oge('h3', '', v.baslik));
+    bilgi.appendChild(oge('small', '', 'BÖLÜM ' + v.bolum + ' · ' + v.tarih));
+    var bas = oge('h3', '', v.baslik + ' ');
+    var dis = oge('span', '', '↗');
+    dis.setAttribute('aria-hidden', 'true');
+    bas.appendChild(dis);
+    bilgi.appendChild(bas);
     a.appendChild(bilgi);
     return a;
   }
@@ -102,11 +106,17 @@
   var izgaraKap = document.getElementById('video-izgara');
   if(izgaraKap){
     bosalt(izgaraKap);
+    /* son bölüm büyük kartta duruyorsa ızgara ondan öncekileri gösterir */
+    var bas0 = sonKap ? 1 : 0;
     if(!VIDEOLAR.length){
       izgaraKap.appendChild(oge('p', 'bos-not', 'İlk bölüm hazırlanıyor.'));
+    } else if(VIDEOLAR.length <= bas0){
+      var ata3 = izgaraKap.parentNode;
+      while(ata3 && ata3.nodeName !== 'SECTION') ata3 = ata3.parentNode;
+      if(ata3) ata3.hidden = true;
     } else {
       var izgara = oge('div', 'videolar belir');
-      for(var i = 0; i < VIDEOLAR.length; i++) izgara.appendChild(kart(VIDEOLAR[i], i));
+      for(var i = bas0; i < VIDEOLAR.length; i++) izgara.appendChild(kart(VIDEOLAR[i], i));
       izgaraKap.appendChild(izgara);
     }
   }
