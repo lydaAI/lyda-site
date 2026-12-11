@@ -80,3 +80,4 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radia
   .belir,.js .belir{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+#icerik:focus{outline:none}

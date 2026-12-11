@@ -14,13 +14,18 @@
     while(kap.firstChild) kap.removeChild(kap.firstChild);
   }
 
-  function kapakResmi(v, tembel){
+  function kapakResmi(v, tembel, bos){
     var img = document.createElement('img');
     img.src = 'https://i.ytimg.com/vi/' + v.kimlik + '/maxresdefault.jpg';
-    img.alt = v.baslik;
+    img.alt = bos ? '' : v.baslik;
     img.width = 1280;
     img.height = 720;
     if(tembel) img.loading = 'lazy';
+    img.onload = function(){
+      if(img.naturalWidth <= 120 && img.src.indexOf('maxresdefault') > -1){
+        img.src = img.src.replace('maxresdefault', 'hqdefault');
+      }
+    };
     img.onerror = function(){
       img.hidden = true;
       if(img.parentNode) img.parentNode.className += ' kirik';
@@ -59,8 +64,13 @@
     if(!son){
       mini.className += ' bos';
     } else {
-      mini.appendChild(kapakResmi(son, false));
-      mini.appendChild(oge('span', 'etiket', '▶ SON BÖLÜM · ' + son.sure));
+      mini.appendChild(kapakResmi(son, false, true));
+      var et = oge('span', 'etiket');
+      var ok = oge('span', '', '▶');
+      ok.setAttribute('aria-hidden', 'true');
+      et.appendChild(ok);
+      et.appendChild(document.createTextNode(' SON BÖLÜM · ' + son.sure));
+      mini.appendChild(et);
     }
   }
 
@@ -70,8 +80,14 @@
     bosalt(sonKap);
     if(!son){
       sonKap.hidden = true;
+      var ata = sonKap.parentNode;
+      while(ata && ata.nodeName !== 'SECTION') ata = ata.parentNode;
+      if(ata) ata.hidden = true;
     } else {
       sonKap.hidden = false;
+      var ata2 = sonKap.parentNode;
+      while(ata2 && ata2.nodeName !== 'SECTION') ata2 = ata2.parentNode;
+      if(ata2) ata2.hidden = false;
       var a = baglanti(son, 'son-kart');
       var kapak = oge('div', 'kapak');
       kapak.appendChild(kapakResmi(son, false));

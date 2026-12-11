@@ -80,7 +80,7 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 .mini-video{position:relative;aspect-ratio:16/9;border-radius:var(--kose-orta);overflow:hidden;background:var(--panel-2);border:1px solid var(--cizgi-2)}
 .mini-video img{display:block;width:100%;height:100%;object-fit:cover}
 .mini-video.bos,.mini-video.kirik{background:var(--panel-2)}
-.mini-video .etiket{position:absolute;left:12px;bottom:12px;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
+.mini-video .etiket{position:absolute;right:10px;bottom:10px;font:600 12px/1.2 "JetBrains Mono",monospace;font-variant-ligatures:none;
   color:var(--metin);background:color-mix(in srgb,var(--zemin) 84%,transparent);border-radius:var(--kose-hap);padding:6px 10px}
 
 /* ---------- video kartları ---------- */
@@ -107,7 +107,7 @@ main:not(.sayfa) h1,main:not(.sayfa) h2,main:not(.sayfa) h3{font-family:"Bricola
 .son-kart h3{grid-column:2;grid-row:3;margin:10px 0 18px;padding-right:18px;font-size:clamp(28px,2.9vw,42px);line-height:1.04;letter-spacing:-.03em}
 
 /* bütün videolar */
-.videolar{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.videolar{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .vid{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--cizgi);border-radius:var(--kose-orta);overflow:hidden;
   transition:transform .25s var(--egri),border-color .25s}
 .vid:hover{transform:translateY(-3px);border-color:var(--cizgi-2)}

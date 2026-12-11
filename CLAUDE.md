@@ -90,8 +90,8 @@ yeni onaltılık renk uydurma). Oranlar `--zemin / --panel / --panel-2` üzerind
 | `--bal` | `#FFC857` | seyrek ikinci vurgu: görsel çıktı kablosu, fener, "yeni", odak halkası (12,93 / 12,14 / 11,59:1) |
 
 Köşeler: `--kose-kucuk` 12px, `--kose-orta` 20px, `--kose-buyuk` 32px,
-`--kose-hap` 999px. Keskin köşe yok. Kartlar düz panel + 1px kenar; gölge yalnız
-düğümlerde. Easing: `--egri` = `cubic-bezier(.23,1,.32,1)`.
+`--kose-hap` 999px. Keskin köşe yok. Kartlar düz panel + 1px kenar; gölge yok (yalnız
+`.son-kart` oynat halkasında ve logo noktasında yarı saydam kırmızı halo). Easing: `--egri` = `cubic-bezier(.23,1,.32,1)`.
 
 **Kırmızı tek ana vurgu; bal seyrek ikinci vurgu.** Anlam hiçbir zaman yalnız
 renkle verilmez (✓/✕ + kelime). **Yeşil yok** (kırmızı–yeşil renk körlüğü).

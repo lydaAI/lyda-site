@@ -399,6 +399,35 @@ def test_model_adi_cipleri_mono():
     assert "JetBrainsMono" in h[i:h.index("}", i)]
 
 
+def test_icerik_odak_alir():
+    for y in SAYFALAR:
+        assert re.search(r'<main[^>]*id="icerik"[^>]*tabindex="-1"', oku(y)), y
+    assert "#icerik:focus{outline:none}" in oku("ortak/tuval.css").replace(" ", "")
+
+
+def test_kapi_kapagi_bos_alt():
+    h = oku("index.html")
+    m = re.search(r'class="mini-video">(.*?)</div>', h, re.S)
+    assert m and 'alt=""' in m.group(1) and '<span aria-hidden="true">' in m.group(1)
+    j = oku("ortak/videolar.js")
+    assert "bos ? ''" in j and "kapakResmi(son, false, true)" in j
+
+
+def test_gorunum_gecisi_tekrarsiz():
+    assert "@view-transition" not in oku("index.html")
+    assert "@view-transition" in oku("ortak/sayfa.css")
+
+
+def test_videolar_js_yedekler():
+    j = oku("ortak/videolar.js")
+    assert "naturalWidth" in j and "hqdefault" in j and "'SECTION'" in j
+
+
+def test_kullanilmayan_stil_yok():
+    c = oku("araclar/stil.css")
+    assert ".tek-aralik" not in c and not re.search(r"^\.panel\b", c, re.M)
+
+
 def main():
     basarisiz = []
     for ad in sorted(k for k in globals() if k.startswith("test_")):

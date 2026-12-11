@@ -63,16 +63,6 @@ input::placeholder{color:var(--soluk)}
 /* Seçenek düğmeleri */
 .secenekler{display:flex;flex-wrap:wrap;gap:.4rem}
 
-/* ---------- Panel ---------- */
-.panel{
-  border:1px solid var(--cizgi);
-  border-radius:var(--kose-orta);
-  background:var(--panel);
-  padding:1.2rem 1.3rem;
-}
-
-.panel + .panel{margin-top:1rem}
-
 /* ---------- Bölüm başlığı ---------- */
 .bolum-baslik{
   font:600 .8125rem "JetBrains Mono",ui-monospace,monospace;
@@ -106,7 +96,7 @@ input::placeholder{color:var(--soluk)}
 .tablo .sonuk{color:var(--ikincil)}
 
 /* ---------- Kod ---------- */
-code,.tek-aralik{
+code{
   font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;
   font-size:.88em;
 }
